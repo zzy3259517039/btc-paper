@@ -1,0 +1,36 @@
+name: BTC 7D Live Paper Trading Patrol
+
+on:
+  schedule:
+    - cron: '2,32 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run BTC live paper engine and rebuild dashboard
+        run: |
+          node paper_live_7d.mjs
+          node build_dashboard_v3.mjs
+
+      - name: Commit and push updated state and pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/paper_live_state.json data/paper_live_log.jsonl index.html journal.html LIVE_TRADE_JOURNAL.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: live paper patrol update"
+            git push
+          fi

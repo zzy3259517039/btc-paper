@@ -1,0 +1,67 @@
+{
+  "createdAt": "2026-12-22 01:50",
+  "initialEquity": 10000,
+  "equity1pct": 10000,
+  "equity5pct": 10000,
+  "openPosition": null,
+  "closedTrades": [],
+  "scanLogs": [
+    {
+      "timeBjt": "2026-12-22 01:50",
+      "livePrice": 44971.7,
+      "maturity": 1,
+      "action": "NO_TRADE (空仓观望)",
+      "note": "监测到 5m/15m 局部背离形态，但 5m 尚未出现实体收盘 CHoCH + 跟进确认，维持 1 级观察、空仓等待。"
+    },
+    {
+      "timeBjt": "2026-12-22 01:50",
+      "livePrice": 44971.7,
+      "maturity": 1,
+      "action": "NO_TRADE (空仓观望)",
+      "note": "监测到 5m/15m 局部背离形态，但 5m 尚未出现实体收盘 CHoCH + 跟进确认，维持 1 级观察、空仓等待。"
+    }
+  ],
+  "lastScan": {
+    "timeBjt": "2026-12-22 01:50",
+    "livePrice": 44971.7,
+    "maturity": 1,
+    "bias": "4h/1h 空头排列",
+    "note": "监测到 5m/15m 局部背离形态，但 5m 尚未出现实体收盘 CHoCH + 跟进确认，维持 1 级观察、空仓等待。",
+    "snapshot": {
+      "4h": {
+        "c": 45162,
+        "ema52": 46304.2,
+        "dif": -38.3,
+        "dea": 139.9
+      },
+      "1h": {
+        "c": 45228.7,
+        "ema52": 45946.2,
+        "dif": -345.9,
+        "dea": -327.3
+      },
+      "15m": {
+        "c": 44975.9,
+        "ema52": 45320.4,
+        "dif": -50.9,
+        "dea": -62.8,
+        "intraBull": true,
+        "interBull": true,
+        "intraBear": false,
+        "interBear": false
+      },
+      "5m": {
+        "c": 44960,
+        "ema52": 45095.7,
+        "dif": -33.4,
+        "dea": -11.8,
+        "intraBull": false,
+        "interBull": false,
+        "intraBear": false,
+        "interBear": false,
+        "swingH": 45470,
+        "swingL": 44926.6
+      }
+    }
+  }
+}

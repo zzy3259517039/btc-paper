@@ -1,0 +1,372 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const WORK_DIR = path.dirname(fileURLToPath(import.meta.url));
+const badgeCls = t => t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30');
+
+function slugId(verKey, status, track, entryTimeStr) {
+  return `${verKey}-${status}-${track}-${(entryTimeStr || '').replace(/[^0-9]/g, '')}`;
+}
+
+function formatDuration(startStr, endStr) {
+  if (!startStr || !endStr) return '-';
+  const s = Date.parse(startStr.replace(' ', 'T') + ':00+08:00');
+  const e = Date.parse(endStr.replace(' ', 'T') + ':00+08:00');
+  if (Number.isNaN(s) || Number.isNaN(e) || e < s) return '-';
+  const mins = Math.round((e - s) / 60000);
+  const d = Math.floor(mins / 1440);
+  const h = Math.floor((mins % 1440) / 60);
+  const m = mins % 60;
+  const parts = [];
+  if (d > 0) parts.push(`${d}天`);
+  if (h > 0) parts.push(`${h}小时`);
+  if (m > 0 || parts.length === 0) parts.push(`${m}分钟`);
+  return parts.join('');
+}
+
+export function buildJournalArtifacts(lv) {
+  if (!lv || !lv.summary) return;
+  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40;
+
+  const versions = [
+    { key: 'v40', name: 'v4.0 四法融合版', short: 'v4.0四法融合', icon: '⚡', color: '#eab308', s: s40 },
+    { key: 'v30', name: 'v3.0 高收益版', short: 'v3.0高收益', icon: '🚀', color: '#38bdf8', s: s30 },
+    { key: 'v31', name: 'v3.1 高胜率舒适版', short: 'v3.1高胜率', icon: '🛡️', color: '#22c55e', s: s31 }
+  ].filter(v => v.s);
+
+  const items = [];
+  for (const v of versions) {
+    for (const p of (v.s.openPositions || [])) {
+      items.push({
+        id: slugId(v.key, 'open', p.track, p.entryTimeStr),
+        verKey: v.key, verName: v.name, verShort: v.short, icon: v.icon, color: v.color,
+        status: 'open',
+        track: p.track, dir: p.dir,
+        entryTimeStr: p.entryTimeStr, exitTimeStr: '持仓中',
+        entryPrice: p.entry, stopPrice: p.stop, exitPrice: p.livePrice,
+        stopPct: p.stopPct, notionalUsd: p.notionalUsd, btcQty: p.btcQty, effLev: p.effLev, riskUsd: p.riskUsd,
+        netR: p.unrealizedR, pnlUsd: p.unrealizedUsd,
+        barsHeld: p.barsHeld || 0, maxFavR: p.maxFavR || p.unrealizedR,
+        holdDuration: formatDuration(p.entryTimeStr, lv.lastScanStr),
+        partialTaken: !!p.partialTaken, partialPx: p.partialPx || 0, partialTimeStr: p.partialTimeStr || '', partialRealizedUsd: p.partialRealizedUsd || 0,
+        reason: p.reason, exitReason: 'HOLDING',
+        entryLogic: p.entryLogic || null,
+        exitLogic: null,
+        liveTrail: p.liveTrail || null
+      });
+    }
+    for (const t of (v.s.trades || [])) {
+      items.push({
+        id: slugId(v.key, 'closed', t.track, t.entryTimeStr),
+        verKey: v.key, verName: v.name, verShort: v.short, icon: v.icon, color: v.color,
+        status: 'closed',
+        track: t.track, dir: t.dir,
+        entryTimeStr: t.entryTimeStr, exitTimeStr: t.exitTimeStr,
+        entryPrice: t.entryPrice, stopPrice: t.stopPrice, exitPrice: t.exitPrice,
+        stopPct: t.stopPct, notionalUsd: t.notionalUsd, btcQty: t.btcQty, effLev: t.effLev, riskUsd: t.riskUsd,
+        netR: t.netR, pnlUsd: t.pnlUsd,
+        barsHeld: t.exitLogic ? t.exitLogic.barsHeld : 0,
+        maxFavR: t.exitLogic ? t.exitLogic.maxFavR : 0,
+        holdDuration: formatDuration(t.entryTimeStr, t.exitTimeStr),
+        partialTaken: t.exitLogic ? t.exitLogic.partialTaken : (t.exitReason || '').includes('PARTIAL'),
+        partialPx: t.exitLogic ? t.exitLogic.partialPx : 0,
+        partialTimeStr: t.exitLogic ? t.exitLogic.partialTimeStr : '',
+        partialRealizedUsd: t.exitLogic ? t.exitLogic.partialRealizedUsd : 0,
+        reason: t.reason, exitReason: t.exitReason,
+        entryLogic: t.entryLogic || null,
+        exitLogic: t.exitLogic || null,
+        liveTrail: null
+      });
+    }
+  }
+
+  // Sort: open first (newest entry first), then closed (newest exit first)
+  items.sort((a, b) => {
+    if (a.status !== b.status) return a.status === 'open' ? -1 : 1;
+    const ta = a.status === 'open' ? a.entryTimeStr : a.exitTimeStr;
+    const tb = b.status === 'open' ? b.entryTimeStr : b.exitTimeStr;
+    return (tb || '').localeCompare(ta || '');
+  });
+
+  const renderCardHtml = (it) => {
+    const el = it.entryLogic;
+    const xl = it.exitLogic;
+    const isLong = it.dir === 'LONG';
+    const pnlCls = it.pnlUsd >= 0 ? 'green' : 'red';
+    const dirCls = isLong ? 'green' : 'red';
+
+    const entryStepsHtml = el ? `
+      <div class="step">
+        <div class="step-t">① 大级别方向背景（EMA52 顺势定调）</div>
+        <div class="step-b">
+          4h 收盘 <strong>${el.h4Close}</strong> ${el.h4Close > el.h4Ema52 ? '>' : '<'} 4h EMA52 (<strong>${el.h4Ema52}</strong>)
+          ${el.h1Close !== null ? `；1h 收盘 <strong>${el.h1Close}</strong> ${el.h1Close > el.h1Ema52 ? '>' : '<'} 1h EMA52 (<strong>${el.h1Ema52}</strong>)` : ''}
+          → 大级别确认为 <strong class="${dirCls}">${isLong ? '多头背景（只做多）' : '空头背景（只做空）'}</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">② 位置质量检验（SMC 4h 区间 + 防追高 ATR）</div>
+        <div class="step-b">
+          4h 近20根高低区间 <strong>${el.h4Low} ~ ${el.h4High}</strong>，开仓价处于 <strong>${el.pdPct}%（${el.pdZone}）</strong>；
+          距离本周期 EMA52 (${el.ema52}) 为 <strong>${el.distAtr} ATR</strong>（ATR=${el.atr}）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">③ 破结构触发 &amp; 信号 K 线（缠论/ICT BOS + Brooks PA）</div>
+        <div class="step-b">
+          本周期已收盘 K 线（开 ${el.barOpen} / 高 ${el.barHigh} / 低 ${el.barLow} / <strong>收 ${el.barClose}</strong>）
+          实体${isLong ? '向上突破' : '向下跌破'}前有效摆动${isLong ? '高点' : '低点'} <strong>${el.swingPx}</strong>（形成于 ${el.swingTimeStr}），
+          且信号 K 线为 <strong>${el.brooksSameDir ? (isLong ? '同向阳线（有效）' : '同向阴线（有效）') : '反向K线（弱信号）'}</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">④ K 线动能确认（MACD 零轴与能量柱）</div>
+        <div class="step-b">
+          开仓时刻 DIF = <strong>${el.dif}</strong>，DEA = <strong>${el.dea}</strong>（${el.dif > el.dea ? '金叉多头动能' : '死叉空头动能'}，${el.dif > 0 ? '位于零轴上方' : '位于零轴下方'}）；
+          MACD 能量柱由 <strong>${el.prevMacd}</strong> 变为 <strong>${el.macd}</strong>（<strong>${el.macdExpanding ? '动能柱放大' : '动能柱收缩'}</strong>）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">⑤ 结构止损与以损定仓（风控算式）</div>
+        <div class="step-b">
+          取近 ${el.stopLookback} 根结构极值 <strong>${el.stopExtreme}</strong>（${el.stopBarTimeStr}）外加 ${el.stopBufPct}% 缓冲 → 止损设在 <strong>${it.stopPrice}</strong>（止损幅 <strong>${it.stopPct}%</strong>）。<br/>
+          当时净值 ${el.accEquityAtEntry}U × 单笔风险 ${el.riskPct}% = <strong>${it.riskUsd}U</strong> ÷ ${it.stopPct}% = 开仓名义价值 <strong>${it.notionalUsd}U</strong>（${it.btcQty} BTC，有效杠杆 <strong>${it.effLev}x</strong>）。
+        </div>
+      </div>
+    ` : `<div class="step-b">（历史指标快照暂缺）开仓依据：${it.reason}</div>`;
+
+    const rightPanelHtml = it.status === 'open' ? `
+      <div class="box live-box">
+        <div class="box-t">🟢 当前持仓演变与下一步平仓条件</div>
+        <div class="step-b">
+          • <strong>最新实时价：</strong>${it.exitPrice} ｜ <strong>当前浮盈：</strong><span class="${pnlCls}"><strong>${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U (${it.netR >= 0 ? '+' : ''}${it.netR}R)</strong></span><br/>
+          • <strong>持仓时长：</strong>已持仓 <strong>${it.holdDuration}</strong>（${it.barsHeld} 根K线） ｜ 期间最高浮盈曾达 <strong>+${it.maxFavR}R</strong><br/>
+          ${it.partialTaken ? `• <strong>已执行 +0.8R 减半：</strong>于 ${it.partialTimeStr} 在 ${it.partialPx} 兑现 50% 仓位（落袋 <strong>+${it.partialRealizedUsd}U</strong>），剩余 50% 仓位奔跑趋势。<br/>` : ''}
+          ${it.liveTrail ? `• <strong>最新动态跟踪线：</strong>本周期 ${it.liveTrail.trailLineName} = <strong>${it.liveTrail.trailLineVal}</strong>（${it.liveTrail.lockedProfit ? '<span class="green">已上移至成本上方，锁定正收益</span>' : '尚在成本区附近，继续用原结构止损兜底'}）<br/>
+          • <strong>平仓触发条件：</strong>${it.liveTrail.triggerDesc}` : ''}
+        </div>
+      </div>
+    ` : `
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（${it.exitReason}）</div>
+        <div class="step-b">
+          • <strong>出场时间与价格：</strong>${it.exitTimeStr} @ <strong>${it.exitPrice}</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>${it.holdDuration}</strong>（${it.barsHeld} 根K线） ｜ 期间最高浮盈 <strong>+${it.maxFavR}R</strong><br/>
+          • <strong>最终结算：</strong><span class="${pnlCls}"><strong>${it.netR >= 0 ? '+' : ''}${it.netR}R / ${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U</strong></span>（已扣 0.14% 双边成本）<br/>
+          ${xl ? `• <strong>平仓K线数据：</strong>开 ${xl.exitBarOpen} / 高 ${xl.exitBarHigh} / 低 ${xl.exitBarLow} / 收 ${xl.exitBarClose}（${xl.trailLineName}=${xl.trailLineVal}）<br/>
+          • <strong>为什么平仓：</strong>${xl.plainReason}<br/>
+          <div class="review-note">💡 ${xl.reviewNote}</div>` : ''}
+        </div>
+      </div>
+    `;
+
+    const compareHtml = el && el.crossCompare ? `
+      <div class="box cmp-box">
+        <div class="box-t">⚖️ 同一时刻三版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="step-b">
+          • <strong>🚀 v3.0 高收益版：</strong>${el.crossCompare.v30}<br/>
+          • <strong>🛡️ v3.1 高胜率版：</strong>${el.crossCompare.v31}<br/>
+          • <strong>⚡ v4.0 四法融合：</strong>${el.crossCompare.v40}
+        </div>
+      </div>
+    ` : '';
+
+    const isV31 = it.verKey === 'v31';
+    const tp08Px = Number((isLong ? it.entryPrice + 0.8 * Math.abs(it.entryPrice - it.stopPrice) : it.entryPrice - 0.8 * Math.abs(it.entryPrice - it.stopPrice)).toFixed(1));
+    const trailText = it.status === 'open' && it.liveTrail
+      ? `${it.track} ${it.liveTrail.trailLineName} = <strong>${it.liveTrail.trailLineVal}</strong>${it.liveTrail.lockedProfit ? ' <span class="green">(已上移锁盈)</span>' : ' <span style="color:#94a3b8;">(随K线上移中)</span>'}`
+      : (xl ? `${xl.trailLineName} = <strong>${xl.trailLineVal}</strong>` : (el ? `${el.trailRule} 动态跟踪` : 'EMA52/60 动态跟踪'));
+    const tp1Text = isV31
+      ? (it.partialTaken ? `<span class="green"><strong>${it.partialPx}</strong> (已平半 +${it.partialRealizedUsd}U)</span>` : `<strong>${tp08Px}</strong> (+0.8R平半仓)`)
+      : `<span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span>`;
+
+    return `<article id="${it.id}" class="jcard" data-ver="${it.verKey}" data-status="${it.status}">
+      <div class="jhead">
+        <div class="jhead-l">
+          <span class="ver-tag" style="border-color:${it.color};color:${it.color};">${it.icon} ${it.verShort}</span>
+          <span class="badge ${badgeCls(it.track)}">${it.track}</span>
+          <strong class="${dirCls}" style="font-size:15px;">${it.dir === 'LONG' ? '做多 LONG' : '做空 SHORT'}</strong>
+          <span class="st-tag ${it.status === 'open' ? 'st-open' : 'st-closed'}">${it.status === 'open' ? '🟢 持仓中' : '⚪ 已平仓'}</span>
+          ${it.partialTaken ? '<span class="badge t2h">已0.8R平半</span>' : ''}
+        </div>
+        <div class="jhead-r">
+          <span class="mono">${it.entryTimeStr} → ${it.exitTimeStr}（持仓 ${it.holdDuration}）</span>
+          <span class="mono">价位：<strong>${it.entryPrice}</strong> → <strong>${it.exitPrice}</strong></span>
+          <span class="pnl-pill ${pnlCls}">${it.netR >= 0 ? '+' : ''}${it.netR}R (${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U)</span>
+        </div>
+      </div>
+      <div class="sltp-bar">
+        <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">${it.stopPrice}</strong> <span style="color:#94a3b8;">(距入场 ${it.stopPct}% ｜ 预设风险 ${it.riskUsd}U)</span></div>
+        <div><span class="sltp-lbl">🎯 第一固定止盈：</span>${tp1Text}</div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>${trailText}</div>
+        <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>${it.notionalUsd}U</strong> (${it.effLev}x)</div>
+      </div>
+      <div class="jbody">
+        <div class="col-l">
+          <div class="col-title">📌 开仓逻辑 5 步拆解</div>
+          ${entryStepsHtml}
+        </div>
+        <div class="col-r">
+          ${rightPanelHtml}
+          ${compareHtml}
+        </div>
+      </div>
+    </article>`;
+  };
+
+  const journalHtml = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BTC 7天实战 · 逐笔做单逻辑复盘手账</title>
+<style>
+  :root { --bg:#0b1120; --card:#131c31; --card2:#0f172a; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --gold:#eab308; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.6; }
+  .wrap { max-width:1360px; margin:0 auto; }
+  .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+  h1 { margin:0; font-size:22px; }
+  .back-btn { display:inline-block; text-decoration:none; background:#1e293b; color:#7dd3fc; border:1px solid #0284c7; padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; }
+  .back-btn:hover { background:#0284c7; color:#fff; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; align-items:center; }
+  .fbtn { border:1px solid var(--border); background:var(--card); color:var(--muted); padding:7px 14px; border-radius:8px; font-size:13px; cursor:pointer; font-weight:600; }
+  .fbtn.active { background:#0284c7; border-color:#38bdf8; color:#fff; }
+  .sep { width:1px; height:22px; background:var(--border); margin:0 4px; }
+  .jcard { background:var(--card); border:1px solid var(--border); border-radius:12px; margin-bottom:18px; overflow:hidden; }
+  .jcard:target { border-color:#facc15; box-shadow:0 0 0 2px rgba(250,204,21,0.35); }
+  .jhead { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; background:#0f172a; border-bottom:1px solid var(--border); }
+  .jhead-l, .jhead-r { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .sltp-bar { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; padding:9px 16px; background:#111a2e; border-bottom:1px solid var(--border); font-size:12.5px; }
+  .sltp-lbl { color:#94a3b8; }
+  .ver-tag { border:1px solid; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700; }
+  .st-tag { padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; }
+  .st-open { background:#052e16; color:#4ade80; border:1px solid #166534; }
+  .st-closed { background:#1e293b; color:#cbd5e1; border:1px solid #334155; }
+  .mono { font-size:12.5px; color:#cbd5e1; }
+  .pnl-pill { font-weight:700; font-size:14px; padding:3px 10px; border-radius:6px; background:#1e293b; }
+  .jbody { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; padding:16px; }
+  @media (max-width:960px) { .jbody { grid-template-columns:1fr; } }
+  .col-title { font-size:14px; font-weight:700; color:#7dd3fc; margin-bottom:10px; border-left:3px solid #38bdf8; padding-left:8px; }
+  .step { background:var(--card2); border:1px solid #1e293b; border-radius:8px; padding:9px 12px; margin-bottom:8px; }
+  .step-t { font-size:12.5px; font-weight:700; color:#e2e8f0; margin-bottom:3px; }
+  .step-b { font-size:12.5px; color:#cbd5e1; }
+  .box { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .live-box { border-color:#15803d; background:#091f16; }
+  .close-box { border-color:#475569; }
+  .cmp-box { border-color:#1e3a8a; background:#0d1830; }
+  .box-t { font-size:13px; font-weight:700; color:#f8fafc; margin-bottom:8px; }
+  .review-note { margin-top:8px; padding:8px 10px; background:#172554; border-left:3px solid #eab308; border-radius:6px; color:#fef08a; font-size:12.5px; }
+  .green { color:var(--green); } .red { color:var(--red); }
+  .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }
+  .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
+  @media (max-width:680px) {
+    body { padding:12px; }
+    h1 { font-size:18px; }
+    .jhead { padding:10px 12px; }
+    .sltp-bar { padding:8px 12px; gap:6px 12px; font-size:12px; }
+    .jbody { padding:12px; gap:12px; }
+    .fbtn { padding:6px 10px; font-size:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>📖 BTC 7 天实时模拟实战 · 逐笔做单逻辑复盘手账</h1>
+    <a class="back-btn" href="index.html">← 返回主工作台 (index.html)</a>
+  </div>
+  <div class="sub">
+    巡检第 <strong>#${lv.scanCount}</strong> 次 (${lv.lastScanStr}) ｜ 币安 BTCUSDT 实时价：<strong style="color:#fde047;">${lv.livePrice}</strong> ｜
+    共记录 <strong>${items.length}</strong> 笔订单（持仓中 ${items.filter(x => x.status === 'open').length} 笔 / 已平仓 ${items.filter(x => x.status === 'closed').length} 笔）｜ 每次巡检自动更新，严禁实盘自动下单
+  </div>
+
+  <div class="filters">
+    <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
+    <button class="fbtn" data-fver="v40" onclick="setVer('v40', this)">⚡ v4.0 四法融合 (${items.filter(x => x.verKey === 'v40').length})</button>
+    <button class="fbtn" data-fver="v30" onclick="setVer('v30', this)">🚀 v3.0 高收益 (${items.filter(x => x.verKey === 'v30').length})</button>
+    <button class="fbtn" data-fver="v31" onclick="setVer('v31', this)">🛡️ v3.1 高胜率 (${items.filter(x => x.verKey === 'v31').length})</button>
+    <div class="sep"></div>
+    <button class="fbtn active" data-fst="all" onclick="setSt('all', this)">全部状态</button>
+    <button class="fbtn" data-fst="open" onclick="setSt('open', this)">🟢 仅看持仓中</button>
+    <button class="fbtn" data-fst="closed" onclick="setSt('closed', this)">⚪ 仅看已平仓</button>
+  </div>
+
+  <div id="cards">
+    ${items.map(renderCardHtml).join('\n')}
+  </div>
+</div>
+<script>
+  let curVer = 'all', curSt = 'all';
+  function applyFilter() {
+    document.querySelectorAll('.jcard').forEach(el => {
+      const okV = curVer === 'all' || el.dataset.ver === curVer;
+      const okS = curSt === 'all' || el.dataset.status === curSt;
+      el.style.display = (okV && okS) ? 'block' : 'none';
+    });
+  }
+  function setVer(v, btn) {
+    curVer = v;
+    document.querySelectorAll('[data-fver]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); applyFilter();
+  }
+  function setSt(s, btn) {
+    curSt = s;
+    document.querySelectorAll('[data-fst]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); applyFilter();
+  }
+</script>
+</body>
+</html>`;
+
+  fs.writeFileSync(path.join(WORK_DIR, 'journal.html'), journalHtml);
+
+  // Also generate readable Markdown journal
+  const mdLines = [
+    `# BTC 7 天实时模拟实战 · 逐笔做单逻辑复盘手账`,
+    ``,
+    `> 更新时间：${lv.lastScanStr}（第 #${lv.scanCount} 次巡检）｜ 币安 BTCUSDT 实时价：**${lv.livePrice}** ｜ 4h 背景：${lv.marketSnapshot.h4Bias} ｜ 1h 背景：${lv.marketSnapshot.h1Bias}`,
+    `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
+    ``,
+    `## 三账户当前总览`,
+    `- **⚡ v4.0 四法融合版**：${s40.totalEquity} U (${s40.returnPct >= 0 ? '+' : ''}${s40.returnPct}%) ｜ 持仓 ${s40.openPositions.length} 笔 ｜ 已平 ${s40.closedCount} 笔`,
+    `- **🚀 v3.0 高收益版**：${s30.totalEquity} U (${s30.returnPct >= 0 ? '+' : ''}${s30.returnPct}%) ｜ 持仓 ${s30.openPositions.length} 笔 ｜ 已平 ${s30.closedCount} 笔`,
+    `- **🛡️ v3.1 高胜率版**：${s31.totalEquity} U (${s31.returnPct >= 0 ? '+' : ''}${s31.returnPct}%) ｜ 持仓 ${s31.openPositions.length} 笔 ｜ 已平 ${s31.closedCount} 笔`,
+    ``,
+    `---`,
+    ``
+  ];
+
+  for (const it of items) {
+    const el = it.entryLogic, xl = it.exitLogic;
+    mdLines.push(`## [${it.status === 'open' ? '持仓中' : '已平仓'}] ${it.verShort} · ${it.track} · ${it.dir} (${it.entryTimeStr} → ${it.exitTimeStr})`);
+    mdLines.push(`- **价格与盈亏**：入场 \`${it.entryPrice}\` → ${it.status === 'open' ? '现价' : '出场'} \`${it.exitPrice}\` ｜ 持仓时长 **${it.holdDuration}**（${it.barsHeld} 根K线） ｜ 止损 \`${it.stopPrice}\` (${it.stopPct}%) ｜ 仓位 \`${it.notionalUsd}U\` (${it.effLev}x) ｜ **${it.netR >= 0 ? '+' : ''}${it.netR}R (${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U)**`);
+    const isV31Md = it.verKey === 'v31';
+    const tp08Md = Number((it.dir === 'LONG' ? it.entryPrice + 0.8 * Math.abs(it.entryPrice - it.stopPrice) : it.entryPrice - 0.8 * Math.abs(it.entryPrice - it.stopPrice)).toFixed(1));
+    const trailMd = it.status === 'open' && it.liveTrail
+      ? `${it.track} ${it.liveTrail.trailLineName}=\`${it.liveTrail.trailLineVal}\`${it.liveTrail.lockedProfit ? '（已上移锁盈）' : '（随K线上移中）'}`
+      : (xl ? `${xl.trailLineName}=\`${xl.trailLineVal}\`` : 'EMA52/60 动态跟踪');
+    mdLines.push(`- **止损与止盈**：硬止损 \`${it.stopPrice}\` (${it.stopPct}% / 风险 \`${it.riskUsd}U\`) ｜ 第一止盈：${isV31Md ? (it.partialTaken ? `\`${it.partialPx}\` (已+0.8R平半)` : `\`${tp08Md}\` (+0.8R平半)`) : '不设固定上限'} ｜ 动态移动止盈线：${trailMd}`);
+    if (el) {
+      mdLines.push(`- **① 大级别背景**：4h 收 \`${el.h4Close}\` vs EMA52 \`${el.h4Ema52}\`${el.h1Close !== null ? `；1h 收 \`${el.h1Close}\` vs EMA52 \`${el.h1Ema52}\`` : ''}`);
+      mdLines.push(`- **② SMC 位置与防追高**：4h 近20根区间 \`${el.h4Low} ~ ${el.h4High}\`，位于 **${el.pdPct}%（${el.pdZone}）**；距本周期 EMA52 (\`${el.ema52}\`) **${el.distAtr} ATR**`);
+      mdLines.push(`- **③ 破结构与信号K线**：收盘 \`${el.barClose}\` 突破前摆动位 \`${el.swingPx}\` (${el.swingTimeStr})；Brooks K线：${el.brooksSameDir ? '同向实体' : '反向实体'}`);
+      mdLines.push(`- **④ K动 MACD**：DIF=\`${el.dif}\`, DEA=\`${el.dea}\`, 柱 \`${el.prevMacd} → ${el.macd}\` (${el.macdExpanding ? '放大' : '收缩'})`);
+      mdLines.push(`- **⑤ 以损定仓**：结构极值 \`${el.stopExtreme}\` (${el.stopBarTimeStr}) + ${el.stopBufPct}%缓冲 → 风险 \`${it.riskUsd}U\` ÷ ${it.stopPct}% = \`${it.notionalUsd}U\``);
+      if (el.crossCompare) {
+        mdLines.push(`- **三版本对照**：v3.0 ${el.crossCompare.v30} ｜ v3.1 ${el.crossCompare.v31} ｜ v4.0 ${el.crossCompare.v40}`);
+      }
+    }
+    if (it.status === 'open' && it.liveTrail) {
+      mdLines.push(`- **持仓演变与平仓条件**：已持 ${it.barsHeld} 根K线（最高 +${it.maxFavR}R）；最新跟踪线 ${it.liveTrail.trailLineName}=\`${it.liveTrail.trailLineVal}\`；触发条件：${it.liveTrail.triggerDesc}`);
+    } else if (xl) {
+      mdLines.push(`- **平仓原因 (${it.exitReason})**：${xl.plainReason}`);
+      mdLines.push(`- **${xl.reviewNote.startsWith('复盘归因：') ? '复盘归因**：' + xl.reviewNote.slice(5) : '复盘归因**：' + xl.reviewNote}`);
+    }
+    mdLines.push('');
+  }
+
+  fs.writeFileSync(path.join(WORK_DIR, 'LIVE_TRADE_JOURNAL.md'), mdLines.join('\n'));
+}

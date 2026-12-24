@@ -1,0 +1,302 @@
+{
+  "generatedAt": "2026-12-22 01:50",
+  "venue": "Binance U-Margined Perpetual",
+  "symbol": "BTCUSDT",
+  "periodStart": "2026-11-21 05:55",
+  "periodEnd": "2026-12-22 01:49",
+  "totalDays": 32,
+  "zeroTradeDays": 27,
+  "activeTradeDays": 5,
+  "costModel": {
+    "feePerSide": 0.0005,
+    "slippagePerSide": 0.0002,
+    "roundTripPct": "0.14%"
+  },
+  "byModel": {
+    "ALL": {
+      "count": 5,
+      "wins": 3,
+      "losses": 2,
+      "winRate": 60,
+      "avgNetR": 0.594,
+      "totalNetR": 2.97,
+      "avgMfeR": 1.5,
+      "avgMaeR": 0.58,
+      "profitFactor": 2.28
+    },
+    "Model_A": {
+      "count": 2,
+      "wins": 1,
+      "losses": 1,
+      "winRate": 50,
+      "avgNetR": 0.297,
+      "totalNetR": 0.59,
+      "avgMfeR": 1.71,
+      "avgMaeR": 0.6,
+      "profitFactor": 1.49
+    },
+    "Model_EMA52": {
+      "count": 2,
+      "wins": 2,
+      "losses": 0,
+      "winRate": 100,
+      "avgNetR": 1.743,
+      "totalNetR": 3.49,
+      "avgMfeR": 2.04,
+      "avgMaeR": 0.26,
+      "profitFactor": 99
+    },
+    "Model_B": {
+      "count": 1,
+      "wins": 0,
+      "losses": 1,
+      "winRate": 0,
+      "avgNetR": -1.109,
+      "totalNetR": -1.11,
+      "avgMfeR": 0.01,
+      "avgMaeR": 1.18,
+      "profitFactor": 0
+    }
+  },
+  "curves": {
+    "risk1pct": {
+      "riskPct": 0.01,
+      "finalEquity": 10295.3,
+      "returnPct": 2.95,
+      "maxDrawdownPct": 2.31,
+      "maxLossStreak": 2,
+      "curve": [
+        {
+          "time": 1795415099999,
+          "equity": 10000,
+          "label": "Start"
+        },
+        {
+          "time": 1795425599999,
+          "equity": 9878.8,
+          "label": "2026-11-23 17:19"
+        },
+        {
+          "time": 1796288699999,
+          "equity": 9769.24,
+          "label": "2026-12-03 17:04"
+        },
+        {
+          "time": 1796649299999,
+          "equity": 9945.68,
+          "label": "2026-12-07 21:14"
+        },
+        {
+          "time": 1796999999999,
+          "equity": 10121.32,
+          "label": "2026-12-11 22:39"
+        },
+        {
+          "time": 1797376499999,
+          "equity": 10295.3,
+          "label": "2026-12-16 07:14"
+        }
+      ]
+    },
+    "risk2pct": {
+      "riskPct": 0.02,
+      "finalEquity": 10586.85,
+      "returnPct": 5.87,
+      "maxDrawdownPct": 4.59,
+      "maxLossStreak": 2,
+      "curve": [
+        {
+          "time": 1795415099999,
+          "equity": 10000,
+          "label": "Start"
+        },
+        {
+          "time": 1795425599999,
+          "equity": 9757.6,
+          "label": "2026-11-23 17:19"
+        },
+        {
+          "time": 1796288699999,
+          "equity": 9541.18,
+          "label": "2026-12-03 17:04"
+        },
+        {
+          "time": 1796649299999,
+          "equity": 9885.8,
+          "label": "2026-12-07 21:14"
+        },
+        {
+          "time": 1796999999999,
+          "equity": 10234.97,
+          "label": "2026-12-11 22:39"
+        },
+        {
+          "time": 1797376499999,
+          "equity": 10586.85,
+          "label": "2026-12-16 07:14"
+        }
+      ]
+    },
+    "risk5pct": {
+      "riskPct": 0.05,
+      "finalEquity": 11433.52,
+      "returnPct": 14.34,
+      "maxDrawdownPct": 11.27,
+      "maxLossStreak": 2,
+      "curve": [
+        {
+          "time": 1795415099999,
+          "equity": 10000,
+          "label": "Start"
+        },
+        {
+          "time": 1795425599999,
+          "equity": 9394,
+          "label": "2026-11-23 17:19"
+        },
+        {
+          "time": 1796288699999,
+          "equity": 8873.1,
+          "label": "2026-12-03 17:04"
+        },
+        {
+          "time": 1796649299999,
+          "equity": 9674.34,
+          "label": "2026-12-07 21:14"
+        },
+        {
+          "time": 1796999999999,
+          "equity": 10528.59,
+          "label": "2026-12-11 22:39"
+        },
+        {
+          "time": 1797376499999,
+          "equity": 11433.52,
+          "label": "2026-12-16 07:14"
+        }
+      ]
+    }
+  },
+  "trades": [
+    {
+      "id": 1,
+      "day": "2026-11-23",
+      "model": "Model_A",
+      "dir": "SHORT",
+      "entryIdx": 797,
+      "entryTime": 1795415099999,
+      "entryTimeStr": "2026-11-23 14:24",
+      "entryPrice": 61512.7,
+      "stopPrice": 61862.2,
+      "targetPrice": 60720.6,
+      "obstaclePrice": 60720.6,
+      "swingPrice": 61584.2,
+      "swingTime": "2026-11-23 14:00",
+      "reason": "5m单间顶背离 + 15m单间顶背离 + 5m实体破前低 61584.2",
+      "mfeR": 1.17,
+      "maeR": 1.11,
+      "exitPrice": 61874.6,
+      "exitTime": 1795425599999,
+      "exitTimeStr": "2026-11-23 17:19",
+      "exitReason": "STOP_LOSS",
+      "grossR": -1.035,
+      "netR": -1.212
+    },
+    {
+      "id": 2,
+      "day": "2026-12-03",
+      "model": "Model_B",
+      "dir": "LONG",
+      "entryIdx": 3700,
+      "entryTime": 1796285999999,
+      "entryTimeStr": "2026-12-03 16:19",
+      "entryPrice": 56404.9,
+      "stopPrice": 55787.3,
+      "targetPrice": 57909.3,
+      "obstaclePrice": 58361.8,
+      "swingPrice": 56305.2,
+      "swingTime": "2026-12-03 16:00",
+      "reason": "B类实验: 1h空头背景 + 5m仅单内底背离 + 15m归零需求 + 破内部高点 56305.2 (看30m/1h EMA52)",
+      "mfeR": 0.01,
+      "maeR": 1.18,
+      "exitPrice": 55776.1,
+      "exitTime": 1796288699999,
+      "exitTimeStr": "2026-12-03 17:04",
+      "exitReason": "STOP_LOSS",
+      "grossR": -1.018,
+      "netR": -1.109
+    },
+    {
+      "id": 3,
+      "day": "2026-12-07",
+      "model": "Model_A",
+      "dir": "SHORT",
+      "entryIdx": 4872,
+      "entryTime": 1796637599999,
+      "entryTimeStr": "2026-12-07 17:59",
+      "entryPrice": 48050.8,
+      "stopPrice": 48789,
+      "targetPrice": 46661,
+      "obstaclePrice": 46661,
+      "swingPrice": 48086.1,
+      "swingTime": "2026-12-07 17:40",
+      "reason": "5m单间顶背离 + 15m单内顶背离 + 5m实体破前低 48086.1",
+      "mfeR": 2.25,
+      "maeR": 0.08,
+      "exitPrice": 46670.3,
+      "exitTime": 1796649299999,
+      "exitTimeStr": "2026-12-07 21:14",
+      "exitReason": "TAKE_PROFIT",
+      "grossR": 1.87,
+      "netR": 1.806
+    },
+    {
+      "id": 4,
+      "day": "2026-12-11",
+      "model": "Model_EMA52",
+      "dir": "SHORT",
+      "entryIdx": 6053,
+      "entryTime": 1796991899999,
+      "entryTimeStr": "2026-12-11 20:24",
+      "entryPrice": 46765.6,
+      "stopPrice": 47124.6,
+      "targetPrice": 46075.9,
+      "obstaclePrice": 46176.8,
+      "swingPrice": 46787,
+      "swingTime": "2026-12-11 20:00",
+      "reason": "4h/1h空头背景 + 15m反抽EMA52(46888.3)受阻 + 5m单间顶背离破低 46787",
+      "mfeR": 2.13,
+      "maeR": 0.25,
+      "exitPrice": 46085.1,
+      "exitTime": 1796999999999,
+      "exitTimeStr": "2026-12-11 22:39",
+      "exitReason": "TAKE_PROFIT",
+      "grossR": 1.896,
+      "netR": 1.766
+    },
+    {
+      "id": 5,
+      "day": "2026-12-16",
+      "model": "Model_EMA52",
+      "dir": "SHORT",
+      "entryIdx": 7311,
+      "entryTime": 1797369299999,
+      "entryTimeStr": "2026-12-16 05:14",
+      "entryPrice": 45304.3,
+      "stopPrice": 45593.7,
+      "targetPrice": 44752.7,
+      "obstaclePrice": 44606.7,
+      "swingPrice": 45319.4,
+      "swingTime": "2026-12-16 04:50",
+      "reason": "4h/1h空头背景 + 15m反抽EMA52(45267.4)受阻 + 5m单内顶背离破低 45319.4",
+      "mfeR": 1.96,
+      "maeR": 0.26,
+      "exitPrice": 44761.7,
+      "exitTime": 1797376499999,
+      "exitTimeStr": "2026-12-16 07:14",
+      "exitReason": "TAKE_PROFIT",
+      "grossR": 1.875,
+      "netR": 1.719
+    }
+  ]
+}

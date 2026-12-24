@@ -1,0 +1,9 @@
+bin/
+*.exe
+node_modules/
+.DS_Store
+*.log
+data/klines.json
+data/klines_180d.json
+data/klines_540d.json
+

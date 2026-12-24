@@ -1,0 +1,294 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildJournalArtifacts } from './build_journal.mjs';
+
+const WORK_DIR = path.dirname(fileURLToPath(import.meta.url));
+const d30 = JSON.parse(fs.readFileSync(path.join(WORK_DIR, 'data/backtest_v3_result.json'), 'utf8'));
+const d31 = JSON.parse(fs.readFileSync(path.join(WORK_DIR, 'data/backtest_v31_highwr_result.json'), 'utf8'));
+const d40 = JSON.parse(fs.readFileSync(path.join(WORK_DIR, 'data/backtest_v4_result.json'), 'utf8'));
+const livePath = path.join(WORK_DIR, 'data/paper_live_state.json');
+const live = fs.existsSync(livePath) ? JSON.parse(fs.readFileSync(livePath, 'utf8')) : null;
+
+function buildSvg(c10, c15, c20, c15s) {
+  const W = 880, H = 290, padL = 68, padR = 24, padT = 22, padB = 34;
+  const all = [...c10.curve, ...c15.curve, ...c20.curve, ...c15s.curve].map(p => p.equity);
+  const minY = Math.min(9000, ...all) * 0.96;
+  const maxY = Math.max(15000, ...all) * 1.04;
+  const toPath = arr => {
+    const n = Math.max(2, arr.length);
+    return arr.map((p, i) => {
+      const x = padL + (i / (n - 1)) * (W - padL - padR);
+      const y = padT + (1 - (p.equity - minY) / (maxY - minY)) * (H - padT - padB);
+      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+  };
+  const yVal = v => padT + (1 - (v - minY) / (maxY - minY)) * (H - padT - padB);
+  const ticks = [minY, 10000, (10000 + maxY) / 2, maxY].map(v => `
+    <line x1="${padL}" y1="${yVal(v).toFixed(1)}" x2="${W - padR}" y2="${yVal(v).toFixed(1)}" stroke="#23304d" stroke-dasharray="4 4"/>
+    <text x="${padL - 8}" y="${(yVal(v) + 4).toFixed(1)}" fill="#8b9bb4" font-size="11" text-anchor="end">${Math.round(v)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+    ${ticks}
+    <line x1="${padL}" y1="${yVal(10000).toFixed(1)}" x2="${W - padR}" y2="${yVal(10000).toFixed(1)}" stroke="#475569" stroke-width="1"/>
+    <path d="${toPath(c15s.curve)}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <path d="${toPath(c20.curve)}" fill="none" stroke="#f97316" stroke-width="1.9" opacity="0.88"/>
+    <path d="${toPath(c15.curve)}" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+    <path d="${toPath(c10.curve)}" fill="none" stroke="#22c55e" stroke-width="2.1"/>
+    <text x="${padL + 10}" y="36" fill="#22c55e" font-size="12">● 稳健三轨 (1.0% / 1.0% / 0.6%)：${c10.finalEquity}U (+${c10.returnPct}% | DD ${c10.maxDrawdownPct}%)</text>
+    <text x="${padL + 10}" y="54" fill="#38bdf8" font-size="12">● 推荐进阶三轨 (1.5% / 1.5% / 0.9%，并发 ≤ 3.9%)：${c15.finalEquity}U (+${c15.returnPct}% | DD ${c15.maxDrawdownPct}%)</text>
+    <text x="${padL + 10}" y="72" fill="#f97316" font-size="12">● 进取三轨 (2.0% / 2.0% / 1.2%)：${c20.finalEquity}U (+${c20.returnPct}% | DD ${c20.maxDrawdownPct}%)</text>
+    <text x="${padL + 10}" y="90" fill="#94a3b8" font-size="11.5">--- 压力测试：进阶三轨 @0.20% 高成本：${c15s.finalEquity}U (+${c15s.returnPct}% | DD ${c15s.maxDrawdownPct}%)</text>
+  </svg>`;
+}
+
+const badgeCls = t => t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30');
+
+function renderPanel(d, id, bannerHtml, maxLText) {
+  const liveHtml = d.livePositions.length
+    ? d.livePositions.map(p => {
+        const riskUsd = Math.round(150 * p.riskWeight);
+        const notional = Math.round(riskUsd / (p.stopPct / 100));
+        const lev = (notional / 10000).toFixed(2);
+        return `<div style="margin-bottom:6px;">
+          <span class="badge ${badgeCls(p.track)}">${p.track}</span>
+          <strong class="${p.dir === 'LONG' ? 'green' : 'red'}">${p.dir} @ ${p.entryPrice}</strong>
+          ｜ 止损 ${p.stopPrice} (${p.stopPct}%) ｜ 浮盈 <strong>${p.unrealizedR}R</strong>${p.partialTaken ? ' <span class="badge t2h">已0.8R平半</span>' : ''}
+          <div style="font-size:11.5px;color:#94a3b8;">按 10,000U 推荐进阶档：风控 ${riskUsd}U → 开仓约 ${notional}U（有效杠杆 ${lev}x）</div>
+        </div>`;
+      }).join('')
+    : `<div class="big blue">三轨均空仓等待（最新价 ${d.latestPrice}）</div>`;
+
+  const rows = d.recentTrades.map(t => `<tr>
+    <td><span class="badge ${badgeCls(t.track)}">${t.track}</span></td>
+    <td class="${t.dir === 'LONG' ? 'green' : 'red'}"><strong>${t.dir}</strong></td>
+    <td>${t.entryTimeStr}</td>
+    <td>${t.exitTimeStr}</td>
+    <td>${t.entryPrice}</td>
+    <td>${t.stopPrice} <span style="color:#64748b">(${t.stopPct}%)</span></td>
+    <td>${t.notionalUsd}U<div style="font-size:11px;color:#94a3b8">${t.btcQty} BTC | ${t.effLev}x</div></td>
+    <td>${t.exitPrice}</td>
+    <td class="${t.netR >= 0 ? 'green' : 'red'}"><strong>${t.netR > 0 ? '+' : ''}${t.netR}R</strong></td>
+    <td>${t.exitReason}</td>
+  </tr>`).join('\n');
+
+  return `<div id="${id}" class="panel">
+    <div class="ok">${bannerHtml}</div>
+    <div class="grid">
+      <div class="card" style="grid-column:span 2;">
+        <h3>当前三轨模拟持仓状态 (${d.scanTimeBjt} ｜ 最新价 ${d.latestPrice})</h3>
+        ${liveHtml}
+      </div>
+      <div class="card">
+        <h3>胜率 / 最大连亏 / PF</h3>
+        <div class="big gold">${d.overall.winRate}% <span style="font-size:14px;color:var(--muted);font-weight:500;">/ 连亏≤${maxLText}笔</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">加权净 R：+${d.overall.weightedR}R ｜ PF ${d.overall.pf}</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">0.20% 高成本压力测试：+${d.overall.stressWeightedR}R</div>
+      </div>
+      <div class="card">
+        <h3>推荐进阶三轨 (1.5%/1.5%/0.9%)</h3>
+        <div class="big blue">${d.curves.c15.finalEquity} U</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">540 天收益：+${d.curves.c15.returnPct}% ｜ 最大回撤：${d.curves.c15.maxDrawdownPct}%</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">并发极值止损 3.9% ≤ 5% ｜ 进取档 ${d.curves.c20.finalEquity} U</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>一、10,000 USDT 540 天三轨资金曲线（含 0.20% 高成本压力测试虚线）</h2>
+      ${buildSvg(d.curves.c10, d.curves.c15, d.curves.c20, d.curves.c15Stress)}
+    </div>
+
+    <div class="section">
+      <h2>二、三轨分账与三阶段独立盲测检验</h2>
+      <table>
+        <thead><tr><th>轨道 / 阶段</th><th>规则摘要</th><th>笔数</th><th>胜 / 负</th><th>胜率</th><th>加权净 R (0.14%)</th><th>高成本压力 (0.20%)</th><th>PF</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge t2h">2h 大波段轨</span></td><td>4h EMA52 + 2h BOS + K动 + 2h EMA52 跟踪 (1.0×)</td><td>${d.track2h.count}</td><td>${d.track2h.wins}/${d.track2h.losses}</td><td>${d.track2h.winRate}%</td><td class="green"><strong>+${d.track2h.weightedR}R</strong></td><td class="green">+${d.track2h.stressWeightedR}R</td><td>${d.track2h.pf}</td></tr>
+          <tr><td><span class="badge t1h">1h 主波段轨</span></td><td>4h EMA52 + 1h BOS + 零轴过滤 + 1h EMA60 跟踪 (1.0×)</td><td>${d.track1h.count}</td><td>${d.track1h.wins}/${d.track1h.losses}</td><td>${d.track1h.winRate}%</td><td class="green"><strong>+${d.track1h.weightedR}R</strong></td><td class="green">+${d.track1h.stressWeightedR}R</td><td>${d.track1h.pf}</td></tr>
+          <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>${d.track30m.count}</td><td>${d.track30m.wins}/${d.track30m.losses}</td><td>${d.track30m.winRate}%</td><td class="green"><strong>+${d.track30m.weightedR}R</strong></td><td class="green">+${d.track30m.stressWeightedR}R</td><td>${d.track30m.pf}</td></tr>
+          <tr><td><strong>Era 1（盲测 1）</strong></td><td>${d.eraLabels.era1}</td><td>${d.eras.era1.count}</td><td>${d.eras.era1.wins}/${d.eras.era1.losses}</td><td>${d.eras.era1.winRate}%</td><td class="green"><strong>+${d.eras.era1.weightedR}R</strong></td><td class="green">+${d.eras.era1.stressWeightedR}R</td><td>${d.eras.era1.pf}</td></tr>
+          <tr><td><strong>Era 2（盲测 2）</strong></td><td>${d.eraLabels.era2}</td><td>${d.eras.era2.count}</td><td>${d.eras.era2.wins}/${d.eras.era2.losses}</td><td>${d.eras.era2.winRate}%</td><td class="green"><strong>+${d.eras.era2.weightedR}R</strong></td><td class="green">+${d.eras.era2.stressWeightedR}R</td><td>${d.eras.era2.pf}</td></tr>
+          <tr><td><strong>Era 3（近半年）</strong></td><td>${d.eraLabels.era3}</td><td>${d.eras.era3.count}</td><td>${d.eras.era3.wins}/${d.eras.era3.losses}</td><td>${d.eras.era3.winRate}%</td><td class="green"><strong>+${d.eras.era3.weightedR}R</strong></td><td class="green">+${d.eras.era3.stressWeightedR}R</td><td>${d.eras.era3.pf}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>三、最近 40 笔交易明细（按推荐进阶三轨 1.5%/1.5%/0.9% 口径）</h2>
+      <table>
+        <thead><tr><th>轨道</th><th>方向</th><th>入场时间</th><th>出场时间</th><th>入场价</th><th>结构止损</th><th>开仓规模 / 有效杠杆</th><th>出场价</th><th>净 R</th><th>退出方式</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>`;
+}
+
+const b30Text = `<strong>v3.0 高收益趋势版（原版保留）：</strong>纯顺势长尾打法，540 天 <strong>${d30.overall.count} 笔</strong>，加权净 <strong>+${d30.overall.weightedR}R</strong>（PF ${d30.overall.pf}），进阶档 <strong>${d30.curves.c15.finalEquity} U (+${d30.curves.c15.returnPct}%)</strong>。特点：收益高，但胜率 ${d30.overall.winRate}%、需扛住连续止损。`;
+const b31Text = `<strong>v3.1 高胜率舒适版（防追高 ≤2.5ATR + 0.8R 先落袋 50%）：</strong>专为降低心态压力设计，胜率跃升至 <strong>${d31.overall.winRate}%</strong>、最大连亏腰斩至 <strong>${d31.overall.maxConsecLoss} 笔</strong>、进阶档回撤骤降至 <strong>${d31.curves.c15.maxDrawdownPct}%</strong>（收益 +${d31.curves.c15.returnPct}%），且全部 3 个半年盲测与 0.20% 高成本测试均稳健为正！`;
+const b40Text = `<strong>v4.0 四法深度融合版（K动+Brooks+缠论+SMC 4h溢价折价区）：</strong>540 天砍掉 45% 追高杀跌垃圾单（仅 <strong>${d40.overall.count} 笔</strong>），<strong>PF 跃升至 ${d40.overall.pf}</strong>、最大连亏腰斩至 <strong>${d40.overall.maxConsecLoss} 笔</strong>、加权净 <strong>+${d40.overall.weightedR}R</strong>（@0.20% 高成本仍有 +${d40.overall.stressWeightedR}R），进阶档 <strong>${d40.curves.c15.finalEquity} U (+${d40.curves.c15.returnPct}%)</strong> 而最大回撤暴降至 <strong>${d40.curves.c15.maxDrawdownPct}%</strong>！`;
+
+function buildLiveChallengeHtml(lv) {
+  if (!lv) return '';
+  const remMs = Math.max(0, lv.endTime - lv.lastScanTime);
+  const remD = Math.floor(remMs / 86400000);
+  const remH = Math.floor((remMs % 86400000) / 3600000);
+  const slugId = (verKey, status, track, entryTimeStr) => `${verKey}-${status}-${track}-${(entryTimeStr || '').replace(/[^0-9]/g, '')}`;
+  const renderPosList = (list, verKey) => list.length ? list.map(p => {
+    const tp08 = Number((p.dir === 'LONG' ? p.entry + 0.8 * p.initRisk : p.entry - 0.8 * p.initRisk).toFixed(1));
+    const trailStr = p.liveTrail ? `${p.liveTrail.trailLineName} ${p.liveTrail.trailLineVal}${p.liveTrail.lockedProfit ? '(已锁盈)' : ''}` : 'EMA跟踪';
+    return `
+    <div style="margin-top:6px;padding:7px 9px;background:#0f172a;border-radius:8px;font-size:12px;">
+      <div>
+        <span class="badge ${badgeCls(p.track)}">${p.track}</span>
+        <strong class="${p.dir === 'LONG' ? 'green' : 'red'}">${p.dir} @ ${p.entry}</strong>
+        ｜ 浮盈 <strong class="${p.unrealizedUsd >= 0 ? 'green' : 'red'}">${p.unrealizedUsd >= 0 ? '+' : ''}${p.unrealizedUsd}U (${p.unrealizedR}R)</strong>
+        ${p.partialTaken ? '<span class="badge t2h">已0.8R平半</span>' : ''}
+        <a href="journal.html#${slugId(verKey, 'open', p.track, p.entryTimeStr)}" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
+      </div>
+      <div style="margin-top:4px;color:#94a3b8;font-size:11.5px;">
+        🛡️ 硬止损 <strong class="red">${p.stop}</strong> (${p.stopPct}%) ｜ 📈 动态止盈 <strong style="color:#fde047;">${trailStr}</strong>${verKey === 'v31' ? ` ｜ 🎯 0.8R半仓 ${p.partialTaken ? p.partialPx + '(已平)' : tp08}` : ''} ｜ 仓位 ${p.notionalUsd}U (${p.effLev}x)
+      </div>
+    </div>`;
+  }).join('') : `<div style="margin-top:6px;font-size:12px;color:#94a3b8;">当前空仓等待实时收盘信号（严守已收盘 K 线触发，不提前抢跑）</div>`;
+
+  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40;
+  const allClosed = [
+    ...s30.trades.map(t => ({ ...t, ver: 'v3.0高收益', verKey: 'v30' })),
+    ...s31.trades.map(t => ({ ...t, ver: 'v3.1高胜率', verKey: 'v31' })),
+    ...(s40 ? s40.trades.map(t => ({ ...t, ver: 'v4.0四法融合', verKey: 'v40' })) : [])
+  ].sort((a, b) => (b.exitTimeStr || '').localeCompare(a.exitTimeStr || ''));
+
+  const formatDur = (sStr, eStr) => {
+    const s = Date.parse((sStr || '').replace(' ', 'T') + ':00+08:00');
+    const e = Date.parse((eStr || '').replace(' ', 'T') + ':00+08:00');
+    if (Number.isNaN(s) || Number.isNaN(e) || e < s) return '-';
+    const mins = Math.round((e - s) / 60000);
+    const d = Math.floor(mins / 1440), h = Math.floor((mins % 1440) / 60), m = mins % 60;
+    return `${d ? d + '天' : ''}${h ? h + '小时' : ''}${m || (!d && !h) ? m + '分' : ''}`;
+  };
+  const closedHtml = allClosed.length
+    ? `<table style="margin-top:12px;"><thead><tr><th>版本</th><th>轨道</th><th>方向</th><th>入场时间</th><th>出场时间</th><th>持仓时长</th><th>入场→出场</th><th>仓位/杠杆</th><th>净 R</th><th>盈亏 (USDT)</th><th>退出方式</th><th>做单逻辑</th></tr></thead><tbody>` +
+      allClosed.map(t => `<tr><td>${t.ver}</td><td><span class="badge ${badgeCls(t.track)}">${t.track}</span></td><td class="${t.dir === 'LONG' ? 'green' : 'red'}"><strong>${t.dir}</strong></td><td>${t.entryTimeStr}</td><td>${t.exitTimeStr}</td><td>${formatDur(t.entryTimeStr, t.exitTimeStr)}</td><td>${t.entryPrice} → ${t.exitPrice}</td><td>${t.notionalUsd}U (${t.effLev}x)</td><td class="${t.netR >= 0 ? 'green' : 'red'}"><strong>${t.netR > 0 ? '+' : ''}${t.netR}R</strong></td><td class="${t.pnlUsd >= 0 ? 'green' : 'red'}"><strong>${t.pnlUsd >= 0 ? '+' : ''}${t.pnlUsd}U</strong></td><td>${t.exitReason}</td><td><a href="journal.html#${slugId(t.verKey, 'closed', t.track, t.entryTimeStr)}" style="color:#38bdf8;text-decoration:none;font-weight:600;white-space:nowrap;">📖 查看详情→</a></td></tr>`).join('') + `</tbody></table>`
+    : `<div style="margin-top:10px;font-size:12.5px;color:#94a3b8;">前瞻挑战运行中，尚无已平仓记录（每 30 分钟自动按币安真实已收盘 K 线推进并永久记账，零事后修改）。</div>`;
+
+  return `<div class="section" style="border:1.5px solid #0284c7;background:linear-gradient(180deg,#10203a 0%,#131c31 100%);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+      <h2 style="margin:0;border-left-color:#f97316;">🔥 7 天实时前瞻模拟实战战报（v3.0 / v3.1 / v4.0 三账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <a href="journal.html" style="display:inline-block;text-decoration:none;background:#ca8a04;color:#fff;padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:700;">📖 打开逐笔做单逻辑复盘页 →</a>
+        <div style="font-size:12.5px;color:#cbd5e1;">
+          周期：<strong>${lv.startTimeStr} ~ ${lv.endTimeStr}</strong>（剩余 <strong>${remD}天 ${remH}小时</strong>）｜ 巡检第 <strong>#${lv.scanCount}</strong> 次 (${lv.lastScanStr})
+        </div>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">
+      币安 BTCUSDT 实时价：<strong style="color:#fde047;font-size:15px;">${lv.livePrice}</strong> ｜
+      4h 背景：<strong>${lv.marketSnapshot.h4Bias}</strong> (EMA52=${lv.marketSnapshot.h4Ema52}) ｜
+      1h 背景：<strong>${lv.marketSnapshot.h1Bias}</strong> (EMA52=${lv.marketSnapshot.h1Ema52}) ｜
+      风控档位：${lv.riskProfile}
+    </div>
+    <div class="grid" style="margin-bottom:8px;">
+      <div class="card" style="border-color:#0284c7;">
+        <h3>🚀 v3.0 高收益版 · 7天实战 (10,000U起)</h3>
+        <div class="big ${s30.returnPct >= 0 ? 'green' : 'red'}">${s30.totalEquity} U <span style="font-size:14px;">(${s30.returnPct >= 0 ? '+' : ''}${s30.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s30.realizedEquity}U ｜ 浮盈：${s30.floatingUsd >= 0 ? '+' : ''}${s30.floatingUsd}U ｜ 已平：${s30.closedCount}笔 (胜率 ${s30.winRate}%)</div>
+        ${renderPosList(s30.openPositions, 'v30')}
+      </div>
+      <div class="card" style="border-color:#16a34a;">
+        <h3>🛡️ v3.1 高胜率舒适版 · 7天实战 (10,000U起)</h3>
+        <div class="big ${s31.returnPct >= 0 ? 'green' : 'red'}">${s31.totalEquity} U <span style="font-size:14px;">(${s31.returnPct >= 0 ? '+' : ''}${s31.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s31.realizedEquity}U ｜ 浮盈：${s31.floatingUsd >= 0 ? '+' : ''}${s31.floatingUsd}U ｜ 已平：${s31.closedCount}笔 (胜率 ${s31.winRate}%)</div>
+        ${renderPosList(s31.openPositions, 'v31')}
+      </div>
+      ${s40 ? `<div class="card" style="border-color:#eab308;">
+        <h3>⚡ v4.0 四法融合版 · 7天实战 (10,000U起)</h3>
+        <div class="big ${s40.returnPct >= 0 ? 'green' : 'red'}">${s40.totalEquity} U <span style="font-size:14px;">(${s40.returnPct >= 0 ? '+' : ''}${s40.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s40.realizedEquity}U ｜ 浮盈：${s40.floatingUsd >= 0 ? '+' : ''}${s40.floatingUsd}U ｜ 已平：${s40.closedCount}笔 (胜率 ${s40.winRate}%)</div>
+        ${renderPosList(s40.openPositions, 'v40')}
+      </div>` : ''}
+    </div>
+    ${closedHtml}
+  </div>`;
+}
+
+const html = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>BTC 模拟交易工作台（v3.0 高收益版 / v3.1 高胜率版 双切）</title>
+<style>
+  :root { --bg:#0b1120; --card:#131c31; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --orange:#f97316; --gold:#eab308; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--text); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.5; }
+  .wrap { max-width:1320px; margin:0 auto; }
+  .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+  h1 { margin:0; font-size:23px; }
+  .sub { color:var(--muted); font-size:13px; margin-bottom:16px; }
+  .tabs { display:flex; gap:10px; background:#0f172a; padding:5px; border-radius:12px; border:1px solid var(--border); }
+  .tab { border:none; background:transparent; color:var(--muted); padding:9px 16px; border-radius:8px; font-size:13.5px; font-weight:600; cursor:pointer; transition:all .15s; }
+  .tab:hover { color:#fff; }
+  .tab.active-30 { background:#0284c7; color:#fff; }
+  .tab.active-31 { background:#16a34a; color:#fff; }
+  .tab.active-40 { background:#ca8a04; color:#fff; }
+  .panel { display:none; }
+  .panel.show { display:block; }
+  .ok { background:#0c291e; border:1px solid #15803d; color:#bbf7d0; padding:12px 16px; border-radius:10px; font-size:13px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .card h3 { margin:0 0 8px; font-size:13px; color:var(--muted); font-weight:500; }
+  .big { font-size:22px; font-weight:700; }
+  .green { color:var(--green); } .red { color:var(--red); } .blue { color:var(--blue); } .orange { color:var(--orange); } .gold { color:var(--gold); }
+  .section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; overflow-x:auto; }
+  h2 { margin:0 0 12px; font-size:16px; border-left:3px solid var(--blue); padding-left:10px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:9px 8px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--muted); white-space:nowrap; }
+  .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }
+  .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
+  @media (max-width:680px) {
+    body { padding:12px; }
+    h1 { font-size:18px; }
+    .tabs { width:100%; overflow-x:auto; flex-wrap:nowrap; }
+    .tab { padding:7px 11px; font-size:12px; white-space:nowrap; }
+    .section { padding:13px; }
+    .big { font-size:19px; }
+    table { font-size:11.5px; }
+    th, td { padding:6px 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>BTC 模拟交易与回测工作台（三版本对照 + 7天前瞻实战）</h1>
+    <div class="tabs">
+      <button id="btn40" class="tab active-40" onclick="switchTab('v40')">⚡ v4.0 四法融合 (PF ${d40.overall.pf} / DD ${d40.curves.c15.maxDrawdownPct}%)</button>
+      <button id="btn30" class="tab" onclick="switchTab('v30')">🚀 v3.0 高收益版 (+99.2R)</button>
+      <button id="btn31" class="tab" onclick="switchTab('v31')">🛡️ v3.1 高胜率版 (胜率 ${d31.overall.winRate}%)</button>
+    </div>
+  </div>
+  <div class="sub">540 天历史回测区间：${d30.range} ｜ 币安 BTCUSDT 永续合约 ｜ 双边成本 0.14%（含 0.20% 压力测试）｜ 严禁自动实盘</div>
+
+  ${buildLiveChallengeHtml(live)}
+
+  ${renderPanel(d40, 'panel-v40', b40Text, String(d40.overall.maxConsecLoss))}
+  ${renderPanel(d30, 'panel-v30', b30Text, '32')}
+  ${renderPanel(d31, 'panel-v31', b31Text, String(d31.overall.maxConsecLoss))}
+</div>
+<script>
+  function switchTab(id) {
+    document.getElementById('panel-v40').classList.toggle('show', id === 'v40');
+    document.getElementById('panel-v30').classList.toggle('show', id === 'v30');
+    document.getElementById('panel-v31').classList.toggle('show', id === 'v31');
+    document.getElementById('btn40').className = 'tab' + (id === 'v40' ? ' active-40' : '');
+    document.getElementById('btn30').className = 'tab' + (id === 'v30' ? ' active-30' : '');
+    document.getElementById('btn31').className = 'tab' + (id === 'v31' ? ' active-31' : '');
+  }
+  switchTab('v40');
+</script>
+</body>
+</html>`;
+
+fs.writeFileSync(path.join(WORK_DIR, 'index.html'), html);
+buildJournalArtifacts(live);
+console.log('Updated index.html, journal.html, and LIVE_TRADE_JOURNAL.md');

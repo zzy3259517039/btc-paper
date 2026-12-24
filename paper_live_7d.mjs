@@ -1,0 +1,575 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const WORK_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DATA_DIR = path.join(WORK_DIR, 'data');
+const STATE_PATH = path.join(DATA_DIR, 'paper_live_state.json');
+const LOG_PATH = path.join(DATA_DIR, 'paper_live_log.jsonl');
+
+const BASE = 'https://fapi.binance.com';
+const FALLBACK_BASE = 'https://data-api.binance.vision';
+const SYMBOL = 'BTCUSDT';
+const COST_PER_SIDE = 0.0007; // 0.14% round-trip
+const INITIAL_EQUITY = 10000;
+const BASE_RISK_PCT = 0.015;  // 推荐进阶档: 2h=1.5%, 1h=1.5%, 30m=0.9% (并发极值 3.9% <= 5%)
+
+function toBjtStr(ms) { return new Date(ms + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' '); }
+function logEvent(evt) {
+  fs.appendFileSync(LOG_PATH, JSON.stringify({ bjt: toBjtStr(Date.now()), ...evt }) + '\n');
+}
+
+async function fetchJson(url) {
+  for (let a = 0; a < 3; a++) {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    } catch (e) {
+      if (a === 2) throw e;
+      await new Promise(res => setTimeout(res, 500 * (a + 1)));
+    }
+  }
+}
+
+async function fetchLiveData() {
+  const now = Date.now();
+  let ticker, k30, k1h, k4h;
+  try {
+    [ticker, k30, k1h, k4h] = await Promise.all([
+      fetchJson(`${BASE}/fapi/v1/ticker/price?symbol=${SYMBOL}`),
+      fetchJson(`${BASE}/fapi/v1/klines?symbol=${SYMBOL}&interval=30m&limit=500`),
+      fetchJson(`${BASE}/fapi/v1/klines?symbol=${SYMBOL}&interval=1h&limit=500`),
+      fetchJson(`${BASE}/fapi/v1/klines?symbol=${SYMBOL}&interval=4h&limit=300`)
+    ]);
+  } catch (err) {
+    console.warn(`[WARN] Primary Binance Futures API failed (${err.message}), falling back to global data-api.binance.vision...`);
+    [ticker, k30, k1h, k4h] = await Promise.all([
+      fetchJson(`${FALLBACK_BASE}/api/v3/ticker/price?symbol=${SYMBOL}`),
+      fetchJson(`${FALLBACK_BASE}/api/v3/klines?symbol=${SYMBOL}&interval=30m&limit=500`),
+      fetchJson(`${FALLBACK_BASE}/api/v3/klines?symbol=${SYMBOL}&interval=1h&limit=500`),
+      fetchJson(`${FALLBACK_BASE}/api/v3/klines?symbol=${SYMBOL}&interval=4h&limit=300`)
+    ]);
+  }
+  const mapK = arr => arr.map(k => ({
+    openTime: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5],
+    closeTime: k[6], closed: k[6] < now
+  })).filter(b => b.closed);
+
+  const b30 = mapK(k30), b1h = mapK(k1h), b4h = mapK(k4h);
+  // Synthesize causal 2h from closed 1h bars
+  const b2h = [];
+  let cur = null;
+  for (const b of b1h) {
+    const bucket = Math.floor(b.openTime / (2 * 3600000)) * (2 * 3600000);
+    if (!cur || cur.openTime !== bucket) {
+      if (cur && cur.count === 2) b2h.push(cur);
+      cur = { openTime: bucket, closeTime: b.closeTime, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, closed: true, count: 1 };
+    } else {
+      cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v += b.v; cur.closeTime = b.closeTime; cur.count++;
+    }
+  }
+  if (cur && cur.count === 2) b2h.push(cur);
+
+  return { now, livePrice: +ticker.price, b30, b1h, b2h, b4h };
+}
+
+function calcEMA(vals, period) {
+  const k = 2 / (period + 1), out = new Float64Array(vals.length);
+  let ema = vals[0]; out[0] = ema;
+  for (let i = 1; i < vals.length; i++) { ema = (vals[i] - ema) * k + ema; out[i] = ema; }
+  return out;
+}
+function calcATR(bars, period = 14) {
+  const out = new Float64Array(bars.length);
+  let atr = bars[0].h - bars[0].l; out[0] = atr;
+  for (let i = 1; i < bars.length; i++) {
+    const tr = Math.max(bars[i].h - bars[i].l, Math.abs(bars[i].h - bars[i - 1].c), Math.abs(bars[i].l - bars[i - 1].c));
+    atr = (atr * (period - 1) + tr) / period; out[i] = atr;
+  }
+  return out;
+}
+function calcIndicators(bars) {
+  const cl = bars.map(b => b.c);
+  const ema12 = calcEMA(cl, 12), ema26 = calcEMA(cl, 26);
+  const ema24 = calcEMA(cl, 24), ema52 = calcEMA(cl, 52), ema60 = calcEMA(cl, 60);
+  const dif = new Float64Array(cl.length);
+  for (let i = 0; i < cl.length; i++) dif[i] = ema12[i] - ema26[i];
+  const dea = calcEMA(dif, 9), macd = new Float64Array(cl.length), atr = calcATR(bars, 14);
+  for (let i = 0; i < cl.length; i++) macd[i] = 2 * (dif[i] - dea[i]);
+  return { ema24, ema52, ema60, dif, dea, macd, atr };
+}
+function alignHTF(baseBars, htfBars) {
+  const idxMap = new Int32Array(baseBars.length).fill(-1);
+  let h = 0;
+  for (let i = 0; i < baseBars.length; i++) {
+    const t = baseBars[i].closeTime;
+    while (h + 1 < htfBars.length && htfBars[h + 1].closeTime <= t) h++;
+    if (htfBars[h].closeTime <= t) idxMap[i] = h;
+  }
+  return idxMap;
+}
+function buildCausalSwings(bars, piv = 2) {
+  const n = bars.length, swingH = new Array(n).fill(null), swingL = new Array(n).fill(null);
+  let curH = null, curL = null;
+  for (let i = 0; i < n; i++) {
+    const p = i - piv;
+    if (p >= piv) {
+      let isH = true, isL = true;
+      for (let k = 1; k <= piv; k++) {
+        if (bars[p].h <= bars[p - k].h || bars[p].h < bars[p + k].h) isH = false;
+        if (bars[p].l >= bars[p - k].l || bars[p].l > bars[p + k].l) isL = false;
+      }
+      if (isH) curH = { price: bars[p].h, idx: p };
+      if (isL) curL = { price: bars[p].l, idx: p };
+    }
+    swingH[i] = curH; swingL[i] = curL;
+  }
+  return { swingH, swingL };
+}
+
+function buildEntryLogic(td, i, dir, stop, swH, swL, htf, cfg, accEquity, riskUsd, stopPct, notionalUsd, effLev) {
+  const { trackId, bars, ind } = td;
+  const b = bars[i];
+  const pdPct = (htf.h4High > htf.h4Low) ? Number((((b.c - htf.h4Low) / (htf.h4High - htf.h4Low)) * 100).toFixed(1)) : 50;
+  const pdZone = pdPct <= 22 ? '深度折价区(地板区)' : pdPct <= 45 ? '折价区(偏低)' : pdPct <= 55 ? '均衡区(中轴)' : pdPct <= 78 ? '溢价区(偏高)' : '深度溢价区(天花板区)';
+  const distAtr = Number((Math.abs(b.c - ind.ema52[i]) / Math.max(1e-6, ind.atr[i])).toFixed(2));
+  const swRef = dir === 'LONG' ? swH : swL;
+  const swTimeStr = swRef ? toBjtStr(bars[swRef.idx].closeTime) : '-';
+
+  // Find exact bar that produced structural stop
+  let stopBarIdx = i;
+  for (let k = Math.max(0, i - cfg.stopLookback); k <= i; k++) {
+    if (dir === 'LONG' ? (bars[k].l < bars[stopBarIdx].l) : (bars[k].h > bars[stopBarIdx].h)) stopBarIdx = k;
+  }
+  const stopExtreme = dir === 'LONG' ? bars[stopBarIdx].l : bars[stopBarIdx].h;
+  const stopBarTimeStr = toBjtStr(bars[stopBarIdx].closeTime);
+
+  const brooksSameDir = dir === 'LONG' ? (b.c > b.o) : (b.c < b.o);
+  const macdExpanding = dir === 'LONG' ? (ind.macd[i] > ind.macd[i - 1]) : (ind.macd[i] < ind.macd[i - 1]);
+  const pdOk = dir === 'LONG' ? pdPct <= 78 : pdPct >= 22;
+  const v31Pass = distAtr <= 2.5;
+  const v40Pass = brooksSameDir && macdExpanding && pdOk;
+
+  const v40Fails = [];
+  if (!pdOk) v40Fails.push(`4h区间位置 ${pdPct}%（${dir === 'LONG' ? '>78%高位防追多' : '<22%地板防追空'}）`);
+  if (!brooksSameDir) v40Fails.push(`信号K线为${b.c >= b.o ? '阳线' : '阴线'}（与${dir}方向相反）`);
+  if (!macdExpanding) v40Fails.push(`MACD柱未向${dir}方向放大`);
+
+  return {
+    h4Close: Number(htf.h4Close.toFixed(1)),
+    h4Ema52: Number(htf.h4Ema52.toFixed(1)),
+    h1Close: htf.h1Close !== null ? Number(htf.h1Close.toFixed(1)) : null,
+    h1Ema52: htf.h1Ema52 !== null ? Number(htf.h1Ema52.toFixed(1)) : null,
+    h4High: Number(htf.h4High.toFixed(1)),
+    h4Low: Number(htf.h4Low.toFixed(1)),
+    pdPct, pdZone,
+    swingPx: swRef ? Number(swRef.price.toFixed(1)) : null,
+    swingTimeStr: swTimeStr,
+    barOpen: Number(b.o.toFixed(1)),
+    barClose: Number(b.c.toFixed(1)),
+    barHigh: Number(b.h.toFixed(1)),
+    barLow: Number(b.l.toFixed(1)),
+    brooksSameDir,
+    ema24: Number(ind.ema24[i].toFixed(1)),
+    ema52: Number(ind.ema52[i].toFixed(1)),
+    ema60: Number(ind.ema60[i].toFixed(1)),
+    atr: Number(ind.atr[i].toFixed(1)),
+    distAtr,
+    dif: Number(ind.dif[i].toFixed(2)),
+    dea: Number(ind.dea[i].toFixed(2)),
+    macd: Number(ind.macd[i].toFixed(2)),
+    prevMacd: Number(ind.macd[i - 1].toFixed(2)),
+    macdExpanding,
+    stopExtreme: Number(stopExtreme.toFixed(1)),
+    stopBarTimeStr,
+    stopLookback: cfg.stopLookback,
+    stopBufPct: Number((cfg.stopBuf * 100).toFixed(2)),
+    trailRule: cfg.trail === 'ema60' ? `${trackId.slice(0, 3)} EMA60` : `${trackId.slice(0, 3)} EMA52`,
+    accEquityAtEntry: Number(accEquity.toFixed(2)),
+    riskPct: Number((BASE_RISK_PCT * cfg.riskWeight * 100).toFixed(2)),
+    riskUsd, stopPct, notionalUsd, effLev,
+    crossCompare: {
+      v30: '放行（满足大级别EMA52 + BOS破结构 + MACD同向）',
+      v31: v31Pass ? `放行（距本周期EMA52仅 ${distAtr} ATR ≤ 2.5 ATR）` : `拦截（距本周期EMA52达 ${distAtr} ATR > 2.5 ATR，触发防追高）`,
+      v40: v40Pass ? `放行（4h位置 ${pdPct}% 合格 + Brooks同向K线 + MACD柱放大）` : `拦截（${v40Fails.join('；')}）`
+    }
+  };
+}
+
+function buildExitLogic(td, i, pos, exitPx, reason) {
+  const b = td.bars[i];
+  const trailLineName = td.cfg.trail === 'ema60' ? 'EMA60' : 'EMA52';
+  const trailLineVal = Number((td.cfg.trail === 'ema60' ? td.ind.ema60[i] : td.ind.ema52[i]).toFixed(1));
+  const maxFavR = Number((pos.maxFavR || 0).toFixed(2));
+  const isLong = pos.dir === 'LONG';
+
+  let plainReason = '';
+  let reviewNote = '';
+  if (reason.includes('STOP_LOSS') || reason.includes('+SL')) {
+    plainReason = `K线盘中${isLong ? '最低触及 ' + b.l : '最高触及 ' + b.h}，跌破/突破结构止损位 ${pos.stop}，严格按原结构止损离场。`;
+    reviewNote = pos.entryLogic && ((isLong && pos.entryLogic.pdPct > 78) || (!isLong && pos.entryLogic.pdPct < 22))
+      ? `复盘归因：开仓时4h位置处于 ${pos.entryLogic.pdPct}%（${pos.entryLogic.pdZone}），属于极端位置追单，因此 v4.0 规则提前过滤掉了这笔亏损单。`
+      : `复盘归因：持仓期间最高浮盈仅 ${maxFavR}R，结构破坏后按原止损截断亏损，属于正常系统试错成本。`;
+  } else if (reason.includes('TRAIL_EMA')) {
+    plainReason = `持仓满 ${pos.barsHeld} 根K线后，收盘价 ${b.c} ${isLong ? '跌破' : '站回'}本周期跟踪线 ${trailLineName} (${trailLineVal})，触发均线跟踪离场。`;
+    const savedVsSl = pos.dir === 'LONG' ? (exitPx - pos.stop) / pos.initRisk : (pos.stop - exitPx) / pos.initRisk;
+    if ((isLong && exitPx > pos.entry) || (!isLong && exitPx < pos.entry)) {
+      reviewNote = `复盘归因：成功吃到波段趋势，持仓最高浮盈曾达 ${maxFavR}R，最终通过 ${trailLineName} 动态移动止盈锁住利润。`;
+    } else {
+      const pdWarn = pos.entryLogic && ((isLong && pos.entryLogic.pdPct > 78) || (!isLong && pos.entryLogic.pdPct < 22))
+        ? `另：开仓位于4h ${pos.entryLogic.pdPct}%（${pos.entryLogic.pdZone}），v4.0 已成功拦截该笔单。`
+        : '';
+      reviewNote = `复盘归因：行情未能延续（最高浮盈仅 ${maxFavR}R），但 ${trailLineName} 提前止损离场，比硬扛到原止损 ${pos.stop} 少亏了约 ${Math.max(0, savedVsSl).toFixed(2)}R。${pdWarn}`;
+    }
+  } else {
+    plainReason = `持仓达到最大周期上限 (${td.cfg.maxBars} 根K线)，按时间止损收盘价 ${b.c} 平仓。`;
+    reviewNote = `复盘归因：长时间横盘未走出单边，释放保证金与风险额度。`;
+  }
+
+  return {
+    exitBarOpen: Number(b.o.toFixed(1)),
+    exitBarHigh: Number(b.h.toFixed(1)),
+    exitBarLow: Number(b.l.toFixed(1)),
+    exitBarClose: Number(b.c.toFixed(1)),
+    trailLineName, trailLineVal,
+    barsHeld: pos.barsHeld,
+    maxFavR,
+    partialTaken: !!pos.partialTaken,
+    partialPx: pos.partialPx || 0,
+    partialTimeStr: pos.partialTimeStr || '',
+    partialRealizedUsd: pos.partialRealizedUsd || 0,
+    plainReason,
+    reviewNote
+  };
+}
+
+function advanceAccount(accName, acc, tracksData, endTime, mode) {
+  const isV31 = mode === 'v31', isV40 = mode === 'v40';
+  const actions = [];
+  for (const td of tracksData) {
+    const { trackId, bars, ind, sw, htfChecks, cfg } = td;
+    const lastTs = acc.lastProcessedCloseTime[trackId] || 0;
+    for (let i = 80; i < bars.length; i++) {
+      const b = bars[i], p = bars[i - 1];
+      if (b.closeTime <= lastTs) continue;
+      if (b.closeTime > endTime) break;
+
+      let pos = acc.positions[trackId];
+      if (pos) {
+        pos.barsHeld = (pos.barsHeld || 0) + 1;
+        let exitPx = null, reason = null;
+        const fav = pos.dir === 'LONG' ? (b.h - pos.entry) / pos.initRisk : (pos.entry - b.l) / pos.initRisk;
+        pos.maxFavR = Number(Math.max(pos.maxFavR || 0, fav).toFixed(2));
+        const stopHit = pos.dir === 'LONG' ? (b.l <= pos.stop) : (b.h >= pos.stop);
+
+        if (stopHit) {
+          exitPx = pos.stop;
+          reason = pos.partialTaken ? 'PARTIAL_0.8R+SL' : 'STOP_LOSS';
+        } else {
+          if (isV31 && !pos.partialTaken && fav >= 0.8) {
+            pos.partialTaken = true;
+            pos.partialPx = Number((pos.dir === 'LONG' ? pos.entry + 0.8 * pos.initRisk : pos.entry - 0.8 * pos.initRisk).toFixed(1));
+            pos.partialTimeStr = toBjtStr(b.closeTime);
+            const g1 = pos.dir === 'LONG' ? (pos.partialPx - pos.entry) : (pos.entry - pos.partialPx);
+            const r1 = (g1 - (pos.entry + pos.partialPx) * COST_PER_SIDE) / pos.initRisk;
+            const realizedPartUsd = Number((pos.riskUsd * 0.5 * r1).toFixed(2));
+            acc.equity = Number((acc.equity + realizedPartUsd).toFixed(2));
+            pos.partialRealizedUsd = realizedPartUsd;
+            pos.partialR = Number(r1.toFixed(3));
+            actions.push({ acc: accName, type: 'PARTIAL_TP', track: trackId, dir: pos.dir, px: pos.partialPx, pnlUsd: realizedPartUsd, time: toBjtStr(b.closeTime) });
+            logEvent({ acc: accName, type: 'PARTIAL_TP', track: trackId, dir: pos.dir, px: pos.partialPx, pnlUsd: realizedPartUsd, barClose: toBjtStr(b.closeTime) });
+          }
+          const trailLine = cfg.trail === 'ema60' ? ind.ema60[i] : ind.ema52[i];
+          const trailName = cfg.trail === 'ema60' ? 'TRAIL_EMA60' : 'TRAIL_EMA52';
+          if (pos.dir === 'LONG') {
+            if (b.c < trailLine && pos.barsHeld >= 3) { exitPx = b.c; reason = pos.partialTaken ? `PARTIAL_0.8R+${trailName}` : trailName; }
+            else if (pos.barsHeld >= cfg.maxBars) { exitPx = b.c; reason = 'TIME'; }
+          } else {
+            if (b.c > trailLine && pos.barsHeld >= 3) { exitPx = b.c; reason = pos.partialTaken ? `PARTIAL_0.8R+${trailName}` : trailName; }
+            else if (pos.barsHeld >= cfg.maxBars) { exitPx = b.c; reason = 'TIME'; }
+          }
+        }
+
+        if (exitPx !== null) {
+          const remainFrac = pos.partialTaken ? 0.5 : 1.0;
+          const g2 = pos.dir === 'LONG' ? (exitPx - pos.entry) : (pos.entry - exitPx);
+          const r2 = (g2 - (pos.entry + exitPx) * COST_PER_SIDE) / pos.initRisk;
+          const remUsd = Number((pos.riskUsd * remainFrac * r2).toFixed(2));
+          acc.equity = Number((acc.equity + remUsd).toFixed(2));
+          const totalUsd = Number(((pos.partialRealizedUsd || 0) + remUsd).toFixed(2));
+          const totalNetR = Number((pos.partialTaken ? (0.5 * pos.partialR + 0.5 * r2) : r2).toFixed(3));
+          const exitLogic = buildExitLogic(td, i, pos, exitPx, reason);
+          acc.trades.push({
+            track: trackId, dir: pos.dir,
+            entryTimeStr: pos.entryTimeStr, exitTimeStr: toBjtStr(b.closeTime),
+            entryPrice: pos.entry, stopPrice: pos.stop, exitPrice: Number(exitPx.toFixed(1)),
+            stopPct: pos.stopPct, notionalUsd: pos.notionalUsd, btcQty: pos.btcQty, effLev: pos.effLev,
+            riskUsd: pos.riskUsd, netR: totalNetR, pnlUsd: totalUsd, exitReason: reason, reason: pos.reason,
+            entryLogic: pos.entryLogic || null,
+            exitLogic
+          });
+          acc.positions[trackId] = null;
+          acc.cooldownBars[trackId] = 2;
+          actions.push({ acc: accName, type: 'CLOSE', track: trackId, dir: pos.dir, exitPx, totalNetR, pnlUsd: totalUsd, reason, time: toBjtStr(b.closeTime) });
+          logEvent({ acc: accName, type: 'CLOSE', track: trackId, dir: pos.dir, exitPx, totalNetR, pnlUsd: totalUsd, reason, barClose: toBjtStr(b.closeTime) });
+        }
+        acc.lastProcessedCloseTime[trackId] = b.closeTime;
+        continue;
+      }
+
+      if ((acc.cooldownBars[trackId] || 0) > 0) {
+        acc.cooldownBars[trackId]--;
+        acc.lastProcessedCloseTime[trackId] = b.closeTime;
+        continue;
+      }
+
+      const swH = sw.swingH[i], swL = sw.swingL[i];
+      if (swH && swL) {
+        const htf = htfChecks(i);
+        const { bull, bear, h4High, h4Low } = htf;
+        let sig = null;
+        if (bull && b.c > swH.price && p.c <= swH.price && b.c > ind.ema52[i] && ind.dif[i] > ind.dea[i]) {
+          const zOk = !cfg.zeroAxisFilter || ind.dif[i] > 0 || ind.ema24[i] > ind.ema52[i];
+          const acOk = !isV31 || (b.c - ind.ema52[i]) <= 2.5 * ind.atr[i];
+          const v4Ok = !isV40 || (b.c > b.o && ind.macd[i] > ind.macd[i - 1] && !(h4High > h4Low && (b.c - h4Low) / (h4High - h4Low) > 0.78));
+          if (zOk && acOk && v4Ok) {
+            const stop = Math.min(...bars.slice(i - cfg.stopLookback, i + 1).map(x => x.l)) * (1 - cfg.stopBuf);
+            sig = { dir: 'LONG', stop, reason: `${trackId}顺势BOS破高 ${swH.price}${isV31 ? ' + 防追高' : isV40 ? ' + 四法PD/K柱' : ''}` };
+          }
+        } else if (bear && b.c < swL.price && p.c >= swL.price && b.c < ind.ema52[i] && ind.dif[i] < ind.dea[i]) {
+          const zOk = !cfg.zeroAxisFilter || ind.dif[i] < 0 || ind.ema24[i] < ind.ema52[i];
+          const acOk = !isV31 || (ind.ema52[i] - b.c) <= 2.5 * ind.atr[i];
+          const v4Ok = !isV40 || (b.c < b.o && ind.macd[i] < ind.macd[i - 1] && !(h4High > h4Low && (b.c - h4Low) / (h4High - h4Low) < 0.22));
+          if (zOk && acOk && v4Ok) {
+            const stop = Math.max(...bars.slice(i - cfg.stopLookback, i + 1).map(x => x.h)) * (1 + cfg.stopBuf);
+            sig = { dir: 'SHORT', stop, reason: `${trackId}顺势BOS破低 ${swL.price}${isV31 ? ' + 防追高' : isV40 ? ' + 四法PD/K柱' : ''}` };
+          }
+        }
+        if (sig) {
+          const entry = b.c, initRisk = Math.abs(entry - sig.stop);
+          if (initRisk > entry * cfg.minStop && initRisk < entry * cfg.maxStop) {
+            const stopPct = initRisk / entry;
+            const riskUsd = Number((acc.equity * BASE_RISK_PCT * cfg.riskWeight).toFixed(2));
+            const notionalUsd = Math.round(riskUsd / stopPct);
+            const btcQty = Number((notionalUsd / entry).toFixed(4));
+            const effLev = Number((notionalUsd / acc.equity).toFixed(2));
+            const entryLogic = buildEntryLogic(td, i, sig.dir, sig.stop, swH, swL, htf, cfg, acc.equity, riskUsd, Number((stopPct * 100).toFixed(2)), notionalUsd, effLev);
+            acc.positions[trackId] = {
+              track: trackId, riskWeight: cfg.riskWeight, dir: sig.dir,
+              entry: Number(entry.toFixed(1)), stop: Number(sig.stop.toFixed(1)),
+              initRisk, stopPct: Number((stopPct * 100).toFixed(2)),
+              riskUsd, notionalUsd, btcQty, effLev,
+              entryTime: b.closeTime, entryTimeStr: toBjtStr(b.closeTime),
+              barsHeld: 0, maxFavR: 0, partialTaken: false, partialPx: 0, partialRealizedUsd: 0, reason: sig.reason,
+              entryLogic
+            };
+            actions.push({ acc: accName, type: 'OPEN', track: trackId, dir: sig.dir, entry, stop: Number(sig.stop.toFixed(1)), notionalUsd, effLev, time: toBjtStr(b.closeTime) });
+            logEvent({ acc: accName, type: 'OPEN', track: trackId, dir: sig.dir, entry, stop: Number(sig.stop.toFixed(1)), notionalUsd, effLev, barClose: toBjtStr(b.closeTime) });
+          }
+        }
+      }
+      acc.lastProcessedCloseTime[trackId] = b.closeTime;
+    }
+  }
+  return actions;
+}
+
+function backfillMissingLogic(state, tracksData) {
+  const tdMap = Object.fromEntries(tracksData.map(td => [td.trackId, td]));
+  for (const acc of [state.v30, state.v31, state.v40]) {
+    if (!acc) continue;
+    for (const [trackId, pos] of Object.entries(acc.positions || {})) {
+      if (!pos) continue;
+      const td = tdMap[trackId];
+      if (!td) continue;
+      const idx = td.bars.findIndex(b => toBjtStr(b.closeTime) === pos.entryTimeStr);
+      if (idx >= 80 && !pos.entryLogic) {
+        const htf = td.htfChecks(idx);
+        const estEq = pos.riskUsd / (BASE_RISK_PCT * pos.riskWeight);
+        pos.entryLogic = buildEntryLogic(td, idx, pos.dir, pos.stop, td.sw.swingH[idx], td.sw.swingL[idx], htf, td.cfg, estEq, pos.riskUsd, pos.stopPct, pos.notionalUsd, pos.effLev);
+      }
+      if (idx >= 0) {
+        let maxFav = pos.maxFavR || 0;
+        for (let k = idx + 1; k < td.bars.length; k++) {
+          const fav = pos.dir === 'LONG' ? (td.bars[k].h - pos.entry) / pos.initRisk : (pos.entry - td.bars[k].l) / pos.initRisk;
+          if (fav > maxFav) maxFav = fav;
+        }
+        pos.maxFavR = Number(maxFav.toFixed(2));
+      }
+      const lastI = td.bars.length - 1;
+      const trailName = td.cfg.trail === 'ema60' ? 'EMA60' : 'EMA52';
+      const trailVal = Number((td.cfg.trail === 'ema60' ? td.ind.ema60[lastI] : td.ind.ema52[lastI]).toFixed(1));
+      pos.liveTrail = {
+        trailLineName: trailName,
+        trailLineVal: trailVal,
+        lockedProfit: pos.dir === 'LONG' ? trailVal > pos.entry : trailVal < pos.entry,
+        triggerDesc: pos.dir === 'LONG'
+          ? `收盘跌破 ${trackId} ${trailName} (${trailVal}) 或盘中触及止损 ${pos.stop}`
+          : `收盘站回 ${trackId} ${trailName} (${trailVal}) 或盘中触及止损 ${pos.stop}`
+      };
+    }
+    for (const tr of (acc.trades || [])) {
+      const td = tdMap[tr.track];
+      if (!td) continue;
+      const eIdx = td.bars.findIndex(b => toBjtStr(b.closeTime) === tr.entryTimeStr);
+      const xIdx = td.bars.findIndex(b => toBjtStr(b.closeTime) === tr.exitTimeStr);
+      if (eIdx >= 80 && !tr.entryLogic) {
+        const htf = td.htfChecks(eIdx);
+        const rw = td.cfg.riskWeight;
+        const estEq = tr.riskUsd / (BASE_RISK_PCT * rw);
+        tr.entryLogic = buildEntryLogic(td, eIdx, tr.dir, tr.stopPrice, td.sw.swingH[eIdx], td.sw.swingL[eIdx], htf, td.cfg, estEq, tr.riskUsd, tr.stopPct, tr.notionalUsd, tr.effLev);
+      }
+      if (xIdx >= 80 && !tr.exitLogic) {
+        const initRisk = Math.abs(tr.entryPrice - tr.stopPrice);
+        let maxFav = 0;
+        const startK = eIdx >= 0 ? eIdx + 1 : xIdx;
+        for (let k = startK; k <= xIdx; k++) {
+          const fav = tr.dir === 'LONG' ? (td.bars[k].h - tr.entryPrice) / initRisk : (tr.entryPrice - td.bars[k].l) / initRisk;
+          if (fav > maxFav) maxFav = fav;
+        }
+        const fakePos = {
+          dir: tr.dir, entry: tr.entryPrice, stop: tr.stopPrice, initRisk,
+          barsHeld: eIdx >= 0 ? (xIdx - eIdx) : 0, maxFavR: maxFav,
+          partialTaken: (tr.exitReason || '').includes('PARTIAL'),
+          entryLogic: tr.entryLogic
+        };
+        tr.exitLogic = buildExitLogic(td, xIdx, fakePos, tr.exitPrice, tr.exitReason || '');
+      }
+    }
+  }
+}
+
+function summarizeLive(acc, livePrice) {
+  let floatUsd = 0;
+  const openList = [];
+  for (const [trackId, pos] of Object.entries(acc.positions)) {
+    if (!pos) continue;
+    const remainFrac = pos.partialTaken ? 0.5 : 1.0;
+    const gross = pos.dir === 'LONG' ? (livePrice - pos.entry) : (pos.entry - livePrice);
+    const estNetR = (gross - (pos.entry + livePrice) * COST_PER_SIDE) / pos.initRisk;
+    const uUsd = Number((pos.riskUsd * remainFrac * estNetR).toFixed(2));
+    floatUsd += uUsd;
+    openList.push({ ...pos, livePrice, unrealizedR: Number(estNetR.toFixed(2)), unrealizedUsd: uUsd });
+  }
+  const wins = acc.trades.filter(t => t.netR > 0).length;
+  const totalEq = Number((acc.equity + floatUsd).toFixed(2));
+  return {
+    realizedEquity: acc.equity,
+    floatingUsd: Number(floatUsd.toFixed(2)),
+    totalEquity: totalEq,
+    returnPct: Number((((totalEq - INITIAL_EQUITY) / INITIAL_EQUITY) * 100).toFixed(2)),
+    closedCount: acc.trades.length,
+    wins,
+    losses: acc.trades.length - wins,
+    winRate: acc.trades.length ? Number((wins / acc.trades.length * 100).toFixed(1)) : 0,
+    openPositions: openList,
+    trades: acc.trades.slice().reverse()
+  };
+}
+
+async function main() {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  const { now, livePrice, b30, b1h, b2h, b4h } = await fetchLiveData();
+  const i30 = calcIndicators(b30), i1h = calcIndicators(b1h), i2h = calcIndicators(b2h), i4h = calcIndicators(b4h);
+  const sw30 = buildCausalSwings(b30, 2), sw1h = buildCausalSwings(b1h, 2), sw2h = buildCausalSwings(b2h, 2);
+  const m2h_4h = alignHTF(b2h, b4h), m1h_4h = alignHTF(b1h, b4h), m30_1h = alignHTF(b30, b1h), m30_4h = alignHTF(b30, b4h);
+
+  const mkHtf = (map, m1) => (i) => {
+    const h4 = map[i]; if (h4 < 60) return { bull: false, bear: false, h4High: 0, h4Low: 0, h4Close: 0, h4Ema52: 0, h1Close: null, h1Ema52: null };
+    let h4High = -1e9, h4Low = 1e9;
+    for (let k = h4 - 20; k <= h4; k++) { if (b4h[k].h > h4High) h4High = b4h[k].h; if (b4h[k].l < h4Low) h4Low = b4h[k].l; }
+    let bull = b4h[h4].c > i4h.ema52[h4], bear = b4h[h4].c < i4h.ema52[h4];
+    let h1Close = null, h1Ema52 = null;
+    if (m1) {
+      const h1 = m1[i];
+      if (h1 < 60) return { bull: false, bear: false, h4High, h4Low, h4Close: b4h[h4].c, h4Ema52: i4h.ema52[h4], h1Close: null, h1Ema52: null };
+      h1Close = b1h[h1].c; h1Ema52 = i1h.ema52[h1];
+      bull = bull && h1Close > h1Ema52; bear = bear && h1Close < h1Ema52;
+    }
+    return { bull, bear, h4High, h4Low, h4Close: b4h[h4].c, h4Ema52: i4h.ema52[h4], h1Close, h1Ema52 };
+  };
+
+  const tracksData = [
+    {
+      trackId: '2h波段轨', bars: b2h, ind: i2h, sw: sw2h, htfChecks: mkHtf(m2h_4h, null),
+      cfg: { maxBars: 120, minStop: 0.005, maxStop: 0.08, stopLookback: 6, stopBuf: 0.002, trail: 'ema52', zeroAxisFilter: false, riskWeight: 1.0 }
+    },
+    {
+      trackId: '1h主轨', bars: b1h, ind: i1h, sw: sw1h, htfChecks: mkHtf(m1h_4h, null),
+      cfg: { maxBars: 168, minStop: 0.004, maxStop: 0.06, stopLookback: 8, stopBuf: 0.0015, trail: 'ema60', zeroAxisFilter: true, riskWeight: 1.0 }
+    },
+    {
+      trackId: '30m短轨', bars: b30, ind: i30, sw: sw30, htfChecks: mkHtf(m30_4h, m30_1h),
+      cfg: { maxBars: 200, minStop: 0.005, maxStop: 0.05, stopLookback: 8, stopBuf: 0.0015, trail: 'ema60', zeroAxisFilter: true, riskWeight: 0.6 }
+    }
+  ];
+
+  const initLast = {
+    '2h波段轨': b2h[b2h.length - 1].closeTime,
+    '1h主轨': b1h[b1h.length - 1].closeTime,
+    '30m短轨': b30[b30.length - 1].closeTime
+  };
+  const mkAcc = () => ({
+    startEquity: INITIAL_EQUITY, equity: INITIAL_EQUITY,
+    positions: { '2h波段轨': null, '1h主轨': null, '30m短轨': null },
+    cooldownBars: { '2h波段轨': 0, '1h主轨': 0, '30m短轨': 0 },
+    lastProcessedCloseTime: { ...initLast },
+    trades: []
+  });
+
+  let state;
+  if (!fs.existsSync(STATE_PATH)) {
+    state = {
+      challengeName: '7 天前瞻实时模拟实战（v3.0 vs v3.1 vs v4.0 三账户同步）',
+      startTime: now, startTimeStr: toBjtStr(now),
+      endTime: now + 7 * 86400000, endTimeStr: toBjtStr(now + 7 * 86400000),
+      riskProfile: '推荐进阶三轨 (2h 1.5% / 1h 1.5% / 30m 0.9%，并发极值 3.9% ≤ 5%)',
+      scanCount: 0, v30: mkAcc(), v31: mkAcc(), v40: mkAcc()
+    };
+    logEvent({ type: 'INIT_CHALLENGE', livePrice, startTimeStr: state.startTimeStr, endTimeStr: state.endTimeStr, initialEquity: INITIAL_EQUITY });
+  } else {
+    state = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+    if (!state.v40) {
+      state.v40 = mkAcc();
+      state.challengeName = '7 天前瞻实时模拟实战（v3.0 vs v3.1 vs v4.0 三账户同步）';
+      logEvent({ type: 'ADD_V40_ACCOUNT', livePrice, joinedAt: toBjtStr(now), initialEquity: INITIAL_EQUITY });
+    }
+  }
+
+  const a30 = advanceAccount('v3.0', state.v30, tracksData, state.endTime, 'v30');
+  const a31 = advanceAccount('v3.1', state.v31, tracksData, state.endTime, 'v31');
+  const a40 = advanceAccount('v4.0', state.v40, tracksData, state.endTime, 'v40');
+  backfillMissingLogic(state, tracksData);
+
+  // Snapshot latest market context for dashboard
+  const last4h = b4h[b4h.length - 1], last1h = b1h[b1h.length - 1], last30 = b30[b30.length - 1];
+  state.scanCount = (state.scanCount || 0) + 1;
+  state.lastScanTime = now;
+  state.lastScanStr = toBjtStr(now);
+  state.livePrice = livePrice;
+  state.marketSnapshot = {
+    h4Bias: last4h.c > i4h.ema52[b4h.length - 1] ? '多头 (>EMA52)' : '空头 (<EMA52)',
+    h4Ema52: Number(i4h.ema52[b4h.length - 1].toFixed(1)),
+    h1Bias: last1h.c > i1h.ema52[b1h.length - 1] ? '多头 (>EMA52)' : '空头 (<EMA52)',
+    h1Ema52: Number(i1h.ema52[b1h.length - 1].toFixed(1)),
+    m30Ema52: Number(i30.ema52[b30.length - 1].toFixed(1)),
+    lastClosed30m: toBjtStr(last30.closeTime)
+  };
+  state.summary = {
+    v30: summarizeLive(state.v30, livePrice),
+    v31: summarizeLive(state.v31, livePrice),
+    v40: summarizeLive(state.v40, livePrice)
+  };
+
+  fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
+  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v30Eq: state.summary.v30.totalEquity, v31Eq: state.summary.v31.totalEquity, v40Eq: state.summary.v40.totalEquity, actions: a30.length + a31.length + a40.length });
+
+  console.log(`[7D LIVE PAPER #${state.scanCount}] ${state.lastScanStr} | BTC=${livePrice} | 4h=${state.marketSnapshot.h4Bias} | 1h=${state.marketSnapshot.h1Bias}`);
+  console.log(`  v3.0 高收益版: 净值 ${state.summary.v30.totalEquity}U (${state.summary.v30.returnPct >= 0 ? '+' : ''}${state.summary.v30.returnPct}%) | 持仓 ${state.summary.v30.openPositions.length} | 已平 ${state.summary.v30.closedCount}`);
+  console.log(`  v3.1 高胜率版: 净值 ${state.summary.v31.totalEquity}U (${state.summary.v31.returnPct >= 0 ? '+' : ''}${state.summary.v31.returnPct}%) | 持仓 ${state.summary.v31.openPositions.length} | 已平 ${state.summary.v31.closedCount}`);
+  console.log(`  v4.0 四法融合: 净值 ${state.summary.v40.totalEquity}U (${state.summary.v40.returnPct >= 0 ? '+' : ''}${state.summary.v40.returnPct}%) | 持仓 ${state.summary.v40.openPositions.length} | 已平 ${state.summary.v40.closedCount}`);
+  if (a30.length || a31.length || a40.length) console.log('  New Actions:', JSON.stringify([...a30, ...a31, ...a40]));
+}
+
+main().catch(e => { console.error(e); process.exit(1); });

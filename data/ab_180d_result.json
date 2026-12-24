@@ -1,0 +1,633 @@
+{
+  "range": "2026-06-23 05:10 .. 2026-12-22 02:04",
+  "splitPoint": "2026-09-22 03:37",
+  "bars5m": 52499,
+  "results": [
+    {
+      "name": "V0_Baseline",
+      "label": "v1.0 原版（冻结基准）",
+      "totalDays": 183,
+      "activeDays": 41,
+      "overall": {
+        "count": 46,
+        "wins": 14,
+        "losses": 32,
+        "winRate": 30.4,
+        "totalNetR": -20.14,
+        "avgNetR": -0.438,
+        "pf": 0.41
+      },
+      "inSample90d": {
+        "count": 26,
+        "wins": 8,
+        "losses": 18,
+        "winRate": 30.8,
+        "totalNetR": -13.92,
+        "avgNetR": -0.535,
+        "pf": 0.29
+      },
+      "outOfSample90d": {
+        "count": 20,
+        "wins": 6,
+        "losses": 14,
+        "winRate": 30,
+        "totalNetR": -6.22,
+        "avgNetR": -0.311,
+        "pf": 0.58
+      },
+      "curve1pct": {
+        "finalEquity": 8150.26,
+        "returnPct": -18.5,
+        "maxDDPct": 22.66,
+        "maxLossStreak": 8
+      },
+      "curve5pct": {
+        "finalEquity": 3373.8,
+        "returnPct": -66.26,
+        "maxDDPct": 73.82,
+        "maxLossStreak": 8
+      },
+      "byModel": {
+        "Model_B": {
+          "count": 10,
+          "wins": 4,
+          "losses": 6,
+          "winRate": 40,
+          "totalNetR": -4.85,
+          "avgNetR": -0.485,
+          "pf": 0.15
+        },
+        "Model_A": {
+          "count": 11,
+          "wins": 3,
+          "losses": 8,
+          "winRate": 27.3,
+          "totalNetR": -6.54,
+          "avgNetR": -0.595,
+          "pf": 0.24
+        },
+        "Model_EMA52": {
+          "count": 25,
+          "wins": 7,
+          "losses": 18,
+          "winRate": 28,
+          "totalNetR": -8.74,
+          "avgNetR": -0.35,
+          "pf": 0.56
+        }
+      }
+    },
+    {
+      "name": "V1_EMA52_NoDiv",
+      "label": "改动①：顺势52EMA去5m背离+含30m/1h",
+      "totalDays": 183,
+      "activeDays": 142,
+      "overall": {
+        "count": 214,
+        "wins": 72,
+        "losses": 142,
+        "winRate": 33.6,
+        "totalNetR": -72.3,
+        "avgNetR": -0.338,
+        "pf": 0.54
+      },
+      "inSample90d": {
+        "count": 110,
+        "wins": 37,
+        "losses": 73,
+        "winRate": 33.6,
+        "totalNetR": -44.76,
+        "avgNetR": -0.407,
+        "pf": 0.45
+      },
+      "outOfSample90d": {
+        "count": 104,
+        "wins": 35,
+        "losses": 69,
+        "winRate": 33.7,
+        "totalNetR": -27.54,
+        "avgNetR": -0.265,
+        "pf": 0.64
+      },
+      "curve1pct": {
+        "finalEquity": 4774.78,
+        "returnPct": -52.25,
+        "maxDDPct": 53.76,
+        "maxLossStreak": 10
+      },
+      "curve5pct": {
+        "finalEquity": 178.92,
+        "returnPct": -98.21,
+        "maxDDPct": 98.47,
+        "maxLossStreak": 10
+      },
+      "byModel": {
+        "Model_EMA52_NoDiv": {
+          "count": 171,
+          "wins": 61,
+          "losses": 110,
+          "winRate": 35.7,
+          "totalNetR": -50.05,
+          "avgNetR": -0.293,
+          "pf": 0.6
+        },
+        "Model_B": {
+          "count": 7,
+          "wins": 3,
+          "losses": 4,
+          "winRate": 42.9,
+          "totalNetR": -2.42,
+          "avgNetR": -0.346,
+          "pf": 0.26
+        },
+        "Model_A": {
+          "count": 10,
+          "wins": 2,
+          "losses": 8,
+          "winRate": 20,
+          "totalNetR": -6.73,
+          "avgNetR": -0.673,
+          "pf": 0.22
+        },
+        "Model_EMA52": {
+          "count": 26,
+          "wins": 6,
+          "losses": 20,
+          "winRate": 23.1,
+          "totalNetR": -13.09,
+          "avgNetR": -0.504,
+          "pf": 0.37
+        }
+      }
+    },
+    {
+      "name": "V2_Retest",
+      "label": "改动②：突破回踩二次入场",
+      "totalDays": 183,
+      "activeDays": 46,
+      "overall": {
+        "count": 52,
+        "wins": 18,
+        "losses": 34,
+        "winRate": 34.6,
+        "totalNetR": -18.89,
+        "avgNetR": -0.363,
+        "pf": 0.49
+      },
+      "inSample90d": {
+        "count": 32,
+        "wins": 12,
+        "losses": 20,
+        "winRate": 37.5,
+        "totalNetR": -12.67,
+        "avgNetR": -0.396,
+        "pf": 0.44
+      },
+      "outOfSample90d": {
+        "count": 20,
+        "wins": 6,
+        "losses": 14,
+        "winRate": 30,
+        "totalNetR": -6.22,
+        "avgNetR": -0.311,
+        "pf": 0.58
+      },
+      "curve1pct": {
+        "finalEquity": 8248.86,
+        "returnPct": -17.51,
+        "maxDDPct": 21.73,
+        "maxLossStreak": 6
+      },
+      "curve5pct": {
+        "finalEquity": 3548.2,
+        "returnPct": -64.52,
+        "maxDDPct": 72.47,
+        "maxLossStreak": 6
+      },
+      "byModel": {
+        "Model_B": {
+          "count": 10,
+          "wins": 4,
+          "losses": 6,
+          "winRate": 40,
+          "totalNetR": -4.85,
+          "avgNetR": -0.485,
+          "pf": 0.15
+        },
+        "Model_A": {
+          "count": 11,
+          "wins": 3,
+          "losses": 8,
+          "winRate": 27.3,
+          "totalNetR": -6.54,
+          "avgNetR": -0.595,
+          "pf": 0.24
+        },
+        "Model_EMA52": {
+          "count": 25,
+          "wins": 7,
+          "losses": 18,
+          "winRate": 28,
+          "totalNetR": -8.74,
+          "avgNetR": -0.35,
+          "pf": 0.56
+        },
+        "Model_EMA52_Retest": {
+          "count": 4,
+          "wins": 2,
+          "losses": 2,
+          "winRate": 50,
+          "totalNetR": -0.97,
+          "avgNetR": -0.243,
+          "pf": 0.67
+        },
+        "Model_A_Retest": {
+          "count": 2,
+          "wins": 2,
+          "losses": 0,
+          "winRate": 100,
+          "totalNetR": 2.22,
+          "avgNetR": 1.111,
+          "pf": 99
+        }
+      }
+    },
+    {
+      "name": "V3_HTF_15m",
+      "label": "改动③：补全大一档(30m/1h+15m)",
+      "totalDays": 183,
+      "activeDays": 45,
+      "overall": {
+        "count": 50,
+        "wins": 15,
+        "losses": 35,
+        "winRate": 30,
+        "totalNetR": -24.43,
+        "avgNetR": -0.489,
+        "pf": 0.37
+      },
+      "inSample90d": {
+        "count": 27,
+        "wins": 8,
+        "losses": 19,
+        "winRate": 29.6,
+        "totalNetR": -15.08,
+        "avgNetR": -0.558,
+        "pf": 0.27
+      },
+      "outOfSample90d": {
+        "count": 23,
+        "wins": 7,
+        "losses": 16,
+        "winRate": 30.4,
+        "totalNetR": -9.35,
+        "avgNetR": -0.407,
+        "pf": 0.48
+      },
+      "curve1pct": {
+        "finalEquity": 7805.47,
+        "returnPct": -21.95,
+        "maxDDPct": 24.21,
+        "maxLossStreak": 10
+      },
+      "curve5pct": {
+        "finalEquity": 2703.1,
+        "returnPct": -72.97,
+        "maxDDPct": 76.41,
+        "maxLossStreak": 10
+      },
+      "byModel": {
+        "Model_B": {
+          "count": 10,
+          "wins": 4,
+          "losses": 6,
+          "winRate": 40,
+          "totalNetR": -4.85,
+          "avgNetR": -0.485,
+          "pf": 0.15
+        },
+        "Model_A": {
+          "count": 11,
+          "wins": 3,
+          "losses": 8,
+          "winRate": 27.3,
+          "totalNetR": -6.54,
+          "avgNetR": -0.595,
+          "pf": 0.24
+        },
+        "Model_EMA52": {
+          "count": 24,
+          "wins": 7,
+          "losses": 17,
+          "winRate": 29.2,
+          "totalNetR": -8.48,
+          "avgNetR": -0.353,
+          "pf": 0.57
+        },
+        "Model_A_15m": {
+          "count": 5,
+          "wins": 1,
+          "losses": 4,
+          "winRate": 20,
+          "totalNetR": -4.56,
+          "avgNetR": -0.912,
+          "pf": 0.01
+        }
+      }
+    },
+    {
+      "name": "V4_Win60m",
+      "label": "改动④：5m背离窗 30m→60m",
+      "totalDays": 183,
+      "activeDays": 67,
+      "overall": {
+        "count": 80,
+        "wins": 30,
+        "losses": 50,
+        "winRate": 37.5,
+        "totalNetR": -18.05,
+        "avgNetR": -0.226,
+        "pf": 0.67
+      },
+      "inSample90d": {
+        "count": 43,
+        "wins": 18,
+        "losses": 25,
+        "winRate": 41.9,
+        "totalNetR": -6.47,
+        "avgNetR": -0.15,
+        "pf": 0.76
+      },
+      "outOfSample90d": {
+        "count": 37,
+        "wins": 12,
+        "losses": 25,
+        "winRate": 32.4,
+        "totalNetR": -11.58,
+        "avgNetR": -0.313,
+        "pf": 0.58
+      },
+      "curve1pct": {
+        "finalEquity": 8298.21,
+        "returnPct": -17.02,
+        "maxDDPct": 20.96,
+        "maxLossStreak": 8
+      },
+      "curve5pct": {
+        "finalEquity": 3483.35,
+        "returnPct": -65.17,
+        "maxDDPct": 72.24,
+        "maxLossStreak": 8
+      },
+      "byModel": {
+        "Model_B": {
+          "count": 11,
+          "wins": 5,
+          "losses": 6,
+          "winRate": 45.5,
+          "totalNetR": -4.06,
+          "avgNetR": -0.369,
+          "pf": 0.29
+        },
+        "Model_EMA52": {
+          "count": 43,
+          "wins": 17,
+          "losses": 26,
+          "winRate": 39.5,
+          "totalNetR": -4.83,
+          "avgNetR": -0.112,
+          "pf": 0.84
+        },
+        "Model_A": {
+          "count": 26,
+          "wins": 8,
+          "losses": 18,
+          "winRate": 30.8,
+          "totalNetR": -9.16,
+          "avgNetR": -0.352,
+          "pf": 0.52
+        }
+      }
+    },
+    {
+      "name": "V6_Combo_Strict",
+      "label": "严选组合（②回踩+③15m+④60m，保留背离）",
+      "totalDays": 183,
+      "activeDays": 73,
+      "overall": {
+        "count": 87,
+        "wins": 32,
+        "losses": 55,
+        "winRate": 36.8,
+        "totalNetR": -26.15,
+        "avgNetR": -0.301,
+        "pf": 0.58
+      },
+      "inSample90d": {
+        "count": 46,
+        "wins": 19,
+        "losses": 27,
+        "winRate": 41.3,
+        "totalNetR": -10.27,
+        "avgNetR": -0.223,
+        "pf": 0.67
+      },
+      "outOfSample90d": {
+        "count": 41,
+        "wins": 13,
+        "losses": 28,
+        "winRate": 31.7,
+        "totalNetR": -15.88,
+        "avgNetR": -0.387,
+        "pf": 0.5
+      },
+      "curve1pct": {
+        "finalEquity": 7649.07,
+        "returnPct": -23.51,
+        "maxDDPct": 25.45,
+        "maxLossStreak": 7
+      },
+      "curve5pct": {
+        "finalEquity": 2295.58,
+        "returnPct": -77.04,
+        "maxDDPct": 79.43,
+        "maxLossStreak": 7
+      },
+      "byModel": {
+        "Model_B": {
+          "count": 11,
+          "wins": 5,
+          "losses": 6,
+          "winRate": 45.5,
+          "totalNetR": -4.06,
+          "avgNetR": -0.369,
+          "pf": 0.29
+        },
+        "Model_EMA52": {
+          "count": 40,
+          "wins": 16,
+          "losses": 24,
+          "winRate": 40,
+          "totalNetR": -5.46,
+          "avgNetR": -0.137,
+          "pf": 0.81
+        },
+        "Model_A": {
+          "count": 23,
+          "wins": 5,
+          "losses": 18,
+          "winRate": 21.7,
+          "totalNetR": -13.81,
+          "avgNetR": -0.6,
+          "pf": 0.28
+        },
+        "Model_EMA52_Retest": {
+          "count": 5,
+          "wins": 2,
+          "losses": 3,
+          "winRate": 40,
+          "totalNetR": -2.14,
+          "avgNetR": -0.427,
+          "pf": 0.48
+        },
+        "Model_A_Retest": {
+          "count": 3,
+          "wins": 3,
+          "losses": 0,
+          "winRate": 100,
+          "totalNetR": 3.88,
+          "avgNetR": 1.294,
+          "pf": 99
+        },
+        "Model_A_15m": {
+          "count": 5,
+          "wins": 1,
+          "losses": 4,
+          "winRate": 20,
+          "totalNetR": -4.56,
+          "avgNetR": -0.912,
+          "pf": 0.01
+        }
+      }
+    },
+    {
+      "name": "V5_Combo_All",
+      "label": "全组合（①+②+③+④）",
+      "totalDays": 183,
+      "activeDays": 149,
+      "overall": {
+        "count": 240,
+        "wins": 85,
+        "losses": 155,
+        "winRate": 35.4,
+        "totalNetR": -73.28,
+        "avgNetR": -0.305,
+        "pf": 0.58
+      },
+      "inSample90d": {
+        "count": 125,
+        "wins": 46,
+        "losses": 79,
+        "winRate": 36.8,
+        "totalNetR": -40.04,
+        "avgNetR": -0.32,
+        "pf": 0.55
+      },
+      "outOfSample90d": {
+        "count": 115,
+        "wins": 39,
+        "losses": 76,
+        "winRate": 33.9,
+        "totalNetR": -33.24,
+        "avgNetR": -0.289,
+        "pf": 0.62
+      },
+      "curve1pct": {
+        "finalEquity": 4717.65,
+        "returnPct": -52.82,
+        "maxDDPct": 54.41,
+        "maxLossStreak": 8
+      },
+      "curve5pct": {
+        "finalEquity": 160.86,
+        "returnPct": -98.39,
+        "maxDDPct": 98.63,
+        "maxLossStreak": 8
+      },
+      "byModel": {
+        "Model_EMA52_NoDiv": {
+          "count": 140,
+          "wins": 46,
+          "losses": 94,
+          "winRate": 32.9,
+          "totalNetR": -48.25,
+          "avgNetR": -0.345,
+          "pf": 0.54
+        },
+        "Model_B": {
+          "count": 8,
+          "wins": 4,
+          "losses": 4,
+          "winRate": 50,
+          "totalNetR": -1.63,
+          "avgNetR": -0.204,
+          "pf": 0.5
+        },
+        "Model_EMA52": {
+          "count": 36,
+          "wins": 12,
+          "losses": 24,
+          "winRate": 33.3,
+          "totalNetR": -13.92,
+          "avgNetR": -0.387,
+          "pf": 0.5
+        },
+        "Model_EMA52_NoDiv_Retest": {
+          "count": 27,
+          "wins": 14,
+          "losses": 13,
+          "winRate": 51.9,
+          "totalNetR": 1.64,
+          "avgNetR": 0.061,
+          "pf": 1.09
+        },
+        "Model_A": {
+          "count": 19,
+          "wins": 4,
+          "losses": 15,
+          "winRate": 21.1,
+          "totalNetR": -11.1,
+          "avgNetR": -0.584,
+          "pf": 0.31
+        },
+        "Model_EMA52_Retest": {
+          "count": 3,
+          "wins": 2,
+          "losses": 1,
+          "winRate": 66.7,
+          "totalNetR": 0.73,
+          "avgNetR": 0.243,
+          "pf": 1.58
+        },
+        "Model_A_Retest": {
+          "count": 3,
+          "wins": 3,
+          "losses": 0,
+          "winRate": 100,
+          "totalNetR": 3.88,
+          "avgNetR": 1.294,
+          "pf": 99
+        },
+        "Model_A_15m": {
+          "count": 4,
+          "wins": 0,
+          "losses": 4,
+          "winRate": 0,
+          "totalNetR": -4.62,
+          "avgNetR": -1.154,
+          "pf": 0
+        }
+      }
+    }
+  ]
+}
