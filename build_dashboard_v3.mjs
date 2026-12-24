@@ -140,7 +140,7 @@ function buildLiveChallengeHtml(lv) {
       <div>
         <span class="badge ${badgeCls(p.track)}">${p.track}</span>
         <strong class="${p.dir === 'LONG' ? 'green' : 'red'}">${p.dir} @ ${p.entry}</strong>
-        ｜ 浮盈 <strong class="${p.unrealizedUsd >= 0 ? 'green' : 'red'}">${p.unrealizedUsd >= 0 ? '+' : ''}${p.unrealizedUsd}U (${p.unrealizedR}R)</strong>
+        ｜ 浮盈 <strong id="pos-pnl-${verKey}-${p.track}" class="${p.unrealizedUsd >= 0 ? 'green' : 'red'}">${p.unrealizedUsd >= 0 ? '+' : ''}${p.unrealizedUsd}U (${p.unrealizedR}R)</strong>
         ${p.partialTaken ? '<span class="badge t2h">已0.8R平半</span>' : ''}
         <a href="journal.html#${slugId(verKey, 'open', p.track, p.entryTimeStr)}" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
       </div>
@@ -181,7 +181,8 @@ function buildLiveChallengeHtml(lv) {
       </div>
     </div>
     <div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">
-      币安 BTCUSDT 实时价：<strong style="color:#fde047;font-size:15px;">${lv.livePrice}</strong> ｜
+      BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;font-size:15px;">${lv.livePrice}</strong>
+      <span id="live-tick-status" style="font-size:11.5px;color:#4ade80;margin-left:4px;">(连接实时行情中...)</span> ｜
       4h 背景：<strong>${lv.marketSnapshot.h4Bias}</strong> (EMA52=${lv.marketSnapshot.h4Ema52}) ｜
       1h 背景：<strong>${lv.marketSnapshot.h1Bias}</strong> (EMA52=${lv.marketSnapshot.h1Ema52}) ｜
       风控档位：${lv.riskProfile}
@@ -189,23 +190,30 @@ function buildLiveChallengeHtml(lv) {
     <div class="grid" style="margin-bottom:8px;">
       <div class="card" style="border-color:#0284c7;">
         <h3>🚀 v3.0 高收益版 · 7天实战 (10,000U起)</h3>
-        <div class="big ${s30.returnPct >= 0 ? 'green' : 'red'}">${s30.totalEquity} U <span style="font-size:14px;">(${s30.returnPct >= 0 ? '+' : ''}${s30.returnPct}%)</span></div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s30.realizedEquity}U ｜ 浮盈：${s30.floatingUsd >= 0 ? '+' : ''}${s30.floatingUsd}U ｜ 已平：${s30.closedCount}笔 (胜率 ${s30.winRate}%)</div>
+        <div id="acc-eq-v30" class="big ${s30.returnPct >= 0 ? 'green' : 'red'}">${s30.totalEquity} U <span style="font-size:14px;">(${s30.returnPct >= 0 ? '+' : ''}${s30.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s30.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v30">${s30.floatingUsd >= 0 ? '+' : ''}${s30.floatingUsd}U</span> ｜ 已平：${s30.closedCount}笔 (胜率 ${s30.winRate}%)</div>
         ${renderPosList(s30.openPositions, 'v30')}
       </div>
       <div class="card" style="border-color:#16a34a;">
         <h3>🛡️ v3.1 高胜率舒适版 · 7天实战 (10,000U起)</h3>
-        <div class="big ${s31.returnPct >= 0 ? 'green' : 'red'}">${s31.totalEquity} U <span style="font-size:14px;">(${s31.returnPct >= 0 ? '+' : ''}${s31.returnPct}%)</span></div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s31.realizedEquity}U ｜ 浮盈：${s31.floatingUsd >= 0 ? '+' : ''}${s31.floatingUsd}U ｜ 已平：${s31.closedCount}笔 (胜率 ${s31.winRate}%)</div>
+        <div id="acc-eq-v31" class="big ${s31.returnPct >= 0 ? 'green' : 'red'}">${s31.totalEquity} U <span style="font-size:14px;">(${s31.returnPct >= 0 ? '+' : ''}${s31.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s31.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v31">${s31.floatingUsd >= 0 ? '+' : ''}${s31.floatingUsd}U</span> ｜ 已平：${s31.closedCount}笔 (胜率 ${s31.winRate}%)</div>
         ${renderPosList(s31.openPositions, 'v31')}
       </div>
       ${s40 ? `<div class="card" style="border-color:#eab308;">
         <h3>⚡ v4.0 四法融合版 · 7天实战 (10,000U起)</h3>
-        <div class="big ${s40.returnPct >= 0 ? 'green' : 'red'}">${s40.totalEquity} U <span style="font-size:14px;">(${s40.returnPct >= 0 ? '+' : ''}${s40.returnPct}%)</span></div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s40.realizedEquity}U ｜ 浮盈：${s40.floatingUsd >= 0 ? '+' : ''}${s40.floatingUsd}U ｜ 已平：${s40.closedCount}笔 (胜率 ${s40.winRate}%)</div>
+        <div id="acc-eq-v40" class="big ${s40.returnPct >= 0 ? 'green' : 'red'}">${s40.totalEquity} U <span style="font-size:14px;">(${s40.returnPct >= 0 ? '+' : ''}${s40.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s40.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v40">${s40.floatingUsd >= 0 ? '+' : ''}${s40.floatingUsd}U</span> ｜ 已平：${s40.closedCount}笔 (胜率 ${s40.winRate}%)</div>
         ${renderPosList(s40.openPositions, 'v40')}
       </div>` : ''}
     </div>
+    <script>
+      window.__LIVE_ACC__ = ${JSON.stringify({
+        v30: { realized: s30.realizedEquity, pos: s30.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) },
+        v31: { realized: s31.realizedEquity, pos: s31.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) },
+        v40: s40 ? { realized: s40.realizedEquity, pos: s40.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null
+      })};
+    </script>
     ${closedHtml}
   </div>`;
 }
@@ -285,6 +293,55 @@ const html = `<!DOCTYPE html>
     document.getElementById('btn31').className = 'tab' + (id === 'v31' ? ' active-31' : '');
   }
   switchTab('v40');
+
+  async function fetchLiveTick() {
+    let px = null, src = '';
+    try {
+      const r = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT');
+      if (r.ok) { const j = await r.json(); px = parseFloat(j.price); src = 'Binance'; }
+    } catch (_) {}
+    if (!px) {
+      try {
+        const r = await fetch('https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT');
+        if (r.ok) { const j = await r.json(); px = parseFloat(j.data[0].last); src = 'OKX'; }
+      } catch (_) {}
+    }
+    if (!px || !window.__LIVE_ACC__) return;
+    const elPx = document.getElementById('live-btc-price');
+    const elSt = document.getElementById('live-tick-status');
+    if (elPx) elPx.textContent = px.toFixed(1);
+    if (elSt) {
+      const t = new Date().toTimeString().slice(0, 8);
+      elSt.textContent = '🟢 实时跳动 (' + src + ' ' + t + ')';
+    }
+    for (const [k, acc] of Object.entries(window.__LIVE_ACC__)) {
+      if (!acc) continue;
+      let fl = 0;
+      for (const p of acc.pos) {
+        const rem = p.partial ? 0.5 : 1.0;
+        const gross = p.dir === 'LONG' ? (px - p.entry) : (p.entry - px);
+        const rNet = (gross - (p.entry + px) * 0.0007) / p.initRisk;
+        const uUsd = Number((p.riskUsd * rem * rNet).toFixed(2));
+        fl += uUsd;
+        const pe = document.getElementById('pos-pnl-' + k + '-' + p.track);
+        if (pe) {
+          pe.className = uUsd >= 0 ? 'green' : 'red';
+          pe.textContent = (uUsd >= 0 ? '+' : '') + uUsd + 'U (' + rNet.toFixed(2) + 'R)';
+        }
+      }
+      const tot = Number((acc.realized + fl).toFixed(2));
+      const pct = Number((((tot - 10000) / 10000) * 100).toFixed(2));
+      const eqEl = document.getElementById('acc-eq-' + k);
+      const flEl = document.getElementById('acc-fl-' + k);
+      if (eqEl) {
+        eqEl.className = 'big ' + (pct >= 0 ? 'green' : 'red');
+        eqEl.innerHTML = tot.toFixed(2) + ' U <span style="font-size:14px;">(' + (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%)</span>';
+      }
+      if (flEl) flEl.textContent = (fl >= 0 ? '+' : '') + fl.toFixed(2) + 'U';
+    }
+  }
+  fetchLiveTick();
+  setInterval(fetchLiveTick, 5000);
 </script>
 </body>
 </html>`;

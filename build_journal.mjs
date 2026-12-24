@@ -140,7 +140,7 @@ export function buildJournalArtifacts(lv) {
       <div class="box live-box">
         <div class="box-t">🟢 当前持仓演变与下一步平仓条件</div>
         <div class="step-b">
-          • <strong>最新实时价：</strong>${it.exitPrice} ｜ <strong>当前浮盈：</strong><span class="${pnlCls}"><strong>${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U (${it.netR >= 0 ? '+' : ''}${it.netR}R)</strong></span><br/>
+          • <strong>最新实时价：</strong><span class="js-live-px">${it.exitPrice}</span> ｜ <strong>当前浮盈：</strong><span class="js-live-pnl ${pnlCls}"><strong>${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U (${it.netR >= 0 ? '+' : ''}${it.netR}R)</strong></span><br/>
           • <strong>持仓时长：</strong>已持仓 <strong>${it.holdDuration}</strong>（${it.barsHeld} 根K线） ｜ 期间最高浮盈曾达 <strong>+${it.maxFavR}R</strong><br/>
           ${it.partialTaken ? `• <strong>已执行 +0.8R 减半：</strong>于 ${it.partialTimeStr} 在 ${it.partialPx} 兑现 50% 仓位（落袋 <strong>+${it.partialRealizedUsd}U</strong>），剩余 50% 仓位奔跑趋势。<br/>` : ''}
           ${it.liveTrail ? `• <strong>最新动态跟踪线：</strong>本周期 ${it.liveTrail.trailLineName} = <strong>${it.liveTrail.trailLineVal}</strong>（${it.liveTrail.lockedProfit ? '<span class="green">已上移至成本上方，锁定正收益</span>' : '尚在成本区附近，继续用原结构止损兜底'}）<br/>
@@ -181,7 +181,7 @@ export function buildJournalArtifacts(lv) {
       ? (it.partialTaken ? `<span class="green"><strong>${it.partialPx}</strong> (已平半 +${it.partialRealizedUsd}U)</span>` : `<strong>${tp08Px}</strong> (+0.8R平半仓)`)
       : `<span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span>`;
 
-    return `<article id="${it.id}" class="jcard" data-ver="${it.verKey}" data-status="${it.status}">
+    return `<article id="${it.id}" class="jcard" data-ver="${it.verKey}" data-status="${it.status}"${it.status === 'open' ? ` data-dir="${it.dir}" data-entry="${it.entryPrice}" data-initrisk="${Math.abs(it.entryPrice - it.stopPrice)}" data-riskusd="${it.riskUsd}" data-partial="${it.partialTaken ? '1' : '0'}"` : ''}>
       <div class="jhead">
         <div class="jhead-l">
           <span class="ver-tag" style="border-color:${it.color};color:${it.color};">${it.icon} ${it.verShort}</span>
@@ -192,8 +192,8 @@ export function buildJournalArtifacts(lv) {
         </div>
         <div class="jhead-r">
           <span class="mono">${it.entryTimeStr} → ${it.exitTimeStr}（持仓 ${it.holdDuration}）</span>
-          <span class="mono">价位：<strong>${it.entryPrice}</strong> → <strong>${it.exitPrice}</strong></span>
-          <span class="pnl-pill ${pnlCls}">${it.netR >= 0 ? '+' : ''}${it.netR}R (${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U)</span>
+          <span class="mono">价位：<strong>${it.entryPrice}</strong> → <strong class="${it.status === 'open' ? 'js-live-px' : ''}">${it.exitPrice}</strong></span>
+          <span class="pnl-pill ${it.status === 'open' ? 'js-live-pill ' : ''}${pnlCls}">${it.netR >= 0 ? '+' : ''}${it.netR}R (${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U)</span>
         </div>
       </div>
       <div class="sltp-bar">
@@ -279,7 +279,7 @@ export function buildJournalArtifacts(lv) {
     <a class="back-btn" href="index.html">← 返回主工作台 (index.html)</a>
   </div>
   <div class="sub">
-    巡检第 <strong>#${lv.scanCount}</strong> 次 (${lv.lastScanStr}) ｜ 币安 BTCUSDT 实时价：<strong style="color:#fde047;">${lv.livePrice}</strong> ｜
+    巡检第 <strong>#${lv.scanCount}</strong> 次 (${lv.lastScanStr}) ｜ BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;">${lv.livePrice}</strong> <span id="live-tick-status" style="color:#4ade80;font-size:12px;">(连接实时行情中...)</span> ｜
     共记录 <strong>${items.length}</strong> 笔订单（持仓中 ${items.filter(x => x.status === 'open').length} 笔 / 已平仓 ${items.filter(x => x.status === 'closed').length} 笔）｜ 每次巡检自动更新，严禁实盘自动下单
   </div>
 
@@ -317,6 +317,42 @@ export function buildJournalArtifacts(lv) {
     document.querySelectorAll('[data-fst]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active'); applyFilter();
   }
+  async function fetchLiveTick() {
+    let px = null, src = '';
+    try {
+      const r = await fetch('https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT');
+      if (r.ok) { const j = await r.json(); px = parseFloat(j.price); src = 'Binance'; }
+    } catch (_) {}
+    if (!px) {
+      try {
+        const r = await fetch('https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT');
+        if (r.ok) { const j = await r.json(); px = parseFloat(j.data[0].last); src = 'OKX'; }
+      } catch (_) {}
+    }
+    if (!px) return;
+    const elPx = document.getElementById('live-btc-price');
+    const elSt = document.getElementById('live-tick-status');
+    if (elPx) elPx.textContent = px.toFixed(1);
+    if (elSt) elSt.textContent = '🟢 实时跳动 (' + src + ' ' + new Date().toTimeString().slice(0, 8) + ')';
+    document.querySelectorAll('.jcard[data-status="open"]').forEach(card => {
+      const dir = card.dataset.dir;
+      const entry = parseFloat(card.dataset.entry);
+      const initRisk = parseFloat(card.dataset.initrisk);
+      const riskUsd = parseFloat(card.dataset.riskusd);
+      const rem = card.dataset.partial === '1' ? 0.5 : 1.0;
+      const gross = dir === 'LONG' ? (px - entry) : (entry - px);
+      const rNet = (gross - (entry + px) * 0.0007) / initRisk;
+      const uUsd = Number((riskUsd * rem * rNet).toFixed(2));
+      const cls = uUsd >= 0 ? 'green' : 'red';
+      const rStr = (rNet >= 0 ? '+' : '') + rNet.toFixed(2) + 'R';
+      const uStr = (uUsd >= 0 ? '+' : '') + uUsd.toFixed(2) + 'U';
+      card.querySelectorAll('.js-live-px').forEach(el => el.textContent = px.toFixed(1));
+      card.querySelectorAll('.js-live-pill').forEach(el => { el.className = 'pnl-pill js-live-pill ' + cls; el.textContent = rStr + ' (' + uStr + ')'; });
+      card.querySelectorAll('.js-live-pnl').forEach(el => { el.className = 'js-live-pnl ' + cls; el.innerHTML = '<strong>' + uStr + ' (' + rStr + ')</strong>'; });
+    });
+  }
+  fetchLiveTick();
+  setInterval(fetchLiveTick, 5000);
 </script>
 </body>
 </html>`;
