@@ -167,6 +167,8 @@ function summarize(trades) {
 }
 
 function simPortfolio(trades, baseRiskPct, useStress = false) {
+  const DAILY_CB_PCT = 0.04; // 单日(滚动24h)已实现亏超4%自动熔断24h
+  const MAX_TOTAL_LEV = 2.0; // 三轨总名义杠杆硬帽 <= 2.0x
   const events = [];
   trades.forEach((t, id) => {
     events.push({ time: t.entryTime, type: 'OPEN', id, t });
@@ -174,30 +176,57 @@ function simPortfolio(trades, baseRiskPct, useStress = false) {
   });
   events.sort((a, b) => a.time - b.time || (a.type === 'CLOSE' ? -1 : 1));
   let eq = INITIAL_EQUITY, pk = INITIAL_EQUITY, maxDD = 0, sumLev = 0, maxLev = 0;
+  let cbUntil = 0, cbTriggers = 0, cbBlocked = 0, levCapped = 0;
+  const recentCloses = [];
   const openMap = new Map();
   const curve = [{ time: events[0]?.time || Date.now(), equity: INITIAL_EQUITY }];
   const enriched = [];
   for (const e of events) {
     if (e.type === 'OPEN') {
-      const t = e.t, riskUsd = eq * (baseRiskPct * t.riskWeight);
-      const notionalUsd = riskUsd / (t.stopPct / 100), effLev = notionalUsd / eq, btcQty = notionalUsd / t.entryPrice;
-      if (effLev > maxLev) maxLev = effLev; sumLev += effLev;
+      if (e.time < cbUntil) { cbBlocked++; continue; }
+      const t = e.t;
+      let riskUsd = eq * (baseRiskPct * t.riskWeight);
+      let notionalUsd = riskUsd / (t.stopPct / 100);
+      let curNotional = 0;
+      for (const v of openMap.values()) curNotional += v.notionalUsd;
+      const capNotional = Math.max(0, eq * MAX_TOTAL_LEV - curNotional);
+      if (notionalUsd > capNotional) {
+        if (capNotional < eq * 0.1) { levCapped++; continue; }
+        const scale = capNotional / notionalUsd;
+        notionalUsd = capNotional;
+        riskUsd *= scale;
+        levCapped++;
+      }
+      const effLev = notionalUsd / eq, btcQty = notionalUsd / t.entryPrice;
+      const totalLev = (curNotional + notionalUsd) / eq;
+      if (totalLev > maxLev) maxLev = totalLev;
+      sumLev += effLev;
       openMap.set(e.id, { riskUsd, notionalUsd, effLev, btcQty });
     } else {
       const t = e.t, sz = openMap.get(e.id); if (!sz) continue; openMap.delete(e.id);
-      eq += sz.riskUsd * (useStress ? t.stressNetR : t.netR);
+      const eqBefore = eq;
+      const pnlUsd = sz.riskUsd * (useStress ? t.stressNetR : t.netR);
+      eq += pnlUsd;
       if (eq > pk) pk = eq;
       const dd = (pk - eq) / pk; if (dd > maxDD) maxDD = dd;
       curve.push({ time: t.exitTime, equity: Number(eq.toFixed(2)) });
       enriched.push({ ...t, riskUsd: Number(sz.riskUsd.toFixed(1)), notionalUsd: Number(sz.notionalUsd.toFixed(0)), btcQty: Number(sz.btcQty.toFixed(4)), effLev: Number(sz.effLev.toFixed(2)) });
+      recentCloses.push({ time: e.time, pnlUsd });
+      const cutoff = e.time - 24 * 3600000;
+      while (recentCloses.length && recentCloses[0].time < cutoff) recentCloses.shift();
+      const sum24h = recentCloses.reduce((a, x) => a + x.pnlUsd, 0);
+      if (sum24h <= -eqBefore * DAILY_CB_PCT && e.time >= cbUntil) {
+        cbUntil = e.time + 24 * 3600000;
+        cbTriggers++;
+      }
     }
   }
   return {
     baseRiskPct, finalEquity: Number(eq.toFixed(2)),
     returnPct: Number((((eq - INITIAL_EQUITY) / INITIAL_EQUITY) * 100).toFixed(2)),
     maxDrawdownPct: Number((maxDD * 100).toFixed(2)),
-    avgLev: Number((sumLev / Math.max(1, trades.length)).toFixed(2)),
-    maxLev: Number(maxLev.toFixed(2)), curve, enriched
+    avgLev: Number((sumLev / Math.max(1, enriched.length)).toFixed(2)),
+    maxLev: Number(maxLev.toFixed(2)), cbTriggers, cbBlocked, levCapped, curve, enriched
   };
 }
 
@@ -232,18 +261,21 @@ function main() {
 
   const p1 = simPortfolio(allTrades, 0.01), p15 = simPortfolio(allTrades, 0.015), p2 = simPortfolio(allTrades, 0.02), p15Stress = simPortfolio(allTrades, 0.015, true);
 
+  const executedTrades = p15.enriched;
   const result = {
-    version: 'v5.0 趋势级别+锁利版',
-    strategyName: 'v4.0四法 + Wister过滤4h洗盘(EMA24/52排列) + 30m顺日线主趋势 + 浮盈≥2.5R阶梯切EMA24锁利',
+    version: 'v5.0 趋势锁利+防黑天鹅版',
+    strategyName: 'v4.0四法 + 4h趋势排列防洗盘 + 30m顺日线主趋势 + ≥2.5R切EMA24锁利 + 防黑天鹅(单日亏4%熔断24h + 总杠杆≤2.0x)',
     generatedAt: toBjtStr(Date.now()),
     range: `${toBjtStr(t0)} .. ${toBjtStr(tEnd)}`,
     eraLabels: { era1: `${toBjtDay(t0)} ~ ${toBjtDay(e1End)}`, era2: `${toBjtDay(e1End)} ~ ${toBjtDay(e2End)}`, era3: `${toBjtDay(e2End)} ~ ${toBjtDay(tEnd)}` },
-    overall: summarize(allTrades),
-    track2h: summarize(r2h.trades), track1h: summarize(r1h.trades), track30m: summarize(r30.trades),
+    overall: summarize(executedTrades),
+    track2h: summarize(executedTrades.filter(t => t.track === '2h波段轨')),
+    track1h: summarize(executedTrades.filter(t => t.track === '1h主轨')),
+    track30m: summarize(executedTrades.filter(t => t.track === '30m短轨')),
     eras: {
-      era1: summarize(allTrades.filter(t => t.entryTime < e1End)),
-      era2: summarize(allTrades.filter(t => t.entryTime >= e1End && t.entryTime < e2End)),
-      era3: summarize(allTrades.filter(t => t.entryTime >= e2End))
+      era1: summarize(executedTrades.filter(t => t.entryTime < e1End)),
+      era2: summarize(executedTrades.filter(t => t.entryTime >= e1End && t.entryTime < e2End)),
+      era3: summarize(executedTrades.filter(t => t.entryTime >= e2End))
     },
     curves: {
       c10: { finalEquity: p1.finalEquity, returnPct: p1.returnPct, maxDrawdownPct: p1.maxDrawdownPct, avgLev: p1.avgLev, maxLev: p1.maxLev, curve: p1.curve },

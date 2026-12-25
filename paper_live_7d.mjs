@@ -306,6 +306,7 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
           const g2 = pos.dir === 'LONG' ? (exitPx - pos.entry) : (pos.entry - exitPx);
           const r2 = (g2 - (pos.entry + exitPx) * COST_PER_SIDE) / pos.initRisk;
           const remUsd = Number((pos.riskUsd * remainFrac * r2).toFixed(2));
+          const eqBeforeClose = acc.equity;
           acc.equity = Number((acc.equity + remUsd).toFixed(2));
           const totalUsd = Number(((pos.partialRealizedUsd || 0) + remUsd).toFixed(2));
           const totalNetR = Number((pos.partialTaken ? (0.5 * pos.partialR + 0.5 * r2) : r2).toFixed(3));
@@ -321,6 +322,18 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
           });
           acc.positions[trackId] = null;
           acc.cooldownBars[trackId] = 2;
+          // v5.0 防黑天鹅熔断：滚动 24h 已实现亏超净值 4% -> 停开新仓 24h
+          if (isV50) {
+            if (!acc.recentCloses) acc.recentCloses = [];
+            acc.recentCloses.push({ time: b.closeTime, pnlUsd: totalUsd });
+            const cutoff = b.closeTime - 24 * 3600000;
+            acc.recentCloses = acc.recentCloses.filter(x => x.time >= cutoff);
+            const sum24h = acc.recentCloses.reduce((a, x) => a + x.pnlUsd, 0);
+            if (sum24h <= -eqBeforeClose * 0.04 && b.closeTime >= (acc.cbUntil || 0)) {
+              acc.cbUntil = b.closeTime + 24 * 3600000;
+              logEvent({ acc: accName, type: 'CIRCUIT_BREAKER', sum24h: Number(sum24h.toFixed(2)), cbUntil: toBjtStr(acc.cbUntil), barClose: toBjtStr(b.closeTime) });
+            }
+          }
           actions.push({ acc: accName, type: 'CLOSE', track: trackId, dir: pos.dir, exitPx, totalNetR, pnlUsd: totalUsd, reason, time: toBjtStr(b.closeTime) });
           logEvent({ acc: accName, type: 'CLOSE', track: trackId, dir: pos.dir, exitPx, totalNetR, pnlUsd: totalUsd, reason, barClose: toBjtStr(b.closeTime) });
         }
@@ -330,6 +343,10 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
 
       if ((acc.cooldownBars[trackId] || 0) > 0) {
         acc.cooldownBars[trackId]--;
+        acc.lastProcessedCloseTime[trackId] = b.closeTime;
+        continue;
+      }
+      if (isV50 && acc.cbUntil && b.closeTime < acc.cbUntil) {
         acc.lastProcessedCloseTime[trackId] = b.closeTime;
         continue;
       }
@@ -362,8 +379,23 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
           const entry = b.c, initRisk = Math.abs(entry - sig.stop);
           if (initRisk > entry * cfg.minStop && initRisk < entry * cfg.maxStop) {
             const stopPct = initRisk / entry;
-            const riskUsd = Number((acc.equity * BASE_RISK_PCT * cfg.riskWeight).toFixed(2));
-            const notionalUsd = Math.round(riskUsd / stopPct);
+            let riskUsd = Number((acc.equity * BASE_RISK_PCT * cfg.riskWeight).toFixed(2));
+            let notionalUsd = Math.round(riskUsd / stopPct);
+            let levCapNote = '';
+            if (isV50) {
+              const curOpenNotional = Object.values(acc.positions || {}).filter(Boolean).reduce((s, x) => s + (x.notionalUsd || 0), 0);
+              const capNotional = Math.max(0, acc.equity * 2.0 - curOpenNotional);
+              if (notionalUsd > capNotional) {
+                if (capNotional < acc.equity * 0.1) {
+                  acc.lastProcessedCloseTime[trackId] = b.closeTime;
+                  continue;
+                }
+                const scale = capNotional / notionalUsd;
+                notionalUsd = Math.round(capNotional);
+                riskUsd = Number((riskUsd * scale).toFixed(2));
+                levCapNote = ' [防黑天鹅2.0x杠杆限额缩仓]';
+              }
+            }
             const btcQty = Number((notionalUsd / entry).toFixed(4));
             const effLev = Number((notionalUsd / acc.equity).toFixed(2));
             const entryLogic = buildEntryLogic(td, i, sig.dir, sig.stop, swH, swL, htf, cfg, acc.equity, riskUsd, Number((stopPct * 100).toFixed(2)), notionalUsd, effLev);
@@ -373,7 +405,7 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
               initRisk, stopPct: Number((stopPct * 100).toFixed(2)),
               riskUsd, notionalUsd, btcQty, effLev,
               entryTime: b.closeTime, entryTimeStr: toBjtStr(b.closeTime),
-              barsHeld: 0, maxFavR: 0, partialTaken: false, partialPx: 0, partialRealizedUsd: 0, reason: sig.reason,
+              barsHeld: 0, maxFavR: 0, partialTaken: false, partialPx: 0, partialRealizedUsd: 0, reason: sig.reason + levCapNote,
               entryLogic
             };
             actions.push({ acc: accName, type: 'OPEN', track: trackId, dir: sig.dir, entry, stop: Number(sig.stop.toFixed(1)), notionalUsd, effLev, time: toBjtStr(b.closeTime) });
