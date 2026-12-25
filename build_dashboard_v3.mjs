@@ -135,17 +135,34 @@ function buildLiveChallengeHtml(lv) {
   const remD = Math.floor(remMs / 86400000);
   const remH = Math.floor((remMs % 86400000) / 3600000);
   const slugId = (verKey, status, track, entryTimeStr) => `${verKey}-${status}-${track}-${(entryTimeStr || '').replace(/[^0-9]/g, '')}`;
+  const trackOrder = t => t === '30m短轨' ? 1 : (t === '1h主轨' ? 2 : 3);
+  const seqMap = new Map();
+  const buildSeqFor = (s, verKey) => {
+    if (!s) return;
+    const all = [
+      ...(s.trades || []).map(t => ({ id: slugId(verKey, 'closed', t.track, t.entryTimeStr), entryTimeStr: t.entryTimeStr, track: t.track })),
+      ...(s.openPositions || []).map(p => ({ id: slugId(verKey, 'open', p.track, p.entryTimeStr), entryTimeStr: p.entryTimeStr, track: p.track }))
+    ];
+    all.sort((a, b) => (a.entryTimeStr || '').localeCompare(b.entryTimeStr || '') || (trackOrder(a.track) - trackOrder(b.track)));
+    all.forEach((x, i) => seqMap.set(x.id, i + 1));
+  };
+  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50;
+  buildSeqFor(s30, 'v30'); buildSeqFor(s31, 'v31'); buildSeqFor(s40, 'v40'); buildSeqFor(s50, 'v50');
+
   const renderPosList = (list, verKey) => list.length ? list.map(p => {
     const tp08 = Number((p.dir === 'LONG' ? p.entry + 0.8 * p.initRisk : p.entry - 0.8 * p.initRisk).toFixed(1));
     const trailStr = p.liveTrail ? `${p.liveTrail.trailLineName} ${p.liveTrail.trailLineVal}${p.liveTrail.lockedProfit ? '(已锁盈)' : ''}` : 'EMA跟踪';
+    const pid = slugId(verKey, 'open', p.track, p.entryTimeStr);
+    const seqNo = seqMap.get(pid) || '?';
     return `
     <div style="margin-top:6px;padding:7px 9px;background:#0f172a;border-radius:8px;font-size:12px;">
       <div>
+        <span class="seq-tag">#${seqNo}</span>
         <span class="badge ${badgeCls(p.track)}">${p.track}</span>
         <strong class="${p.dir === 'LONG' ? 'green' : 'red'}">${p.dir} @ ${p.entry}</strong>
         ｜ 浮盈 <strong id="pos-pnl-${verKey}-${p.track}" class="${p.unrealizedUsd >= 0 ? 'green' : 'red'}">${p.unrealizedUsd >= 0 ? '+' : ''}${p.unrealizedUsd}U (${p.unrealizedR}R)</strong>
         ${p.partialTaken ? '<span class="badge t2h">已0.8R平半</span>' : ''}
-        <a href="journal.html#${slugId(verKey, 'open', p.track, p.entryTimeStr)}" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
+        <a href="journal.html#${pid}" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
       </div>
       <div style="margin-top:4px;color:#94a3b8;font-size:11.5px;">
         🛡️ 硬止损 <strong class="red">${p.stop}</strong> (${p.stopPct}%) ｜ 📈 动态止盈 <strong style="color:#fde047;">${trailStr}</strong>${verKey === 'v31' ? ` ｜ 🎯 0.8R半仓 ${p.partialTaken ? p.partialPx + '(已平)' : tp08}` : ''} ｜ 仓位 ${p.notionalUsd}U (${p.effLev}x)
@@ -153,7 +170,6 @@ function buildLiveChallengeHtml(lv) {
     </div>`;
   }).join('') : `<div style="margin-top:6px;font-size:12px;color:#94a3b8;">当前空仓等待实时收盘信号（严守已收盘 K 线触发，不提前抢跑）</div>`;
 
-  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50;
   const allClosed = [
     ...s30.trades.map(t => ({ ...t, ver: 'v3.0高收益', verKey: 'v30' })),
     ...s31.trades.map(t => ({ ...t, ver: 'v3.1高胜率', verKey: 'v31' })),
@@ -170,8 +186,12 @@ function buildLiveChallengeHtml(lv) {
     return `${d ? d + '天' : ''}${h ? h + '小时' : ''}${m || (!d && !h) ? m + '分' : ''}`;
   };
   const closedHtml = allClosed.length
-    ? `<table style="margin-top:12px;"><thead><tr><th>版本</th><th>轨道</th><th>方向</th><th>入场时间</th><th>出场时间</th><th>持仓时长</th><th>入场→出场</th><th>仓位/杠杆</th><th>净 R</th><th>盈亏 (USDT)</th><th>退出方式</th><th>做单逻辑</th></tr></thead><tbody>` +
-      allClosed.map(t => `<tr><td>${t.ver}</td><td><span class="badge ${badgeCls(t.track)}">${t.track}</span></td><td class="${t.dir === 'LONG' ? 'green' : 'red'}"><strong>${t.dir}</strong></td><td>${t.entryTimeStr}</td><td>${t.exitTimeStr}</td><td>${formatDur(t.entryTimeStr, t.exitTimeStr)}</td><td>${t.entryPrice} → ${t.exitPrice}</td><td>${t.notionalUsd}U (${t.effLev}x)</td><td class="${t.netR >= 0 ? 'green' : 'red'}"><strong>${t.netR > 0 ? '+' : ''}${t.netR}R</strong></td><td class="${t.pnlUsd >= 0 ? 'green' : 'red'}"><strong>${t.pnlUsd >= 0 ? '+' : ''}${t.pnlUsd}U</strong></td><td>${t.exitReason}</td><td><a href="journal.html#${slugId(t.verKey, 'closed', t.track, t.entryTimeStr)}" style="color:#38bdf8;text-decoration:none;font-weight:600;white-space:nowrap;">📖 查看详情→</a></td></tr>`).join('') + `</tbody></table>`
+    ? `<table style="margin-top:12px;"><thead><tr><th>编号</th><th>版本</th><th>轨道</th><th>方向</th><th>入场时间</th><th>出场时间</th><th>持仓时长</th><th>入场→出场</th><th>仓位/杠杆</th><th>净 R</th><th>盈亏 (USDT)</th><th>退出方式</th><th>做单逻辑</th></tr></thead><tbody>` +
+      allClosed.map(t => {
+        const tid = slugId(t.verKey, 'closed', t.track, t.entryTimeStr);
+        const seqNo = seqMap.get(tid) || '?';
+        return `<tr><td><span class="seq-tag">#${seqNo}</span></td><td>${t.ver}</td><td><span class="badge ${badgeCls(t.track)}">${t.track}</span></td><td class="${t.dir === 'LONG' ? 'green' : 'red'}"><strong>${t.dir}</strong></td><td>${t.entryTimeStr}</td><td>${t.exitTimeStr}</td><td>${formatDur(t.entryTimeStr, t.exitTimeStr)}</td><td>${t.entryPrice} → ${t.exitPrice}</td><td>${t.notionalUsd}U (${t.effLev}x)</td><td class="${t.netR >= 0 ? 'green' : 'red'}"><strong>${t.netR > 0 ? '+' : ''}${t.netR}R</strong></td><td class="${t.pnlUsd >= 0 ? 'green' : 'red'}"><strong>${t.pnlUsd >= 0 ? '+' : ''}${t.pnlUsd}U</strong></td><td>${t.exitReason}</td><td><a href="journal.html#${tid}" style="color:#38bdf8;text-decoration:none;font-weight:600;white-space:nowrap;">📖 查看详情→</a></td></tr>`;
+      }).join('') + `</tbody></table>`
     : `<div style="margin-top:10px;font-size:12.5px;color:#94a3b8;">前瞻挑战运行中，尚无已平仓记录（每 30 分钟自动按币安真实已收盘 K 线推进并永久记账，零事后修改）。</div>`;
 
   return `<div class="section" style="border:1.5px solid #0284c7;background:linear-gradient(180deg,#10203a 0%,#131c31 100%);">
@@ -263,6 +283,7 @@ const html = `<!DOCTYPE html>
   table { width:100%; border-collapse:collapse; font-size:12.5px; }
   th, td { padding:9px 8px; border-bottom:1px solid var(--border); text-align:left; }
   th { color:var(--muted); white-space:nowrap; }
+  .seq-tag { display:inline-block; background:#f59e0b; color:#0b1120; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:800; margin-right:4px; }
   .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }
   .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
   @media (max-width:680px) {

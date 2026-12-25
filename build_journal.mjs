@@ -36,10 +36,12 @@ export function buildJournalArtifacts(lv) {
     { key: 'v31', name: 'v3.1 高胜率舒适版', short: 'v3.1高胜率', icon: '🛡️', color: '#22c55e', s: s31 }
   ].filter(v => v.s);
 
+  const trackOrder = t => t === '30m短轨' ? 1 : (t === '1h主轨' ? 2 : 3);
   const items = [];
   for (const v of versions) {
+    const verItems = [];
     for (const p of (v.s.openPositions || [])) {
-      items.push({
+      verItems.push({
         id: slugId(v.key, 'open', p.track, p.entryTimeStr),
         verKey: v.key, verName: v.name, verShort: v.short, icon: v.icon, color: v.color,
         status: 'open',
@@ -58,7 +60,7 @@ export function buildJournalArtifacts(lv) {
       });
     }
     for (const t of (v.s.trades || [])) {
-      items.push({
+      verItems.push({
         id: slugId(v.key, 'closed', t.track, t.entryTimeStr),
         verKey: v.key, verName: v.name, verShort: v.short, icon: v.icon, color: v.color,
         status: 'closed',
@@ -80,14 +82,18 @@ export function buildJournalArtifacts(lv) {
         liveTrail: null
       });
     }
+    // Assign permanent chronological trade numbers (#1, #2, #3...) per version by entry time
+    verItems.sort((a, b) => (a.entryTimeStr || '').localeCompare(b.entryTimeStr || '') || (trackOrder(a.track) - trackOrder(b.track)));
+    verItems.forEach((it, idx) => { it.seqNo = idx + 1; });
+    items.push(...verItems);
   }
 
-  // Sort: open first (newest entry first), then closed (newest exit first)
+  // Default display sort: open first (newest entry first), then closed (newest exit first)
   items.sort((a, b) => {
     if (a.status !== b.status) return a.status === 'open' ? -1 : 1;
     const ta = a.status === 'open' ? a.entryTimeStr : a.exitTimeStr;
     const tb = b.status === 'open' ? b.entryTimeStr : b.exitTimeStr;
-    return (tb || '').localeCompare(ta || '');
+    return (tb || '').localeCompare(ta || '') || (b.seqNo - a.seqNo);
   });
 
   const renderCardHtml = (it) => {
@@ -182,9 +188,10 @@ export function buildJournalArtifacts(lv) {
       ? (it.partialTaken ? `<span class="green"><strong>${it.partialPx}</strong> (已平半 +${it.partialRealizedUsd}U)</span>` : `<strong>${tp08Px}</strong> (+0.8R平半仓)`)
       : `<span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span>`;
 
-    return `<article id="${it.id}" class="jcard" data-ver="${it.verKey}" data-status="${it.status}"${it.status === 'open' ? ` data-dir="${it.dir}" data-entry="${it.entryPrice}" data-initrisk="${Math.abs(it.entryPrice - it.stopPrice)}" data-riskusd="${it.riskUsd}" data-partial="${it.partialTaken ? '1' : '0'}"` : ''}>
+    return `<article id="${it.id}" class="jcard" data-ver="${it.verKey}" data-status="${it.status}" data-seq="${it.seqNo}" data-entryts="${it.entryTimeStr}"${it.status === 'open' ? ` data-dir="${it.dir}" data-entry="${it.entryPrice}" data-initrisk="${Math.abs(it.entryPrice - it.stopPrice)}" data-riskusd="${it.riskUsd}" data-partial="${it.partialTaken ? '1' : '0'}"` : ''}>
       <div class="jhead">
         <div class="jhead-l">
+          <span class="seq-tag">第 ${it.seqNo} 笔</span>
           <span class="ver-tag" style="border-color:${it.color};color:${it.color};">${it.icon} ${it.verShort}</span>
           <span class="badge ${badgeCls(it.track)}">${it.track}</span>
           <strong class="${dirCls}" style="font-size:15px;">${it.dir === 'LONG' ? '做多 LONG' : '做空 SHORT'}</strong>
@@ -242,6 +249,7 @@ export function buildJournalArtifacts(lv) {
   .jhead-l, .jhead-r { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
   .sltp-bar { display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; padding:9px 16px; background:#111a2e; border-bottom:1px solid var(--border); font-size:12.5px; }
   .sltp-lbl { color:#94a3b8; }
+  .seq-tag { background:#f59e0b; color:#0b1120; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:800; letter-spacing:0.2px; }
   .ver-tag { border:1px solid; padding:2px 8px; border-radius:6px; font-size:12px; font-weight:700; }
   .st-tag { padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; }
   .st-open { background:#052e16; color:#4ade80; border:1px solid #166534; }
@@ -294,6 +302,9 @@ export function buildJournalArtifacts(lv) {
     <button class="fbtn active" data-fst="all" onclick="setSt('all', this)">全部状态</button>
     <button class="fbtn" data-fst="open" onclick="setSt('open', this)">🟢 仅看持仓中</button>
     <button class="fbtn" data-fst="closed" onclick="setSt('closed', this)">⚪ 仅看已平仓</button>
+    <div class="sep"></div>
+    <button class="fbtn active" data-fsort="default" onclick="setSort('default', this)">↓ 最新优先</button>
+    <button class="fbtn" data-fsort="seq" onclick="setSort('seq', this)">↑ 按第1笔→顺序</button>
   </div>
 
   <div id="cards">
@@ -318,6 +329,21 @@ export function buildJournalArtifacts(lv) {
     curSt = s;
     document.querySelectorAll('[data-fst]').forEach(b => b.classList.remove('active'));
     btn.classList.add('active'); applyFilter();
+  }
+  function setSort(mode, btn) {
+    document.querySelectorAll('[data-fsort]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const wrap = document.getElementById('cards');
+    const arr = Array.from(wrap.querySelectorAll('.jcard'));
+    if (mode === 'seq') {
+      arr.sort((a, b) => (parseInt(a.dataset.seq, 10) - parseInt(b.dataset.seq, 10)) || (a.dataset.entryts || '').localeCompare(b.dataset.entryts || ''));
+    } else {
+      arr.sort((a, b) => {
+        if (a.dataset.status !== b.dataset.status) return a.dataset.status === 'open' ? -1 : 1;
+        return (b.dataset.entryts || '').localeCompare(a.dataset.entryts || '') || (parseInt(b.dataset.seq, 10) - parseInt(a.dataset.seq, 10));
+      });
+    }
+    arr.forEach(el => wrap.appendChild(el));
   }
   async function fetchLiveTick() {
     let px = null, src = '';
@@ -380,7 +406,7 @@ export function buildJournalArtifacts(lv) {
 
   for (const it of items) {
     const el = it.entryLogic, xl = it.exitLogic;
-    mdLines.push(`## [${it.status === 'open' ? '持仓中' : '已平仓'}] ${it.verShort} · ${it.track} · ${it.dir} (${it.entryTimeStr} → ${it.exitTimeStr})`);
+    mdLines.push(`## 第 ${it.seqNo} 笔 [${it.status === 'open' ? '持仓中' : '已平仓'}] ${it.verShort} · ${it.track} · ${it.dir} (${it.entryTimeStr} → ${it.exitTimeStr})`);
     mdLines.push(`- **价格与盈亏**：入场 \`${it.entryPrice}\` → ${it.status === 'open' ? '现价' : '出场'} \`${it.exitPrice}\` ｜ 持仓时长 **${it.holdDuration}**（${it.barsHeld} 根K线） ｜ 止损 \`${it.stopPrice}\` (${it.stopPct}%) ｜ 仓位 \`${it.notionalUsd}U\` (${it.effLev}x) ｜ **${it.netR >= 0 ? '+' : ''}${it.netR}R (${it.pnlUsd >= 0 ? '+' : ''}${it.pnlUsd}U)**`);
     const isV31Md = it.verKey === 'v31';
     const tp08Md = Number((it.dir === 'LONG' ? it.entryPrice + 0.8 * Math.abs(it.entryPrice - it.stopPrice) : it.entryPrice - 0.8 * Math.abs(it.entryPrice - it.stopPrice)).toFixed(1));
