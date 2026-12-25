@@ -41,3 +41,21 @@
 {"bjt":"2026-12-25 01:43","type":"SCAN","scanCount":18,"livePrice":49833.9,"v30Eq":10736.23,"v31Eq":10287.11,"v40Eq":10967.69,"actions":0}
 {"bjt":"2026-12-25 02:02","type":"SCAN","scanCount":19,"livePrice":49387.6,"v30Eq":10546.44,"v31Eq":10225.7,"v40Eq":10775.22,"actions":0}
 {"bjt":"2026-12-25 02:25","type":"SCAN","scanCount":20,"livePrice":48826,"v30Eq":10307.6,"v31Eq":10148.42,"v40Eq":10533.04,"actions":0}
+{"bjt":"2026-12-25 02:32","type":"SCAN","scanCount":21,"livePrice":48836.9,"v30Eq":10312.24,"v31Eq":10149.92,"v40Eq":10537.73,"actions":0}
+{"bjt":"2026-12-25 03:03","type":"SCAN","scanCount":22,"livePrice":48565.4,"v30Eq":10196.78,"v31Eq":10112.57,"v40Eq":10420.66,"actions":0}
+{"bjt":"2026-12-25 03:27","type":"ADD_V50_ACCOUNT","livePrice":48410.2,"joinedAt":"2026-12-25 03:27","initialEquity":10000}
+{"bjt":"2026-12-25 03:27","type":"SCAN","scanCount":23,"livePrice":48410.2,"v30Eq":10130.77,"v31Eq":10091.22,"v40Eq":10353.72,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 03:32","type":"SCAN","scanCount":24,"livePrice":48370.8,"v30Eq":10114.02,"v31Eq":10085.79,"v40Eq":10336.74,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 04:02","type":"SCAN","scanCount":25,"livePrice":48242.7,"v30Eq":10059.55,"v31Eq":10068.17,"v40Eq":10281.5,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 04:32","type":"SCAN","scanCount":26,"livePrice":48355.3,"v30Eq":10107.43,"v31Eq":10083.66,"v40Eq":10330.04,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 05:02","type":"SCAN","scanCount":27,"livePrice":48551.2,"v30Eq":10190.74,"v31Eq":10110.62,"v40Eq":10414.53,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 05:32","type":"SCAN","scanCount":28,"livePrice":48467.2,"v30Eq":10155.01,"v31Eq":10099.06,"v40Eq":10378.3,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 06:02","type":"SCAN","scanCount":29,"livePrice":48578.4,"v30Eq":10202.3,"v31Eq":10114.35,"v40Eq":10426.26,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 06:32","type":"SCAN","scanCount":30,"livePrice":49397.6,"v30Eq":10550.68,"v31Eq":10227.07,"v40Eq":10779.53,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 07:02","type":"SCAN","scanCount":31,"livePrice":49059.1,"v30Eq":10406.73,"v31Eq":10180.5,"v40Eq":10633.56,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 07:32","type":"SCAN","scanCount":32,"livePrice":49109.1,"v30Eq":10427.99,"v31Eq":10187.38,"v40Eq":10655.11,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 08:02","type":"SCAN","scanCount":33,"livePrice":49111.3,"v30Eq":10428.93,"v31Eq":10187.68,"v40Eq":10656.07,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 08:32","type":"SCAN","scanCount":34,"livePrice":49157.6,"v30Eq":10448.62,"v31Eq":10194.05,"v40Eq":10676.04,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 09:02","type":"SCAN","scanCount":35,"livePrice":49350.4,"v30Eq":10530.61,"v31Eq":10220.58,"v40Eq":10759.18,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 09:32","type":"SCAN","scanCount":36,"livePrice":49335.4,"v30Eq":10524.24,"v31Eq":10218.52,"v40Eq":10752.71,"v50Eq":10000,"actions":0}
+{"bjt":"2026-12-25 10:02","type":"SCAN","scanCount":37,"livePrice":49496.7,"v30Eq":10592.84,"v31Eq":10240.71,"v40Eq":10822.27,"v50Eq":10000,"actions":0}
