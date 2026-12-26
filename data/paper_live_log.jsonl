@@ -74,3 +74,12 @@
 {"bjt":"2026-12-26 21:36","acc":"v4.0","type":"CLOSE","track":"1h主轨","dir":"LONG","exitPx":48819.4,"totalNetR":1.067,"pnlUsd":160,"reason":"TRAIL_EMA60","barClose":"2026-12-26 17:59"}
 {"bjt":"2026-12-26 21:36","type":"SCAN","scanCount":45,"livePrice":49362.7,"v30Eq":10462.68,"v31Eq":10227.47,"v40Eq":10690.72,"v50Eq":10000,"v60Eq":10000,"actions":2}
 {"bjt":"2026-12-27 00:14","type":"SCAN","scanCount":46,"livePrice":49340.46,"v30Eq":10459.9,"v31Eq":10226.07,"v40Eq":10687.92,"v50Eq":10000,"v60Eq":10000,"actions":0}
+{"bjt":"2026-12-27 04:19","acc":"v3.0","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49633.21,"stop":48615,"notionalUsd":7506,"effLev":0.73,"barClose":"2026-12-27 02:59"}
+{"bjt":"2026-12-27 04:19","acc":"v3.0","type":"OPEN","track":"30m短轨","dir":"LONG","entry":49639.96,"stop":49200.8,"notionalUsd":10443,"effLev":1.02,"barClose":"2026-12-27 02:29"}
+{"bjt":"2026-12-27 04:19","acc":"v3.1","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49633.21,"stop":48615,"notionalUsd":7405,"effLev":0.73,"barClose":"2026-12-27 02:59"}
+{"bjt":"2026-12-27 04:19","acc":"v3.1","type":"OPEN","track":"30m短轨","dir":"LONG","entry":49639.96,"stop":49200.8,"notionalUsd":10303,"effLev":1.02,"barClose":"2026-12-27 02:29"}
+{"bjt":"2026-12-27 04:19","acc":"v4.0","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49633.21,"stop":48615,"notionalUsd":7671,"effLev":0.73,"barClose":"2026-12-27 02:59"}
+{"bjt":"2026-12-27 04:19","acc":"v4.0","type":"OPEN","track":"30m短轨","dir":"LONG","entry":49639.96,"stop":49200.8,"notionalUsd":10673,"effLev":1.02,"barClose":"2026-12-27 02:29"}
+{"bjt":"2026-12-27 04:19","acc":"v5.0","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49633.21,"stop":48615,"notionalUsd":7312,"effLev":0.73,"barClose":"2026-12-27 02:59"}
+{"bjt":"2026-12-27 04:19","acc":"v6.0","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49633.21,"stop":48615,"notionalUsd":4965,"effLev":0.5,"barClose":"2026-12-27 02:59"}
+{"bjt":"2026-12-27 04:19","type":"SCAN","scanCount":47,"livePrice":49394.43,"v30Eq":10353.81,"v31Eq":10118.15,"v40Eq":10579.39,"v50Eq":9954.61,"v60Eq":9969.18,"actions":8}
