@@ -27,9 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50;
+  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60;
 
   const versions = [
+    { key: 'v60', name: 'v6.0 终极融合版 (K动+PA+SMC)', short: 'v6.0终极融合', icon: '🔥', color: '#f43f5e', s: s60 },
     { key: 'v50', name: 'v5.0 趋势级别+锁利版', short: 'v5.0趋势锁利', icon: '👑', color: '#a855f7', s: s50 },
     { key: 'v40', name: 'v4.0 四法融合版', short: 'v4.0四法融合', icon: '⚡', color: '#eab308', s: s40 },
     { key: 'v30', name: 'v3.0 高收益版', short: 'v3.0高收益', icon: '🚀', color: '#38bdf8', s: s30 },
@@ -170,11 +171,11 @@ export function buildJournalArtifacts(lv) {
 
     const compareHtml = el && el.crossCompare ? `
       <div class="box cmp-box">
-        <div class="box-t">⚖️ 同一时刻四版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="box-t">⚖️ 同一时刻五版本横向对照（为什么有的开、有的过滤？）</div>
         <div class="step-b">
           • <strong>🚀 v3.0 高收益版：</strong>${el.crossCompare.v30}<br/>
           • <strong>🛡️ v3.1 高胜率版：</strong>${el.crossCompare.v31}<br/>
-          • <strong>⚡ v4.0 四法融合：</strong>${el.crossCompare.v40}${el.crossCompare.v50 ? `<br/>• <strong>👑 v5.0 趋势锁利：</strong>${el.crossCompare.v50}` : ''}
+          • <strong>⚡ v4.0 四法融合：</strong>${el.crossCompare.v40}${el.crossCompare.v50 ? `<br/>• <strong>👑 v5.0 趋势锁利：</strong>${el.crossCompare.v50}` : ''}${el.crossCompare.v60 ? `<br/>• <strong>🔥 v6.0 终极融合：</strong>${el.crossCompare.v60}` : ''}
         </div>
       </div>
     ` : '';
@@ -294,6 +295,7 @@ export function buildJournalArtifacts(lv) {
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
+    <button class="fbtn" data-fver="v60" onclick="setVer('v60', this)">🔥 v6.0 终极融合 (${items.filter(x => x.verKey === 'v60').length})</button>
     <button class="fbtn" data-fver="v50" onclick="setVer('v50', this)">👑 v5.0 趋势锁利 (${items.filter(x => x.verKey === 'v50').length})</button>
     <button class="fbtn" data-fver="v40" onclick="setVer('v40', this)">⚡ v4.0 四法融合 (${items.filter(x => x.verKey === 'v40').length})</button>
     <button class="fbtn" data-fver="v30" onclick="setVer('v30', this)">🚀 v3.0 高收益 (${items.filter(x => x.verKey === 'v30').length})</button>
@@ -394,7 +396,8 @@ export function buildJournalArtifacts(lv) {
     `> 更新时间：${lv.lastScanStr}（第 #${lv.scanCount} 次巡检）｜ 币安 BTCUSDT 实时价：**${lv.livePrice}** ｜ 4h 背景：${lv.marketSnapshot.h4Bias} ｜ 1h 背景：${lv.marketSnapshot.h1Bias}`,
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
-    `## 四账户当前总览`,
+    `## 五账户当前总览`,
+    ...(s60 ? [`- **🔥 v6.0 终极融合版 (K动+PA+SMC)**：${s60.totalEquity} U (${s60.returnPct >= 0 ? '+' : ''}${s60.returnPct}%) ｜ 持仓 ${s60.openPositions.length} 笔 ｜ 已平 ${s60.closedCount} 笔`] : []),
     ...(s50 ? [`- **👑 v5.0 趋势级别+锁利版**：${s50.totalEquity} U (${s50.returnPct >= 0 ? '+' : ''}${s50.returnPct}%) ｜ 持仓 ${s50.openPositions.length} 笔 ｜ 已平 ${s50.closedCount} 笔`] : []),
     `- **⚡ v4.0 四法融合版**：${s40.totalEquity} U (${s40.returnPct >= 0 ? '+' : ''}${s40.returnPct}%) ｜ 持仓 ${s40.openPositions.length} 笔 ｜ 已平 ${s40.closedCount} 笔`,
     `- **🚀 v3.0 高收益版**：${s30.totalEquity} U (${s30.returnPct >= 0 ? '+' : ''}${s30.returnPct}%) ｜ 持仓 ${s30.openPositions.length} 笔 ｜ 已平 ${s30.closedCount} 笔`,
