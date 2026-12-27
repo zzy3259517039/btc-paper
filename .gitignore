@@ -6,4 +6,5 @@ node_modules/
 data/klines.json
 data/klines_180d.json
 data/klines_540d.json
+data/klines_5y.json
 

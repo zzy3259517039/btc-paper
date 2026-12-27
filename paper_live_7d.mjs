@@ -91,15 +91,26 @@ function calcATR(bars, period = 14) {
   }
   return out;
 }
+function calcSMA(vals, period) {
+  const out = new Float64Array(vals.length);
+  let sum = 0;
+  for (let i = 0; i < vals.length; i++) {
+    sum += vals[i];
+    if (i >= period) sum -= vals[i - period];
+    out[i] = sum / Math.min(i + 1, period);
+  }
+  return out;
+}
 function calcIndicators(bars) {
-  const cl = bars.map(b => b.c);
+  const cl = bars.map(b => b.c), vol = bars.map(b => b.v || 0);
   const ema12 = calcEMA(cl, 12), ema26 = calcEMA(cl, 26);
   const ema24 = calcEMA(cl, 24), ema52 = calcEMA(cl, 52), ema60 = calcEMA(cl, 60);
   const dif = new Float64Array(cl.length);
   for (let i = 0; i < cl.length; i++) dif[i] = ema12[i] - ema26[i];
   const dea = calcEMA(dif, 9), macd = new Float64Array(cl.length), atr = calcATR(bars, 14);
   for (let i = 0; i < cl.length; i++) macd[i] = 2 * (dif[i] - dea[i]);
-  return { ema24, ema52, ema60, dif, dea, macd, atr };
+  const volMa20 = calcSMA(vol, 20);
+  return { ema24, ema52, ema60, dif, dea, macd, atr, volMa20 };
 }
 function alignHTF(baseBars, htfBars) {
   const idxMap = new Int32Array(baseBars.length).fill(-1);
@@ -202,7 +213,8 @@ function buildEntryLogic(td, i, dir, stop, swH, swL, htf, cfg, accEquity, riskUs
       v31: v31Pass ? `放行（距本周期EMA52仅 ${distAtr} ATR ≤ 2.5 ATR）` : `拦截（距本周期EMA52达 ${distAtr} ATR > 2.5 ATR，触发防追高）`,
       v40: v40Pass ? `放行（4h位置 ${pdPct}% 合格 + Brooks同向K线 + MACD柱放大）` : `拦截（${v40Fails.join('；')}）`,
       v50: v50Pass ? `放行（v4条件全过 + 4h趋势排列 + ${trackId === '30m短轨' ? '顺日线1d主趋势 + ' : ''}2.5R后切EMA24锁利）` : `拦截（${v50Fails.join('；')}）`,
-      v60: v50Pass ? `放行（v5条件全过 + 终极三维动态仓位${v6Meta ? `：K动${v6Meta.kMult}x × PA饱满${v6Meta.paMult}x × SMC扫流动性${v6Meta.smcMult}x = ${v6Meta.v6Mult}x` : ''}）` : `拦截（${v50Fails.join('；')}）`
+      v60: v50Pass ? `放行（v5条件全过 + 终极三维动态仓位${v6Meta ? `：K动${v6Meta.kMult}x × PA饱满${v6Meta.paMult}x × SMC扫流动性${v6Meta.smcMult}x = ${v6Meta.v6Mult}x` : ''}）` : `拦截（${v50Fails.join('；')}）`,
+      v61: (v50Pass && distAtr <= 3.5) ? `放行（v6全过 + 防追高 ${distAtr}ATR≤3.5 + ≥1.2R小转大急刹保护）` : `拦截（${!v50Pass ? v50Fails.join('；') : `距本周期EMA52达 ${distAtr}ATR > 3.5ATR 极端追高否决`}）`
     },
     v6Meta
   };
@@ -222,6 +234,10 @@ function buildExitLogic(td, i, pos, exitPx, reason) {
     reviewNote = pos.entryLogic && ((isLong && pos.entryLogic.pdPct > 78) || (!isLong && pos.entryLogic.pdPct < 22))
       ? `复盘归因：开仓时4h位置处于 ${pos.entryLogic.pdPct}%（${pos.entryLogic.pdZone}），属于极端位置追单，因此 v4.0 规则提前过滤掉了这笔亏损单。`
       : `复盘归因：持仓期间最高浮盈仅 ${maxFavR}R，结构破坏后按原止损截断亏损，属于正常系统试错成本。`;
+  } else if (reason.includes('STL_GUARD')) {
+    const ema24Val = Number(td.ind.ema24[i].toFixed(1));
+    plainReason = `持仓曾浮盈达 ${maxFavR}R（≥1.2R），随后本周期出现反向放量饱满K线直接收盘${isLong ? '砸穿' : '拉破'} EMA24 (${ema24Val})，触发 v6.1「小转大急刹保护」提前锁利离场。`;
+    reviewNote = `复盘归因：按课14「小转大」风控提前在 EMA24 锁利，避免浮盈回吐成亏损。`;
   } else if (reason.includes('TRAIL_EMA')) {
     plainReason = `持仓满 ${pos.barsHeld} 根K线后，收盘价 ${b.c} ${isLong ? '跌破' : '站回'}本周期跟踪线 ${trailLineName} (${trailLineVal})，触发均线跟踪离场。`;
     const savedVsSl = pos.dir === 'LONG' ? (exitPx - pos.stop) / pos.initRisk : (pos.stop - exitPx) / pos.initRisk;
@@ -256,8 +272,9 @@ function buildExitLogic(td, i, pos, exitPx, reason) {
 }
 
 function advanceAccount(accName, acc, tracksData, endTime, mode) {
-  const isV31 = mode === 'v31', isV40 = mode === 'v40', isV50 = mode === 'v50', isV60 = mode === 'v60';
-  const isV5OrV6 = isV50 || isV60;
+  const isV31 = mode === 'v31', isV40 = mode === 'v40', isV50 = mode === 'v50', isV60 = mode === 'v60', isV61 = mode === 'v61';
+  const isV6Family = isV60 || isV61;
+  const isV5OrV6 = isV50 || isV6Family;
   const actions = [];
   for (const td of tracksData) {
     const { trackId, bars, ind, sw, htfChecks, cfg } = td;
@@ -292,10 +309,20 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
             actions.push({ acc: accName, type: 'PARTIAL_TP', track: trackId, dir: pos.dir, px: pos.partialPx, pnlUsd: realizedPartUsd, time: toBjtStr(b.closeTime) });
             logEvent({ acc: accName, type: 'PARTIAL_TP', track: trackId, dir: pos.dir, px: pos.partialPx, pnlUsd: realizedPartUsd, barClose: toBjtStr(b.closeTime) });
           }
+          let stlHit = false;
+          if (isV61 && (pos.maxFavR || 0) >= 1.2 && pos.barsHeld >= 3) {
+            const rngBar = Math.max(1e-9, b.h - b.l);
+            const br = Math.abs(b.c - b.o) / rngBar;
+            const vr = ind.volMa20[i] > 0 ? (b.v || 0) / ind.volMa20[i] : 1;
+            if (pos.dir === 'LONG' && b.c < b.o && b.c < ind.ema24[i] && br >= 0.55 && vr >= 1.5) stlHit = true;
+            if (pos.dir === 'SHORT' && b.c > b.o && b.c > ind.ema24[i] && br >= 0.55 && vr >= 1.5) stlHit = true;
+          }
           const v5Tight = isV5OrV6 && (pos.maxFavR || 0) >= 2.5;
           const trailLine = v5Tight ? ind.ema24[i] : (cfg.trail === 'ema60' ? ind.ema60[i] : ind.ema52[i]);
           const trailName = v5Tight ? 'TRAIL_EMA24_LOCK' : (cfg.trail === 'ema60' ? 'TRAIL_EMA60' : 'TRAIL_EMA52');
-          if (pos.dir === 'LONG') {
+          if (stlHit) {
+            exitPx = b.c; reason = 'STL_GUARD_EMA24';
+          } else if (pos.dir === 'LONG') {
             if (b.c < trailLine && pos.barsHeld >= 3) { exitPx = b.c; reason = pos.partialTaken ? `PARTIAL_0.8R+${trailName}` : trailName; }
             else if (pos.barsHeld >= cfg.maxBars) { exitPx = b.c; reason = 'TIME'; }
           } else {
@@ -371,32 +398,34 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
         if (bull && b.c > swH.price && p.c <= swH.price && b.c > ind.ema52[i] && ind.dif[i] > ind.dea[i]) {
           const zOk = !cfg.zeroAxisFilter || ind.dif[i] > 0 || ind.ema24[i] > ind.ema52[i];
           const acOk = !isV31 || (b.c - ind.ema52[i]) <= 2.5 * ind.atr[i];
+          const v61ChaseOk = !isV61 || (b.c - ind.ema52[i]) <= 3.5 * ind.atr[i];
           const v4Ok = !(isV40 || isV5OrV6) || (b.c > b.o && ind.macd[i] > ind.macd[i - 1] && !(h4High > h4Low && (b.c - h4Low) / (h4High - h4Low) > 0.78));
           const v5Ok = !isV5OrV6 || (h4EmaBull && (trackId !== '30m短轨' || d1Bull));
-          if (zOk && acOk && v4Ok && v5Ok) {
+          if (zOk && acOk && v61ChaseOk && v4Ok && v5Ok) {
             const stop = Math.min(...bars.slice(i - cfg.stopLookback, i + 1).map(x => x.l)) * (1 - cfg.stopBuf);
             const dif3 = ind.dif[i] > 0 && ind.dif[i - 1] > 0 && ind.dif[i - 2] > 0;
             const kMult = (dif3 && h4MacdBull) ? 1.3 : ((dif3 || h4MacdBull) ? 1.0 : 0.65);
             const paMult = bodyRatio >= 0.50 ? 1.10 : 0.90;
             const smcMult = sweptLow ? 1.20 : 0.95;
             const v6Mult = Number((kMult * paMult * smcMult).toFixed(3));
-            const v6Meta = isV60 ? { dif3, h4Macd: !!h4MacdBull, bodyRatio, sweptLiq: sweptLow, kMult, paMult, smcMult, v6Mult } : null;
-            sig = { dir: 'LONG', stop, v6Meta, reason: `${trackId}顺势BOS破高 ${swH.price}${isV31 ? ' + 防追高' : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
+            const v6Meta = isV6Family ? { dif3, h4Macd: !!h4MacdBull, bodyRatio, sweptLiq: sweptLow, kMult, paMult, smcMult, v6Mult } : null;
+            sig = { dir: 'LONG', stop, v6Meta, reason: `${trackId}顺势BOS破高 ${swH.price}${isV31 ? ' + 防追高' : isV61 ? ` + v6.1进化(${v6Mult}x + 防追高≤3.5ATR + 小转大保护)` : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
           }
         } else if (bear && b.c < swL.price && p.c >= swL.price && b.c < ind.ema52[i] && ind.dif[i] < ind.dea[i]) {
           const zOk = !cfg.zeroAxisFilter || ind.dif[i] < 0 || ind.ema24[i] < ind.ema52[i];
           const acOk = !isV31 || (ind.ema52[i] - b.c) <= 2.5 * ind.atr[i];
+          const v61ChaseOk = !isV61 || (ind.ema52[i] - b.c) <= 3.5 * ind.atr[i];
           const v4Ok = !(isV40 || isV5OrV6) || (b.c < b.o && ind.macd[i] < ind.macd[i - 1] && !(h4High > h4Low && (b.c - h4Low) / (h4High - h4Low) < 0.22));
           const v5Ok = !isV5OrV6 || (h4EmaBear && (trackId !== '30m短轨' || d1Bear));
-          if (zOk && acOk && v4Ok && v5Ok) {
+          if (zOk && acOk && v61ChaseOk && v4Ok && v5Ok) {
             const stop = Math.max(...bars.slice(i - cfg.stopLookback, i + 1).map(x => x.h)) * (1 + cfg.stopBuf);
             const dif3 = ind.dif[i] < 0 && ind.dif[i - 1] < 0 && ind.dif[i - 2] < 0;
             const kMult = (dif3 && h4MacdBear) ? 1.3 : ((dif3 || h4MacdBear) ? 1.0 : 0.65);
             const paMult = bodyRatio >= 0.50 ? 1.10 : 0.90;
             const smcMult = sweptHigh ? 1.20 : 0.95;
             const v6Mult = Number((kMult * paMult * smcMult).toFixed(3));
-            const v6Meta = isV60 ? { dif3, h4Macd: !!h4MacdBear, bodyRatio, sweptLiq: sweptHigh, kMult, paMult, smcMult, v6Mult } : null;
-            sig = { dir: 'SHORT', stop, v6Meta, reason: `${trackId}顺势BOS破低 ${swL.price}${isV31 ? ' + 防追高' : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
+            const v6Meta = isV6Family ? { dif3, h4Macd: !!h4MacdBear, bodyRatio, sweptLiq: sweptHigh, kMult, paMult, smcMult, v6Mult } : null;
+            sig = { dir: 'SHORT', stop, v6Meta, reason: `${trackId}顺势BOS破低 ${swL.price}${isV31 ? ' + 防追高' : isV61 ? ` + v6.1进化(${v6Mult}x + 防追高≤3.5ATR + 小转大保护)` : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
           }
         }
         if (sig) {
@@ -446,7 +475,7 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
 
 function backfillMissingLogic(state, tracksData) {
   const tdMap = Object.fromEntries(tracksData.map(td => [td.trackId, td]));
-  for (const [verKey, acc] of [['v30', state.v30], ['v31', state.v31], ['v40', state.v40], ['v50', state.v50], ['v60', state.v60]]) {
+  for (const [verKey, acc] of [['v30', state.v30], ['v31', state.v31], ['v40', state.v40], ['v50', state.v50], ['v60', state.v60], ['v61', state.v61]]) {
     if (!acc) continue;
     for (const [trackId, pos] of Object.entries(acc.positions || {})) {
       if (!pos) continue;
@@ -467,7 +496,7 @@ function backfillMissingLogic(state, tracksData) {
         pos.maxFavR = Number(maxFav.toFixed(2));
       }
       const lastI = td.bars.length - 1;
-      const v5Tight = (verKey === 'v50' || verKey === 'v60') && (pos.maxFavR || 0) >= 2.5;
+      const v5Tight = (verKey === 'v50' || verKey === 'v60' || verKey === 'v61') && (pos.maxFavR || 0) >= 2.5;
       const trailName = v5Tight ? 'EMA24(2.5R锁利)' : (td.cfg.trail === 'ema60' ? 'EMA60' : 'EMA52');
       const trailVal = Number((v5Tight ? td.ind.ema24[lastI] : (td.cfg.trail === 'ema60' ? td.ind.ema60[lastI] : td.ind.ema52[lastI])).toFixed(1));
       pos.liveTrail = {
@@ -617,9 +646,19 @@ async function main() {
     }
     if (!state.v60) {
       state.v60 = mkAcc();
-      state.challengeName = '7 天前瞻实时模拟实战（v3.0 / v3.1 / v4.0 / v5.0 / v6.0 五账户同步）';
       logEvent({ type: 'ADD_V60_ACCOUNT', livePrice, joinedAt: toBjtStr(now), initialEquity: INITIAL_EQUITY });
     }
+    if (!state.v61) {
+      state.v61 = mkAcc();
+      logEvent({ type: 'ADD_V61_ACCOUNT', livePrice, joinedAt: toBjtStr(now), initialEquity: INITIAL_EQUITY });
+    }
+    const targetEnd30d = state.startTime + 30 * 86400000;
+    if (state.endTime < targetEnd30d) {
+      state.endTime = targetEnd30d;
+      state.endTimeStr = toBjtStr(targetEnd30d);
+      logEvent({ type: 'EXTEND_30D_CHALLENGE', newEndTimeStr: state.endTimeStr, extendedAt: toBjtStr(now) });
+    }
+    state.challengeName = '30 天前瞻实时模拟实战（v3.0 / v3.1 / v4.0 / v5.0 / v6.0 / v6.1 六账户同步）';
   }
 
   const a30 = advanceAccount('v3.0', state.v30, tracksData, state.endTime, 'v30');
@@ -627,6 +666,7 @@ async function main() {
   const a40 = advanceAccount('v4.0', state.v40, tracksData, state.endTime, 'v40');
   const a50 = advanceAccount('v5.0', state.v50, tracksData, state.endTime, 'v50');
   const a60 = advanceAccount('v6.0', state.v60, tracksData, state.endTime, 'v60');
+  const a61 = advanceAccount('v6.1', state.v61, tracksData, state.endTime, 'v61');
   backfillMissingLogic(state, tracksData);
 
   // Snapshot latest market context for dashboard
@@ -650,19 +690,21 @@ async function main() {
     v31: summarizeLive(state.v31, livePrice),
     v40: summarizeLive(state.v40, livePrice),
     v50: summarizeLive(state.v50, livePrice),
-    v60: summarizeLive(state.v60, livePrice)
+    v60: summarizeLive(state.v60, livePrice),
+    v61: summarizeLive(state.v61, livePrice)
   };
 
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
-  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v30Eq: state.summary.v30.totalEquity, v31Eq: state.summary.v31.totalEquity, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, actions: a30.length + a31.length + a40.length + a50.length + a60.length });
+  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v30Eq: state.summary.v30.totalEquity, v31Eq: state.summary.v31.totalEquity, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, v61Eq: state.summary.v61.totalEquity, actions: a30.length + a31.length + a40.length + a50.length + a60.length + a61.length });
 
-  console.log(`[7D LIVE PAPER #${state.scanCount}] ${state.lastScanStr} | BTC=${livePrice} | 1d=${state.marketSnapshot.d1Bias} | 4h=${state.marketSnapshot.h4Bias} | 1h=${state.marketSnapshot.h1Bias}`);
+  console.log(`[30D LIVE PAPER #${state.scanCount}] ${state.lastScanStr} | BTC=${livePrice} | 1d=${state.marketSnapshot.d1Bias} | 4h=${state.marketSnapshot.h4Bias} | 1h=${state.marketSnapshot.h1Bias}`);
   console.log(`  v3.0 高收益版: 净值 ${state.summary.v30.totalEquity}U (${state.summary.v30.returnPct >= 0 ? '+' : ''}${state.summary.v30.returnPct}%) | 持仓 ${state.summary.v30.openPositions.length} | 已平 ${state.summary.v30.closedCount}`);
   console.log(`  v3.1 高胜率版: 净值 ${state.summary.v31.totalEquity}U (${state.summary.v31.returnPct >= 0 ? '+' : ''}${state.summary.v31.returnPct}%) | 持仓 ${state.summary.v31.openPositions.length} | 已平 ${state.summary.v31.closedCount}`);
   console.log(`  v4.0 四法融合: 净值 ${state.summary.v40.totalEquity}U (${state.summary.v40.returnPct >= 0 ? '+' : ''}${state.summary.v40.returnPct}%) | 持仓 ${state.summary.v40.openPositions.length} | 已平 ${state.summary.v40.closedCount}`);
   console.log(`  v5.0 趋势锁利: 净值 ${state.summary.v50.totalEquity}U (${state.summary.v50.returnPct >= 0 ? '+' : ''}${state.summary.v50.returnPct}%) | 持仓 ${state.summary.v50.openPositions.length} | 已平 ${state.summary.v50.closedCount}`);
   console.log(`  v6.0 终极融合: 净值 ${state.summary.v60.totalEquity}U (${state.summary.v60.returnPct >= 0 ? '+' : ''}${state.summary.v60.returnPct}%) | 持仓 ${state.summary.v60.openPositions.length} | 已平 ${state.summary.v60.closedCount}`);
-  if (a30.length || a31.length || a40.length || a50.length || a60.length) console.log('  New Actions:', JSON.stringify([...a30, ...a31, ...a40, ...a50, ...a60]));
+  console.log(`  v6.1 趋势进化: 净值 ${state.summary.v61.totalEquity}U (${state.summary.v61.returnPct >= 0 ? '+' : ''}${state.summary.v61.returnPct}%) | 持仓 ${state.summary.v61.openPositions.length} | 已平 ${state.summary.v61.closedCount}`);
+  if (a30.length || a31.length || a40.length || a50.length || a60.length || a61.length) console.log('  New Actions:', JSON.stringify([...a30, ...a31, ...a40, ...a50, ...a60, ...a61]));
 }
 
 main().catch(e => { console.error(e); process.exit(1); });

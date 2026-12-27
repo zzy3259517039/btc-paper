@@ -1,4 +1,4 @@
-name: BTC 7D Live Paper Trading Patrol
+name: BTC 30D Live Paper Trading Patrol
 
 on:
   schedule:

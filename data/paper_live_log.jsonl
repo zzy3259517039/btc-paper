@@ -93,3 +93,6 @@
 {"bjt":"2026-12-27 20:01","acc":"v3.1","type":"PARTIAL_TP","track":"30m短轨","dir":"LONG","px":49920.9,"pnlUsd":29.39,"barClose":"2026-12-27 17:29"}
 {"bjt":"2026-12-27 20:01","acc":"v4.0","type":"OPEN","track":"30m短轨","dir":"LONG","entry":49545.16,"stop":49075.5,"notionalUsd":9858,"effLev":0.95,"barClose":"2026-12-27 15:29"}
 {"bjt":"2026-12-27 20:01","type":"SCAN","scanCount":50,"livePrice":50007.07,"v30Eq":10558.54,"v31Eq":10275.01,"v40Eq":10787.7,"v50Eq":10044.8,"v60Eq":10030.42,"actions":4}
+{"bjt":"2026-12-27 20:31","type":"ADD_V61_ACCOUNT","livePrice":49716.9,"joinedAt":"2026-12-27 20:31","initialEquity":10000}
+{"bjt":"2026-12-27 20:31","type":"EXTEND_30D_CHALLENGE","newEndTimeStr":"2027-01-21 02:47","extendedAt":"2026-12-27 20:31"}
+{"bjt":"2026-12-27 20:31","type":"SCAN","scanCount":51,"livePrice":49716.9,"v30Eq":10422,"v31Eq":10185.61,"v40Eq":10648.61,"v50Eq":10002.09,"v60Eq":10001.42,"v61Eq":10000,"actions":0}
