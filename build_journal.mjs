@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WORK_DIR = path.dirname(fileURLToPath(import.meta.url));
-const badgeCls = t => t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30');
+const badgeCls = t => t === '4h震荡轨' ? 't4h' : (t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30'));
 
 function slugId(verKey, status, track, entryTimeStr) {
   return `${verKey}-${status}-${track}-${(entryTimeStr || '').replace(/[^0-9]/g, '')}`;
@@ -27,9 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62;
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63;
 
   const versions = [
+    { key: 'v63', name: 'v6.3 双引擎全天候 (趋势+4h震荡)', short: 'v6.3双引擎版', icon: '🚀', color: '#f97316', s: s63 },
     { key: 'v62', name: 'v6.2 机构流波版 (周末屏蔽+逆波动)', short: 'v6.2机构流波', icon: '🏆', color: '#10b981', s: s62 },
     { key: 'v61', name: 'v6.1 趋势进化版 (防追高+小转大)', short: 'v6.1趋势进化', icon: '💎', color: '#06b6d4', s: s61 },
     { key: 'v60', name: 'v6.0 终极融合版 (K动+PA+SMC)', short: 'v6.0终极融合', icon: '🔥', color: '#f43f5e', s: s60 },
@@ -37,7 +38,7 @@ export function buildJournalArtifacts(lv) {
     { key: 'v40', name: 'v4.0 四法融合版', short: 'v4.0四法融合', icon: '⚡', color: '#eab308', s: s40 }
   ].filter(v => v.s);
 
-  const trackOrder = t => t === '30m短轨' ? 1 : (t === '1h主轨' ? 2 : 3);
+  const trackOrder = t => t === '30m短轨' ? 1 : (t === '1h主轨' ? 2 : (t === '2h波段轨' ? 3 : 4));
   const items = [];
   for (const v of versions) {
     const verItems = [];

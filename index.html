@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>BTC 模拟交易工作台（五版本对照 + 30天前瞻实战）</title>
+<title>BTC 模拟交易工作台（六版本对照 + 30天前瞻实战）</title>
 <style>
   :root { --bg:#0b1120; --card:#131c31; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --orange:#f97316; --gold:#eab308; }
   * { box-sizing:border-box; }
@@ -22,6 +22,7 @@
   .tab.active-60 { background:#e11d48; color:#fff; }
   .tab.active-61 { background:#0891b2; color:#fff; }
   .tab.active-62 { background:#059669; color:#fff; }
+  .tab.active-63 { background:#ea580c; color:#fff; }
   .panel { display:none; }
   .panel.show { display:block; }
   .ok { background:#0c291e; border:1px solid #15803d; color:#bbf7d0; padding:12px 16px; border-radius:10px; font-size:13px; margin-bottom:18px; }
@@ -37,7 +38,7 @@
   th { color:var(--muted); white-space:nowrap; }
   .seq-tag { display:inline-block; background:#f59e0b; color:#0b1120; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:800; margin-right:4px; }
   .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }
-  .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
+  .t4h { background:#7c2d12; color:#fdba74; } .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
   @media (max-width:680px) {
     body { padding:12px; }
     h1 { font-size:18px; }
@@ -53,9 +54,10 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>BTC 模拟交易与回测工作台（五版本对照 + 30天前瞻实战）</h1>
+    <h1>BTC 模拟交易与回测工作台（六版本对照 + 30天前瞻实战）</h1>
     <div class="tabs">
-      <button id="btn62" class="tab active-62" onclick="switchTab('v62')">🏆 v6.2 机构流波 (PF 3.55 / DD 10.42%)</button>
+      <button id="btn63" class="tab active-63" onclick="switchTab('v63')">🚀 v6.3 双引擎全天候 (PF 2.67 / DD 15.2%)</button>
+      <button id="btn62" class="tab" onclick="switchTab('v62')">🏆 v6.2 机构流波 (PF 3.55 / DD 10.42%)</button>
       <button id="btn61" class="tab" onclick="switchTab('v61')">💎 v6.1 趋势进化 (PF 2.59 / DD 10.94%)</button>
       <button id="btn60" class="tab" onclick="switchTab('v60')">🔥 v6.0 终极融合 (PF 2.48 / DD 11.26%)</button>
       <button id="btn50" class="tab" onclick="switchTab('v50')">👑 v5.0 趋势锁利 (PF 2.16 / DD 11.67%)</button>
@@ -66,33 +68,33 @@
 
   <div class="section" style="border:1.5px solid #0284c7;background:linear-gradient(180deg,#10203a 0%,#131c31 100%);">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 五账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
+      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 / v6.3 六账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="journal.html" style="display:inline-block;text-decoration:none;background:#ca8a04;color:#fff;padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:700;">📖 打开逐笔做单逻辑复盘页 →</a>
         <div style="font-size:12.5px;color:#cbd5e1;">
-          周期：<strong>2026-12-22 02:47 ~ 2027-01-21 02:47</strong>（剩余 <strong>24天 2小时</strong>）｜ 巡检第 <strong>#53</strong> 次 (2026-12-28 00:13)
+          周期：<strong>2026-12-22 02:47 ~ 2027-01-21 02:47</strong>（剩余 <strong>24天 1小时</strong>）｜ 巡检第 <strong>#54</strong> 次 (2026-12-28 01:06)
         </div>
       </div>
     </div>
     <div style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">
-      BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;font-size:15px;">50005</strong>
+      BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;font-size:15px;">49931.2</strong>
       <span id="live-tick-status" style="font-size:11.5px;color:#4ade80;margin-left:4px;">(连接实时行情中...)</span> ｜
       4h 背景：<strong>多头 (>EMA52)</strong> (EMA52=48033.5) ｜
-      1h 背景：<strong>多头 (>EMA52)</strong> (EMA52=49344.3) ｜
+      1h 背景：<strong>多头 (>EMA52)</strong> (EMA52=49364.2) ｜
       风控档位：推荐进阶三轨 (2h 1.5% / 1h 1.5% / 30m 0.9%，并发极值 3.9% ≤ 5%)
     </div>
     <div class="grid" style="margin-bottom:8px;">
       <div class="card" style="border-color:#eab308;">
         <h3>⚡ v4.0 四法融合版 · 30天实战 (10,000U起)</h3>
-        <div id="acc-eq-v40" class="big green">10786.71 U <span style="font-size:14px;">(+7.87%)</span></div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10382.77U ｜ 浮盈：<span id="acc-fl-v40">+403.94U</span> ｜ 已平：3笔 (胜率 66.7%)</div>
+        <div id="acc-eq-v40" class="big green">10751.34 U <span style="font-size:14px;">(+7.51%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10382.77U ｜ 浮盈：<span id="acc-fl-v40">+368.57U</span> ｜ 已平：3笔 (胜率 66.7%)</div>
         
     <div style="margin-top:6px;padding:7px 9px;background:#0f172a;border-radius:8px;font-size:12px;">
       <div>
         <span class="seq-tag">#3</span>
         <span class="badge t2h">2h波段轨</span>
         <strong class="green">LONG @ 47720.5</strong>
-        ｜ 浮盈 <strong id="pos-pnl-v40-2h波段轨" class="green">+279.63U (1.86R)</strong>
+        ｜ 浮盈 <strong id="pos-pnl-v40-2h波段轨" class="green">+270.33U (1.8R)</strong>
         
         <a href="journal.html#v40-open-2h波段轨-202612241359" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
       </div>
@@ -105,12 +107,12 @@
         <span class="seq-tag">#5</span>
         <span class="badge t1h">1h主轨</span>
         <strong class="green">LONG @ 49633.2</strong>
-        ｜ 浮盈 <strong id="pos-pnl-v40-1h主轨" class="green">+46.69U (0.3R)</strong>
+        ｜ 浮盈 <strong id="pos-pnl-v40-1h主轨" class="green">+35.29U (0.22R)</strong>
         
         <a href="journal.html#v40-open-1h主轨-202612270259" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
       </div>
       <div style="margin-top:4px;color:#94a3b8;font-size:11.5px;">
-        🛡️ 硬止损 <strong class="red">48615</strong> (2.05%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49266.2</strong> ｜ 仓位 7671U (0.73x)
+        🛡️ 硬止损 <strong class="red">48615</strong> (2.05%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49286.1</strong> ｜ 仓位 7671U (0.73x)
       </div>
     </div>
     <div style="margin-top:6px;padding:7px 9px;background:#0f172a;border-radius:8px;font-size:12px;">
@@ -118,50 +120,50 @@
         <span class="seq-tag">#6</span>
         <span class="badge t30">30m短轨</span>
         <strong class="green">LONG @ 49545.2</strong>
-        ｜ 浮盈 <strong id="pos-pnl-v40-30m短轨" class="green">+77.62U (0.83R)</strong>
+        ｜ 浮盈 <strong id="pos-pnl-v40-30m短轨" class="green">+62.95U (0.67R)</strong>
         
         <a href="journal.html#v40-open-30m短轨-202612271529" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
       </div>
       <div style="margin-top:4px;color:#94a3b8;font-size:11.5px;">
-        🛡️ 硬止损 <strong class="red">49075.5</strong> (0.95%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49504.5</strong> ｜ 仓位 9858U (0.95x)
+        🛡️ 硬止损 <strong class="red">49075.5</strong> (0.95%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49526.8</strong> ｜ 仓位 9858U (0.95x)
       </div>
     </div>
       </div>
       <div class="card" style="border-color:#a855f7;">
         <h3>👑 v5.0 趋势级别+锁利版 · 30天实战 (10,000U起)</h3>
-        <div id="acc-eq-v50" class="big green">10044.5 U <span style="font-size:14px;">(+0.45%)</span></div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10000U ｜ 浮盈：<span id="acc-fl-v50">+44.5U</span> ｜ 已平：0笔 (胜率 0%)</div>
+        <div id="acc-eq-v50" class="big green">10033.63 U <span style="font-size:14px;">(+0.34%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10000U ｜ 浮盈：<span id="acc-fl-v50">+33.63U</span> ｜ 已平：0笔 (胜率 0%)</div>
         
     <div style="margin-top:6px;padding:7px 9px;background:#0f172a;border-radius:8px;font-size:12px;">
       <div>
         <span class="seq-tag">#1</span>
         <span class="badge t1h">1h主轨</span>
         <strong class="green">LONG @ 49633.2</strong>
-        ｜ 浮盈 <strong id="pos-pnl-v50-1h主轨" class="green">+44.5U (0.3R)</strong>
+        ｜ 浮盈 <strong id="pos-pnl-v50-1h主轨" class="green">+33.63U (0.22R)</strong>
         
         <a href="journal.html#v50-open-1h主轨-202612270259" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
       </div>
       <div style="margin-top:4px;color:#94a3b8;font-size:11.5px;">
-        🛡️ 硬止损 <strong class="red">48615</strong> (2.05%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49266.2</strong> ｜ 仓位 7312U (0.73x)
+        🛡️ 硬止损 <strong class="red">48615</strong> (2.05%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49286.1</strong> ｜ 仓位 7312U (0.73x)
       </div>
     </div>
       </div>
       <div class="card" style="border-color:#f43f5e;">
         <h3>🔥 v6.0 终极融合版 (K动+PA+SMC) · 实时PK (10,000U起)</h3>
-        <div id="acc-eq-v60" class="big green">10030.21 U <span style="font-size:14px;">(+0.3%)</span></div>
-        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10000U ｜ 浮盈：<span id="acc-fl-v60">+30.21U</span> ｜ 已平：0笔 (胜率 0%)</div>
+        <div id="acc-eq-v60" class="big green">10022.84 U <span style="font-size:14px;">(+0.23%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10000U ｜ 浮盈：<span id="acc-fl-v60">+22.84U</span> ｜ 已平：0笔 (胜率 0%)</div>
         
     <div style="margin-top:6px;padding:7px 9px;background:#0f172a;border-radius:8px;font-size:12px;">
       <div>
         <span class="seq-tag">#1</span>
         <span class="badge t1h">1h主轨</span>
         <strong class="green">LONG @ 49633.2</strong>
-        ｜ 浮盈 <strong id="pos-pnl-v60-1h主轨" class="green">+30.21U (0.3R)</strong>
+        ｜ 浮盈 <strong id="pos-pnl-v60-1h主轨" class="green">+22.84U (0.22R)</strong>
         
         <a href="journal.html#v60-open-1h主轨-202612270259" style="float:right;color:#38bdf8;text-decoration:none;font-weight:600;">看逻辑→</a>
       </div>
       <div style="margin-top:4px;color:#94a3b8;font-size:11.5px;">
-        🛡️ 硬止损 <strong class="red">48615</strong> (2.05%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49266.2</strong> ｜ 仓位 4965U (0.5x)
+        🛡️ 硬止损 <strong class="red">48615</strong> (2.05%) ｜ 📈 动态止盈 <strong style="color:#fde047;">EMA60 49286.1</strong> ｜ 仓位 4965U (0.5x)
       </div>
     </div>
       </div>
@@ -177,13 +179,582 @@
         <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10000U ｜ 浮盈：<span id="acc-fl-v62">+0U</span> ｜ 已平：0笔 (胜率 0%)</div>
         <div style="margin-top:6px;font-size:12px;color:#94a3b8;">当前空仓等待实时收盘信号（严守已收盘 K 线触发，不提前抢跑）</div>
       </div>
+      <div class="card" style="border-color:#f97316;">
+        <h3>🚀 v6.3 双引擎全天候 (趋势+4h震荡) · 实时PK (10,000U起)</h3>
+        <div id="acc-eq-v63" class="big green">10000 U <span style="font-size:14px;">(+0%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：10000U ｜ 浮盈：<span id="acc-fl-v63">+0U</span> ｜ 已平：0笔 (胜率 0%)</div>
+        <div style="margin-top:6px;font-size:12px;color:#94a3b8;">当前空仓等待实时收盘信号（严守已收盘 K 线触发，不提前抢跑）</div>
+      </div>
     </div>
     <script>
-      window.__LIVE_ACC__ = {"v40":{"realized":10382.77,"pos":[{"track":"2h波段轨","dir":"LONG","entry":47720.5,"initRisk":1188.75,"riskUsd":150,"partial":false},{"track":"1h主轨","dir":"LONG","entry":49633.2,"initRisk":1018.2419999999984,"riskUsd":157.38,"partial":false},{"track":"30m短轨","dir":"LONG","entry":49545.2,"initRisk":469.63387499999953,"riskUsd":93.44,"partial":false}]},"v50":{"realized":10000,"pos":[{"track":"1h主轨","dir":"LONG","entry":49633.2,"initRisk":1018.2419999999984,"riskUsd":150,"partial":false}]},"v60":{"realized":10000,"pos":[{"track":"1h主轨","dir":"LONG","entry":49633.2,"initRisk":1018.2419999999984,"riskUsd":101.85,"partial":false}]},"v61":{"realized":10000,"pos":[]},"v62":{"realized":10000,"pos":[]}};
+      window.__LIVE_ACC__ = {"v40":{"realized":10382.77,"pos":[{"track":"2h波段轨","dir":"LONG","entry":47720.5,"initRisk":1188.75,"riskUsd":150,"partial":false},{"track":"1h主轨","dir":"LONG","entry":49633.2,"initRisk":1018.2419999999984,"riskUsd":157.38,"partial":false},{"track":"30m短轨","dir":"LONG","entry":49545.2,"initRisk":469.63387499999953,"riskUsd":93.44,"partial":false}]},"v50":{"realized":10000,"pos":[{"track":"1h主轨","dir":"LONG","entry":49633.2,"initRisk":1018.2419999999984,"riskUsd":150,"partial":false}]},"v60":{"realized":10000,"pos":[{"track":"1h主轨","dir":"LONG","entry":49633.2,"initRisk":1018.2419999999984,"riskUsd":101.85,"partial":false}]},"v61":{"realized":10000,"pos":[]},"v62":{"realized":10000,"pos":[]},"v63":{"realized":10000,"pos":[]}};
     </script>
     <table style="margin-top:12px;"><thead><tr><th>编号</th><th>版本</th><th>轨道</th><th>方向</th><th>入场时间</th><th>出场时间</th><th>持仓时长</th><th>入场→出场</th><th>仓位/杠杆</th><th>净 R</th><th>盈亏 (USDT)</th><th>退出方式</th><th>做单逻辑</th></tr></thead><tbody><tr><td><span class="seq-tag">#4</span></td><td>v4.0四法融合</td><td><span class="badge t30">30m短轨</span></td><td class="green"><strong>LONG</strong></td><td>2026-12-27 02:29</td><td>2026-12-27 05:29</td><td>3小时</td><td>49640 → 49200.8</td><td>10673U (1.02x)</td><td class="red"><strong>-1.158R</strong></td><td class="red"><strong>-109.31U</strong></td><td>STOP_LOSS</td><td><a href="journal.html#v40-closed-30m短轨-202612270229" style="color:#38bdf8;text-decoration:none;font-weight:600;white-space:nowrap;">📖 查看详情→</a></td></tr><tr><td><span class="seq-tag">#2</span></td><td>v4.0四法融合</td><td><span class="badge t1h">1h主轨</span></td><td class="green"><strong>LONG</strong></td><td>2026-12-24 13:59</td><td>2026-12-26 17:59</td><td>2天4小时</td><td>47720.5 → 48819.4</td><td>7404U (0.74x)</td><td class="green"><strong>+1.067R</strong></td><td class="green"><strong>+160U</strong></td><td>TRAIL_EMA60</td><td><a href="journal.html#v40-closed-1h主轨-202612241359" style="color:#38bdf8;text-decoration:none;font-weight:600;white-space:nowrap;">📖 查看详情→</a></td></tr><tr><td><span class="seq-tag">#1</span></td><td>v4.0四法融合</td><td><span class="badge t30">30m短轨</span></td><td class="green"><strong>LONG</strong></td><td>2026-12-24 04:29</td><td>2026-12-26 11:29</td><td>2天7小时</td><td>47154.2 → 49432.5</td><td>7083U (0.71x)</td><td class="green"><strong>+3.69R</strong></td><td class="green"><strong>+332.08U</strong></td><td>TRAIL_EMA60</td><td><a href="journal.html#v40-closed-30m短轨-202612240429" style="color:#38bdf8;text-decoration:none;font-weight:600;white-space:nowrap;">📖 查看详情→</a></td></tr></tbody></table>
   </div>
 
+  <div id="panel-v63" class="panel">
+    <div class="ok"><strong>🚀 v6.3 双引擎全天候版（v6.2 趋势3轨 + 4h缠论中枢震荡扫损回归轨 7×24 权重0.8）：</strong>540 天共 <strong>281 笔</strong>，胜率 <strong>37.7%</strong>，PF <strong>2.67</strong>，进阶档突破 5 倍达 <strong>51797.85 U (+417.98%)</strong>（0.20% 压力测试 <strong>46087.94 U</strong>），且 5 年完整牛熊净值跃升至近 4 倍（+296%）、5 年最大回撤由 46.0% 狂降至 <strong>32.9%</strong>！</div>
+    <div class="grid">
+      <div class="card" style="grid-column:span 2;">
+        <h3>当前三轨模拟持仓状态 (2026-12-22 01:59 ｜ 最新价 44852)</h3>
+        <div style="margin-bottom:6px;">
+          <span class="badge t2h">2h波段轨</span>
+          <strong class="red">SHORT @ 45558.5</strong>
+          ｜ 止损 47154.2 (3.5%) ｜ 浮盈 <strong>0.44R</strong>
+          <div style="font-size:11.5px;color:#94a3b8;">按 10,000U 推荐进阶档：风控 150U → 开仓约 4286U（有效杠杆 0.43x）</div>
+        </div><div style="margin-bottom:6px;">
+          <span class="badge t1h">1h主轨</span>
+          <strong class="red">SHORT @ 45625</strong>
+          ｜ 止损 47053.1 (3.13%) ｜ 浮盈 <strong>0.54R</strong>
+          <div style="font-size:11.5px;color:#94a3b8;">按 10,000U 推荐进阶档：风控 150U → 开仓约 4792U（有效杠杆 0.48x）</div>
+        </div><div style="margin-bottom:6px;">
+          <span class="badge t30">30m短轨</span>
+          <strong class="red">SHORT @ 45625</strong>
+          ｜ 止损 46519.7 (1.96%) ｜ 浮盈 <strong>0.86R</strong>
+          <div style="font-size:11.5px;color:#94a3b8;">按 10,000U 推荐进阶档：风控 90U → 开仓约 4592U（有效杠杆 0.46x）</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>胜率 / 最大连亏 / PF</h3>
+        <div class="big gold">37.7% <span style="font-size:14px;color:var(--muted);font-weight:500;">/ 连亏≤18笔</span></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">加权净 R：+157.17R ｜ PF 2.67</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">0.20% 高成本压力测试：+148.4R</div>
+      </div>
+      <div class="card">
+        <h3>推荐进阶三轨 (1.5%/1.5%/0.9%)</h3>
+        <div class="big blue">51797.85 U</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">540 天收益：+417.98% ｜ 最大回撤：15.2%</div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">并发极值止损 3.9% ≤ 5% ｜ 进取档 52318.02 U</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>一、10,000 USDT 540 天三轨资金曲线（含 0.20% 高成本压力测试虚线）</h2>
+      <svg viewBox="0 0 880 290" style="width:100%;height:auto;display:block;">
+    
+    <line x1="68" y1="256.0" x2="856" y2="256.0" stroke="#23304d" stroke-dasharray="4 4"/>
+    <text x="60" y="260.0" fill="#8b9bb4" font-size="11" text-anchor="end">8640</text>
+    <line x1="68" y1="249.4" x2="856" y2="249.4" stroke="#23304d" stroke-dasharray="4 4"/>
+    <text x="60" y="253.4" fill="#8b9bb4" font-size="11" text-anchor="end">10000</text>
+    <line x1="68" y1="135.7" x2="856" y2="135.7" stroke="#23304d" stroke-dasharray="4 4"/>
+    <text x="60" y="139.7" fill="#8b9bb4" font-size="11" text-anchor="end">33530</text>
+    <line x1="68" y1="22.0" x2="856" y2="22.0" stroke="#23304d" stroke-dasharray="4 4"/>
+    <text x="60" y="26.0" fill="#8b9bb4" font-size="11" text-anchor="end">57059</text>
+    <line x1="68" y1="249.4" x2="856" y2="249.4" stroke="#475569" stroke-width="1"/>
+    <path d="M68.0,249.4 L70.8,249.9 L73.6,250.5 L76.4,249.3 L79.2,249.2 L82.0,249.4 L84.8,249.6 L87.6,250.3 L90.4,245.7 L93.2,246.0 L96.0,245.9 L98.8,246.2 L101.7,246.2 L104.5,246.5 L107.3,247.0 L110.1,247.2 L112.9,247.4 L115.7,248.0 L118.5,249.0 L121.3,249.2 L124.1,249.4 L126.9,249.6 L129.7,248.4 L132.5,248.5 L135.3,249.3 L138.1,250.0 L140.9,250.6 L143.7,250.9 L146.5,251.4 L149.3,250.4 L152.1,249.4 L154.9,249.5 L157.7,249.7 L160.5,248.9 L163.3,248.2 L166.1,248.8 L169.0,249.4 L171.8,249.7 L174.6,248.6 L177.4,247.6 L180.2,246.6 L183.0,245.5 L185.8,245.6 L188.6,246.0 L191.4,246.5 L194.2,246.8 L197.0,247.6 L199.8,247.9 L202.6,247.5 L205.4,246.4 L208.2,246.6 L211.0,247.1 L213.8,246.3 L216.6,245.7 L219.4,245.8 L222.2,246.1 L225.0,246.3 L227.8,246.5 L230.6,246.7 L233.5,246.9 L236.3,247.2 L239.1,247.3 L241.9,247.9 L244.7,247.0 L247.5,245.3 L250.3,244.4 L253.1,245.1 L255.9,245.7 L258.7,246.3 L261.5,246.8 L264.3,244.8 L267.1,243.3 L269.9,240.9 L272.7,241.6 L275.5,241.7 L278.3,241.8 L281.1,241.8 L283.9,242.4 L286.7,240.4 L289.5,240.9 L292.3,240.9 L295.1,241.2 L298.0,239.3 L300.8,237.7 L303.6,238.1 L306.4,238.3 L309.2,238.8 L312.0,237.8 L314.8,238.8 L317.6,239.7 L320.4,240.5 L323.2,238.9 L326.0,239.4 L328.8,237.7 L331.6,237.6 L334.4,237.6 L337.2,238.5 L340.0,236.9 L342.8,238.0 L345.6,236.8 L348.4,236.0 L351.2,234.7 L354.0,235.5 L356.8,235.7 L359.6,234.6 L362.4,231.2 L365.3,230.2 L368.1,231.2 L370.9,231.4 L373.7,231.7 L376.5,232.3 L379.3,230.8 L382.1,232.0 L384.9,232.3 L387.7,232.8 L390.5,231.5 L393.3,228.5 L396.1,225.3 L398.9,224.9 L401.7,215.6 L404.5,210.8 L407.3,211.3 L410.1,211.8 L412.9,212.3 L415.7,212.6 L418.5,213.5 L421.3,213.7 L424.1,214.6 L426.9,215.8 L429.8,213.7 L432.6,209.7 L435.4,207.8 L438.2,207.5 L441.0,207.9 L443.8,208.0 L446.6,209.2 L449.4,210.2 L452.2,211.0 L455.0,211.9 L457.8,213.3 L460.6,214.5 L463.4,215.1 L466.2,212.9 L469.0,214.1 L471.8,214.5 L474.6,212.1 L477.4,209.5 L480.2,209.9 L483.0,210.9 L485.8,211.7 L488.6,211.7 L491.4,209.8 L494.2,211.2 L497.1,210.0 L499.9,211.0 L502.7,211.9 L505.5,210.2 L508.3,210.8 L511.1,211.0 L513.9,209.4 L516.7,209.6 L519.5,209.7 L522.3,210.0 L525.1,210.7 L527.9,212.1 L530.7,213.0 L533.5,213.7 L536.3,214.7 L539.1,216.1 L541.9,217.3 L544.7,218.2 L547.5,218.9 L550.3,219.1 L553.1,219.6 L555.9,220.7 L558.7,220.9 L561.6,222.1 L564.4,222.6 L567.2,220.8 L570.0,219.1 L572.8,219.4 L575.6,217.9 L578.4,218.6 L581.2,219.3 L584.0,216.8 L586.8,212.0 L589.6,200.7 L592.4,200.5 L595.2,200.5 L598.0,200.8 L600.8,202.2 L603.6,203.7 L606.4,203.0 L609.2,200.5 L612.0,200.6 L614.8,199.5 L617.6,199.5 L620.4,197.2 L623.2,198.0 L626.0,198.1 L628.9,197.9 L631.7,198.4 L634.5,199.8 L637.3,201.0 L640.1,201.6 L642.9,202.0 L645.7,202.7 L648.5,201.0 L651.3,202.1 L654.1,202.0 L656.9,203.1 L659.7,204.5 L662.5,204.4 L665.3,201.8 L668.1,203.2 L670.9,203.2 L673.7,165.9 L676.5,166.4 L679.3,165.4 L682.1,166.4 L684.9,164.3 L687.7,164.7 L690.5,165.3 L693.4,166.3 L696.2,163.6 L699.0,160.9 L701.8,161.7 L704.6,163.5 L707.4,164.8 L710.2,164.3 L713.0,165.1 L715.8,161.7 L718.6,162.2 L721.4,160.3 L724.2,158.5 L727.0,158.7 L729.8,157.4 L732.6,153.6 L735.4,154.0 L738.2,155.4 L741.0,154.8 L743.8,155.0 L746.6,155.6 L749.4,157.4 L752.2,157.7 L755.0,157.2 L757.9,157.2 L760.7,158.5 L763.5,159.3 L766.3,158.7 L769.1,159.9 L771.9,160.7 L774.7,152.5 L777.5,139.4 L780.3,141.1 L783.1,142.1 L785.9,143.9 L788.7,147.3 L791.5,145.5 L794.3,145.2 L797.1,145.3 L799.9,141.0 L802.7,141.0 L805.5,141.0 L808.3,141.6 L811.1,142.1 L813.9,135.0 L816.7,136.6 L819.5,83.6 L822.3,84.6 L825.2,87.5 L828.0,82.9 L830.8,83.0 L833.6,83.6 L836.4,84.3 L839.2,81.4 L842.0,77.2 L844.8,73.1 L847.6,76.8 L850.4,77.6 L853.2,81.1 L856.0,75.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 3"/>
+    <path d="M68.0,249.4 L71.0,250.0 L73.9,250.9 L76.9,249.1 L79.8,249.1 L82.8,249.4 L85.8,250.2 L88.7,246.5 L91.7,246.8 L94.7,246.7 L97.6,246.8 L100.6,246.8 L103.5,247.2 L106.5,247.3 L109.5,247.5 L112.4,247.8 L115.4,248.4 L118.4,249.4 L121.3,249.8 L124.3,250.0 L127.2,248.6 L130.2,249.6 L133.2,250.2 L136.1,251.0 L139.1,251.4 L142.1,252.0 L145.0,250.6 L148.0,249.4 L150.9,249.5 L153.9,249.7 L156.9,248.5 L159.8,248.0 L162.8,248.8 L165.8,249.6 L168.7,249.8 L171.7,248.4 L174.6,247.6 L177.6,246.4 L180.6,244.8 L183.5,245.1 L186.5,245.9 L189.5,246.0 L192.4,247.1 L195.4,247.3 L198.3,246.7 L201.3,245.2 L204.3,245.4 L207.2,246.0 L210.2,245.3 L213.2,244.4 L216.1,244.5 L219.1,244.8 L222.0,245.0 L225.0,245.3 L228.0,245.6 L230.9,245.9 L233.9,246.0 L236.9,246.1 L239.8,246.7 L242.8,245.3 L245.7,243.0 L248.7,241.8 L251.7,242.8 L254.6,243.2 L257.6,243.9 L260.6,244.6 L263.5,241.9 L266.5,238.5 L269.4,239.3 L272.4,239.5 L275.4,239.6 L278.3,239.6 L281.3,240.4 L284.3,237.5 L287.2,238.3 L290.2,238.2 L293.1,238.7 L296.1,236.0 L299.1,233.7 L302.0,234.2 L305.0,234.5 L308.0,235.2 L310.9,233.7 L313.9,235.1 L316.8,236.4 L319.8,237.4 L322.8,235.1 L325.7,235.8 L328.7,233.4 L331.7,233.3 L334.6,234.5 L337.6,232.1 L340.5,233.3 L343.5,231.6 L346.5,229.7 L349.4,230.6 L352.4,229.0 L355.4,224.8 L358.3,223.5 L361.3,224.9 L364.2,225.3 L367.2,226.2 L370.2,223.9 L373.1,225.5 L376.1,225.9 L379.1,226.7 L382.0,224.7 L385.0,222.8 L387.9,218.1 L390.9,217.5 L393.9,203.8 L396.8,196.8 L399.8,197.4 L402.8,198.2 L405.7,198.9 L408.7,199.4 L411.6,200.7 L414.6,201.0 L417.6,202.3 L420.5,204.1 L423.5,200.8 L426.5,196.6 L429.4,193.6 L432.4,193.1 L435.3,193.3 L438.3,193.5 L441.3,195.2 L444.2,196.8 L447.2,197.7 L450.2,199.0 L453.1,201.2 L456.1,203.0 L459.0,203.7 L462.0,200.4 L465.0,202.3 L467.9,202.9 L470.9,199.1 L473.8,195.7 L476.8,196.2 L479.8,197.7 L482.7,198.4 L485.7,198.4 L488.7,195.5 L491.6,197.6 L494.6,195.7 L497.5,196.9 L500.5,198.3 L503.5,195.7 L506.4,196.5 L509.4,196.8 L512.4,194.2 L515.3,194.5 L518.3,194.6 L521.2,195.1 L524.2,196.2 L527.2,198.2 L530.1,199.5 L533.1,200.6 L536.1,202.7 L539.0,204.5 L542.0,205.4 L544.9,205.7 L547.9,206.4 L550.9,208.0 L553.8,208.4 L556.8,210.0 L559.8,210.5 L562.7,207.6 L565.7,204.9 L568.6,205.4 L571.6,203.0 L574.6,204.0 L577.5,205.2 L580.5,201.1 L583.5,193.6 L586.4,185.6 L589.4,185.3 L592.3,185.2 L595.3,185.6 L598.3,187.7 L601.2,190.0 L604.2,188.8 L607.2,186.4 L610.1,186.7 L613.1,184.9 L616.0,184.9 L619.0,181.3 L622.0,182.4 L624.9,182.5 L627.9,182.2 L630.9,182.9 L633.8,185.0 L636.8,186.8 L639.7,187.7 L642.7,188.3 L645.7,189.1 L648.6,187.2 L651.6,188.7 L654.6,190.4 L657.5,192.4 L660.5,192.3 L663.4,188.3 L666.4,190.3 L669.4,190.3 L672.3,147.7 L675.3,148.5 L678.3,146.8 L681.2,148.3 L684.2,145.5 L687.1,146.2 L690.1,147.1 L693.1,148.5 L696.0,144.3 L699.0,140.1 L702.0,141.3 L704.9,143.9 L707.9,145.8 L710.8,145.1 L713.8,145.4 L716.8,140.0 L719.7,140.1 L722.7,137.2 L725.7,134.9 L728.6,132.8 L731.6,126.8 L734.5,128.9 L737.5,127.9 L740.5,128.1 L743.4,129.1 L746.4,130.9 L749.4,131.4 L752.3,130.5 L755.3,130.4 L758.2,132.5 L761.2,133.6 L764.2,132.5 L767.1,134.4 L770.1,135.0 L773.1,121.8 L776.0,113.0 L779.0,115.6 L781.9,117.0 L784.9,119.6 L787.9,122.4 L790.8,119.6 L793.8,119.1 L796.8,119.2 L799.7,112.3 L802.7,112.3 L805.6,112.2 L808.6,113.2 L811.6,114.0 L814.5,102.7 L817.5,105.1 L820.5,48.5 L823.4,50.0 L826.4,54.4 L829.3,47.3 L832.3,47.4 L835.3,48.3 L838.2,49.3 L841.2,44.7 L844.2,38.0 L847.1,32.6 L850.1,38.3 L853.0,39.5 L856.0,44.9" fill="none" stroke="#f97316" stroke-width="1.9" opacity="0.88"/>
+    <path d="M68.0,249.4 L70.8,249.9 L73.6,250.5 L76.4,249.2 L79.2,249.2 L82.0,249.3 L84.8,249.5 L87.6,250.2 L90.4,245.5 L93.2,245.8 L96.0,245.7 L98.8,245.9 L101.7,245.9 L104.5,246.2 L107.3,246.6 L110.1,246.8 L112.9,247.1 L115.7,247.7 L118.5,248.5 L121.3,248.8 L124.1,249.0 L126.9,249.2 L129.7,247.8 L132.5,247.9 L135.3,248.7 L138.1,249.3 L140.9,249.9 L143.7,250.3 L146.5,250.7 L149.3,249.7 L152.1,248.7 L154.9,248.8 L157.7,249.0 L160.5,248.1 L163.3,247.3 L166.1,248.0 L169.0,248.6 L171.8,248.8 L174.6,247.6 L177.4,246.6 L180.2,245.6 L183.0,244.4 L185.8,244.4 L188.6,244.8 L191.4,245.4 L194.2,245.6 L197.0,246.4 L199.8,246.7 L202.6,246.2 L205.4,245.1 L208.2,245.2 L211.0,245.7 L213.8,244.9 L216.6,244.2 L219.4,244.4 L222.2,244.6 L225.0,244.8 L227.8,245.0 L230.6,245.2 L233.5,245.4 L236.3,245.7 L239.1,245.8 L241.9,246.4 L244.7,245.3 L247.5,243.6 L250.3,242.7 L253.1,243.4 L255.9,244.0 L258.7,244.5 L261.5,245.1 L264.3,243.0 L267.1,241.4 L269.9,239.0 L272.7,239.6 L275.5,239.7 L278.3,239.8 L281.1,239.8 L283.9,240.3 L286.7,238.2 L289.5,238.7 L292.3,238.7 L295.1,239.1 L298.0,237.0 L300.8,235.4 L303.6,235.7 L306.4,235.9 L309.2,236.5 L312.0,235.4 L314.8,236.4 L317.6,237.3 L320.4,238.1 L323.2,236.4 L326.0,236.9 L328.8,235.1 L331.6,235.0 L334.4,235.0 L337.2,235.9 L340.0,234.1 L342.8,235.2 L345.6,233.9 L348.4,233.1 L351.2,231.7 L354.0,232.5 L356.8,232.6 L359.6,231.5 L362.4,227.9 L365.3,226.8 L368.1,227.8 L370.9,228.0 L373.7,228.2 L376.5,228.9 L379.3,227.2 L382.1,228.4 L384.9,228.7 L387.7,229.3 L390.5,227.8 L393.3,224.6 L396.1,221.2 L398.9,220.8 L401.7,211.0 L404.5,205.9 L407.3,206.4 L410.1,206.9 L412.9,207.3 L415.7,207.7 L418.5,208.6 L421.3,208.8 L424.1,209.7 L426.9,210.9 L429.8,208.7 L432.6,204.4 L435.4,202.3 L438.2,202.0 L441.0,202.4 L443.8,202.5 L446.6,203.7 L449.4,204.7 L452.2,205.6 L455.0,206.5 L457.8,208.0 L460.6,209.2 L463.4,209.8 L466.2,207.4 L469.0,208.7 L471.8,209.2 L474.6,206.5 L477.4,203.7 L480.2,204.1 L483.0,205.2 L485.8,205.9 L488.6,205.9 L491.4,203.9 L494.2,205.3 L497.1,204.0 L499.9,205.0 L502.7,205.9 L505.5,204.1 L508.3,204.6 L511.1,204.9 L513.9,203.1 L516.7,203.2 L519.5,203.3 L522.3,203.7 L525.1,204.4 L527.9,205.8 L530.7,206.7 L533.5,207.5 L536.3,208.5 L539.1,210.0 L541.9,211.2 L544.7,212.2 L547.5,212.8 L550.3,213.0 L553.1,213.5 L555.9,214.6 L558.7,214.9 L561.6,216.1 L564.4,216.6 L567.2,214.6 L570.0,212.7 L572.8,213.0 L575.6,211.4 L578.4,212.1 L581.2,212.9 L584.0,210.1 L586.8,204.9 L589.6,192.7 L592.4,192.4 L595.2,192.4 L598.0,192.7 L600.8,194.1 L603.6,195.7 L606.4,194.9 L609.2,192.1 L612.0,192.2 L614.8,191.0 L617.6,190.9 L620.4,188.4 L623.2,189.2 L626.0,189.3 L628.9,189.1 L631.7,189.6 L634.5,191.1 L637.3,192.3 L640.1,192.9 L642.9,193.4 L645.7,194.0 L648.5,192.1 L651.3,193.2 L654.1,193.1 L656.9,194.3 L659.7,195.8 L662.5,195.6 L665.3,192.7 L668.1,194.1 L670.9,194.1 L673.7,153.0 L676.5,153.6 L679.3,152.4 L682.1,153.4 L684.9,150.9 L687.7,151.4 L690.5,152.0 L693.4,153.1 L696.2,150.0 L699.0,146.9 L701.8,147.8 L704.6,149.7 L707.4,151.1 L710.2,150.6 L713.0,151.4 L715.8,147.5 L718.6,147.9 L721.4,145.8 L724.2,143.7 L727.0,144.0 L729.8,142.4 L732.6,138.1 L735.4,138.5 L738.2,140.0 L741.0,139.3 L743.8,139.5 L746.6,140.2 L749.4,141.9 L752.2,142.3 L755.0,141.6 L757.9,141.5 L760.7,143.0 L763.5,143.8 L766.3,143.0 L769.1,144.3 L771.9,145.1 L774.7,135.9 L777.5,121.2 L780.3,123.1 L783.1,124.1 L785.9,126.0 L788.7,129.6 L791.5,127.6 L794.3,127.3 L797.1,127.3 L799.9,122.4 L802.7,122.4 L805.5,122.3 L808.3,123.0 L811.1,123.6 L813.9,115.6 L816.7,117.3 L819.5,57.9 L822.3,58.9 L825.2,62.1 L828.0,56.9 L830.8,57.0 L833.6,57.7 L836.4,58.4 L839.2,55.0 L842.0,50.2 L844.8,45.6 L847.6,49.7 L850.4,50.6 L853.2,54.4 L856.0,47.4" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+    <path d="M68.0,249.4 L70.6,249.7 L73.2,250.1 L75.9,249.3 L78.5,249.2 L81.1,249.5 L83.7,249.6 L86.3,250.1 L88.9,244.6 L91.6,244.8 L94.2,244.7 L96.8,244.9 L99.4,245.0 L102.0,245.0 L104.7,245.2 L107.3,245.6 L109.9,245.8 L112.5,245.9 L115.1,246.3 L117.7,246.9 L120.4,247.1 L123.0,247.2 L125.6,247.5 L128.2,246.6 L130.8,246.7 L133.4,247.3 L136.1,247.7 L138.7,248.0 L141.3,248.4 L143.9,248.6 L146.5,248.9 L149.2,248.2 L151.8,247.6 L154.4,247.6 L157.0,247.7 L159.6,247.1 L162.2,246.3 L164.9,246.6 L167.5,247.0 L170.1,247.4 L172.7,247.6 L175.3,246.8 L178.0,246.1 L180.6,245.3 L183.2,244.7 L185.8,243.8 L188.4,243.9 L191.0,244.3 L193.7,244.3 L196.3,244.7 L198.9,244.9 L201.5,245.1 L204.1,245.6 L206.8,245.8 L209.4,245.2 L212.0,244.4 L214.6,244.5 L217.2,244.9 L219.8,244.3 L222.5,243.9 L225.1,244.0 L227.7,244.1 L230.3,244.2 L232.9,244.4 L235.5,244.5 L238.2,244.6 L240.8,244.8 L243.4,244.9 L246.0,245.3 L248.6,244.6 L251.3,243.5 L253.9,242.8 L256.5,243.3 L259.1,243.8 L261.7,244.1 L264.3,244.5 L267.0,244.7 L269.6,244.8 L272.2,243.5 L274.8,240.9 L277.4,239.2 L280.1,239.6 L282.7,239.7 L285.3,239.8 L287.9,239.8 L290.5,239.6 L293.1,240.0 L295.8,238.6 L298.4,238.9 L301.0,238.9 L303.6,239.2 L306.2,237.8 L308.9,236.7 L311.5,236.9 L314.1,237.1 L316.7,237.4 L319.3,236.7 L321.9,237.4 L324.6,238.0 L327.2,238.5 L329.8,237.3 L332.4,237.7 L335.0,236.5 L337.6,236.4 L340.3,236.5 L342.9,237.0 L345.5,235.9 L348.1,237.0 L350.7,237.2 L353.4,236.4 L356.0,235.0 L358.6,234.1 L361.2,234.6 L363.8,235.1 L366.4,234.3 L369.1,232.0 L371.7,231.3 L374.3,231.9 L376.9,232.1 L379.5,232.3 L382.2,232.7 L384.8,231.7 L387.4,232.4 L390.0,232.6 L392.6,232.9 L395.2,232.0 L397.9,228.5 L400.5,226.4 L403.1,226.1 L405.7,220.0 L408.3,216.9 L411.0,217.1 L413.6,217.4 L416.2,217.7 L418.8,217.9 L421.4,218.4 L424.0,218.6 L426.7,219.1 L429.3,219.8 L431.9,220.5 L434.5,219.2 L437.1,216.6 L439.7,215.4 L442.4,215.2 L445.0,215.4 L447.6,215.5 L450.2,216.2 L452.8,216.8 L455.5,217.3 L458.1,217.8 L460.7,218.7 L463.3,219.4 L465.9,219.7 L468.5,218.3 L471.2,219.1 L473.8,219.4 L476.4,217.8 L479.0,216.2 L481.6,216.4 L484.3,217.0 L486.9,217.4 L489.5,217.4 L492.1,216.3 L494.7,217.1 L497.3,216.4 L500.0,216.9 L502.6,217.4 L505.2,216.4 L507.8,216.7 L510.4,216.8 L513.0,215.8 L515.7,215.9 L518.3,215.9 L520.9,216.1 L523.5,216.6 L526.1,217.4 L528.8,217.9 L531.4,218.4 L534.0,219.0 L536.6,219.9 L539.2,220.6 L541.8,221.2 L544.5,221.6 L547.1,221.7 L549.7,222.0 L552.3,222.7 L554.9,222.8 L557.6,223.5 L560.2,223.8 L562.8,222.6 L565.4,222.4 L568.0,221.3 L570.6,221.5 L573.3,220.5 L575.9,221.0 L578.5,221.5 L581.1,219.3 L583.7,216.1 L586.4,205.7 L589.0,205.5 L591.6,205.5 L594.2,205.8 L596.8,205.9 L599.4,206.8 L602.1,207.7 L604.7,207.2 L607.3,205.6 L609.9,205.7 L612.5,204.9 L615.1,204.9 L617.8,203.4 L620.4,203.9 L623.0,203.9 L625.6,203.8 L628.2,204.1 L630.9,205.0 L633.5,205.7 L636.1,206.1 L638.7,206.3 L641.3,206.7 L643.9,205.6 L646.6,206.2 L649.2,206.0 L651.8,206.7 L654.4,207.6 L657.0,207.3 L659.7,205.6 L662.3,206.4 L664.9,206.3 L667.5,173.2 L670.1,173.5 L672.7,172.8 L675.4,173.4 L678.0,172.0 L680.6,172.6 L683.2,172.9 L685.8,173.3 L688.5,173.9 L691.1,172.1 L693.7,170.4 L696.3,170.9 L698.9,171.9 L701.5,172.7 L704.2,172.4 L706.8,173.2 L709.4,171.0 L712.0,171.6 L714.6,170.4 L717.2,169.2 L719.9,169.9 L722.5,169.1 L725.1,166.7 L727.7,166.9 L730.3,167.8 L733.0,167.4 L735.6,167.4 L738.2,167.8 L740.8,168.9 L743.4,169.1 L746.0,168.7 L748.7,168.6 L751.3,169.0 L753.9,169.8 L756.5,170.2 L759.1,169.8 L761.8,170.5 L764.4,171.0 L767.0,171.9 L769.6,166.8 L772.2,157.3 L774.8,158.3 L777.5,158.8 L780.1,159.9 L782.7,161.8 L785.3,162.0 L787.9,162.6 L790.6,162.6 L793.2,161.6 L795.8,161.4 L798.4,161.4 L801.0,158.8 L803.6,158.8 L806.3,158.7 L808.9,159.1 L811.5,159.4 L814.1,155.2 L816.7,156.0 L819.3,124.6 L822.0,110.0 L824.6,110.5 L827.2,112.2 L829.8,109.5 L832.4,109.5 L835.1,109.9 L837.7,110.2 L840.3,108.5 L842.9,106.0 L845.5,103.6 L848.1,105.7 L850.8,106.1 L853.4,108.1 L856.0,104.5" fill="none" stroke="#22c55e" stroke-width="2.1"/>
+    <text x="78" y="36" fill="#22c55e" font-size="12">● 稳健三轨 (1.0% / 1.0% / 0.6%)：39995.81U (+299.96% | DD 10.44%)</text>
+    <text x="78" y="54" fill="#38bdf8" font-size="12">● 推荐进阶三轨 (1.5% / 1.5% / 0.9%，并发 ≤ 3.9%)：51797.85U (+417.98% | DD 15.2%)</text>
+    <text x="78" y="72" fill="#f97316" font-size="12">● 进取三轨 (2.0% / 2.0% / 1.2%)：52318.02U (+423.18% | DD 16.61%)</text>
+    <text x="78" y="90" fill="#94a3b8" font-size="11.5">--- 压力测试：进阶三轨 @0.20% 高成本：46087.94U (+360.88% | DD 16.7%)</text>
+  </svg>
+    </div>
+
+    <div class="section">
+      <h2>二、三轨分账与三阶段独立盲测检验</h2>
+      <table>
+        <thead><tr><th>轨道 / 阶段</th><th>规则摘要</th><th>笔数</th><th>胜 / 负</th><th>胜率</th><th>加权净 R (0.14%)</th><th>高成本压力 (0.20%)</th><th>PF</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge t2h">2h 大波段轨</span></td><td>4h EMA52 + 2h BOS + K动 + 2h EMA52 跟踪 (1.0×)</td><td>38</td><td>11/27</td><td>28.9%</td><td class="green"><strong>+4.23R</strong></td><td class="green">+3.42R</td><td>1.31</td></tr>
+          <tr><td><span class="badge t1h">1h 主波段轨</span></td><td>4h EMA52 + 1h BOS + 零轴过滤 + 1h EMA60 跟踪 (1.0×)</td><td>69</td><td>29/40</td><td>42%</td><td class="green"><strong>+78.96R</strong></td><td class="green">+76.4R</td><td>5.22</td></tr>
+          <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>93</td><td>32/61</td><td>34.4%</td><td class="green"><strong>+59.72R</strong></td><td class="green">+56.67R</td><td>3.51</td></tr>
+          <tr><td><span class="badge t4h">4h 缠论震荡轨</span></td><td>4h 均线缠绕(≤1.5ATR) + 20根箱体扫损收回 + 0.5ATR防二探 + 2R止盈 (0.8×, 7×24)</td><td>81</td><td>34/47</td><td>42%</td><td class="green"><strong>+14.25R</strong></td><td class="green">+11.91R</td><td>1.38</td></tr>
+          <tr><td><strong>Era 1（盲测 1）</strong></td><td>2025-06-23 ~ 2025-12-22</td><td>92</td><td>30/62</td><td>32.6%</td><td class="green"><strong>+32.32R</strong></td><td class="green">+29.12R</td><td>2.01</td></tr>
+          <tr><td><strong>Era 2（盲测 2）</strong></td><td>2025-12-22 ~ 2026-06-22</td><td>99</td><td>36/63</td><td>36.4%</td><td class="green"><strong>+45.49R</strong></td><td class="green">+42.57R</td><td>2.21</td></tr>
+          <tr><td><strong>Era 3（近半年）</strong></td><td>2026-06-22 ~ 2026-12-22</td><td>90</td><td>40/50</td><td>44.4%</td><td class="green"><strong>+79.35R</strong></td><td class="green">+76.7R</td><td>4.23</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>三、最近 40 笔交易明细（按推荐进阶三轨 1.5%/1.5%/0.9% 口径）</h2>
+      <table>
+        <thead><tr><th>轨道</th><th>方向</th><th>入场时间</th><th>出场时间</th><th>入场价</th><th>结构止损</th><th>开仓规模 / 有效杠杆</th><th>出场价</th><th>净 R</th><th>退出方式</th></tr></thead>
+        <tbody><tr>
+    <td><span class="badge t4h">4h震荡轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-19 19:59</td>
+    <td>2026-12-21 11:59</td>
+    <td>47205.7</td>
+    <td>47980.7 <span style="color:#64748b">(1.64%)</span></td>
+    <td>46053U<div style="font-size:11px;color:#94a3b8">0.9756 BTC | 0.91x</div></td>
+    <td>45655.6</td>
+    <td class="green"><strong>+1.916R</strong></td>
+    <td>TP_2R_HUB</td>
+  </tr>
+<tr>
+    <td><span class="badge t2h">2h波段轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-18 21:59</td>
+    <td>2026-12-19 01:59</td>
+    <td>44080.2</td>
+    <td>45613.4 <span style="color:#64748b">(3.48%)</span></td>
+    <td>22059U<div style="font-size:11px;color:#94a3b8">0.5004 BTC | 0.42x</div></td>
+    <td>45613.4</td>
+    <td class="red"><strong>-1.041R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-18 11:29</td>
+    <td>2026-12-18 23:29</td>
+    <td>44477.8</td>
+    <td>45794.1 <span style="color:#64748b">(2.96%)</span></td>
+    <td>11785U<div style="font-size:11px;color:#94a3b8">0.265 BTC | 0.23x</div></td>
+    <td>45100.5</td>
+    <td class="red"><strong>-0.521R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-18 21:59</td>
+    <td>2026-12-18 22:59</td>
+    <td>44080.2</td>
+    <td>45151.4 <span style="color:#64748b">(2.43%)</span></td>
+    <td>32492U<div style="font-size:11px;color:#94a3b8">0.7371 BTC | 0.62x</div></td>
+    <td>45151.4</td>
+    <td class="red"><strong>-1.058R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t2h">2h波段轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-14 09:59</td>
+    <td>2026-12-17 09:59</td>
+    <td>47142.3</td>
+    <td>48262.5 <span style="color:#64748b">(2.38%)</span></td>
+    <td>21698U<div style="font-size:11px;color:#94a3b8">0.4603 BTC | 0.44x</div></td>
+    <td>45020.4</td>
+    <td class="green"><strong>+1.837R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-14 09:59</td>
+    <td>2026-12-15 20:59</td>
+    <td>47142.3</td>
+    <td>48238.4 <span style="color:#64748b">(2.33%)</span></td>
+    <td>38237U<div style="font-size:11px;color:#94a3b8">0.8111 BTC | 0.77x</div></td>
+    <td>45855.1</td>
+    <td class="green"><strong>+1.115R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-14 09:59</td>
+    <td>2026-12-15 18:29</td>
+    <td>47142.3</td>
+    <td>48082.1 <span style="color:#64748b">(1.99%)</span></td>
+    <td>17564U<div style="font-size:11px;color:#94a3b8">0.3726 BTC | 0.35x</div></td>
+    <td>45226.5</td>
+    <td class="green"><strong>+1.97R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t2h">2h波段轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-10 23:59</td>
+    <td>2026-12-12 19:59</td>
+    <td>47228.2</td>
+    <td>49308.4 <span style="color:#64748b">(4.4%)</span></td>
+    <td>14113U<div style="font-size:11px;color:#94a3b8">0.2988 BTC | 0.29x</div></td>
+    <td>47646.7</td>
+    <td class="red"><strong>-0.233R</strong></td>
+    <td>TRAIL_EMA52</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-10 23:59</td>
+    <td>2026-12-12 09:59</td>
+    <td>47228.2</td>
+    <td>48935.6 <span style="color:#64748b">(3.62%)</span></td>
+    <td>21538U<div style="font-size:11px;color:#94a3b8">0.456 BTC | 0.44x</div></td>
+    <td>47453.6</td>
+    <td class="red"><strong>-0.171R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-10 23:59</td>
+    <td>2026-12-12 08:29</td>
+    <td>47228.2</td>
+    <td>48884.8 <span style="color:#64748b">(3.51%)</span></td>
+    <td>13416U<div style="font-size:11px;color:#94a3b8">0.2841 BTC | 0.28x</div></td>
+    <td>47240</td>
+    <td class="red"><strong>-0.047R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t4h">4h震荡轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-10 03:59</td>
+    <td>2026-12-11 23:59</td>
+    <td>49898.7</td>
+    <td>51862.5 <span style="color:#64748b">(3.94%)</span></td>
+    <td>13886U<div style="font-size:11px;color:#94a3b8">0.2783 BTC | 0.28x</div></td>
+    <td>45971.1</td>
+    <td class="green"><strong>+1.966R</strong></td>
+    <td>TP_2R_HUB</td>
+  </tr>
+<tr>
+    <td><span class="badge t2h">2h波段轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-08 23:59</td>
+    <td>2026-12-09 15:59</td>
+    <td>46358.3</td>
+    <td>48243.2 <span style="color:#64748b">(4.07%)</span></td>
+    <td>15532U<div style="font-size:11px;color:#94a3b8">0.335 BTC | 0.31x</div></td>
+    <td>48243.2</td>
+    <td class="red"><strong>-1.035R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-08 22:59</td>
+    <td>2026-12-09 02:29</td>
+    <td>46671.8</td>
+    <td>48219.1 <span style="color:#64748b">(3.32%)</span></td>
+    <td>12730U<div style="font-size:11px;color:#94a3b8">0.2728 BTC | 0.26x</div></td>
+    <td>47429.7</td>
+    <td class="red"><strong>-0.532R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-03 05:59</td>
+    <td>2026-12-06 17:59</td>
+    <td>59139.2</td>
+    <td>60268.1 <span style="color:#64748b">(1.91%)</span></td>
+    <td>50217U<div style="font-size:11px;color:#94a3b8">0.8491 BTC | 1.39x</div></td>
+    <td>44598.4</td>
+    <td class="green"><strong>+12.817R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t4h">4h震荡轨</span></td>
+    <td class="green"><strong>LONG</strong></td>
+    <td>2026-12-04 19:59</td>
+    <td>2026-12-05 03:59</td>
+    <td>51100.5</td>
+    <td>48932 <span style="color:#64748b">(4.24%)</span></td>
+    <td>8002U<div style="font-size:11px;color:#94a3b8">0.1566 BTC | 0.21x</div></td>
+    <td>48932</td>
+    <td class="red"><strong>-1.032R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-02 18:29</td>
+    <td>2026-12-03 23:59</td>
+    <td>59636.8</td>
+    <td>60823.8 <span style="color:#64748b">(1.99%)</span></td>
+    <td>20067U<div style="font-size:11px;color:#94a3b8">0.3365 BTC | 0.56x</div></td>
+    <td>54645.5</td>
+    <td class="green"><strong>+4.138R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t2h">2h波段轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-12-02 07:59</td>
+    <td>2026-12-02 15:59</td>
+    <td>59668</td>
+    <td>61602 <span style="color:#64748b">(3.24%)</span></td>
+    <td>11298U<div style="font-size:11px;color:#94a3b8">0.1893 BTC | 0.31x</div></td>
+    <td>60156.8</td>
+    <td class="red"><strong>-0.296R</strong></td>
+    <td>TRAIL_EMA52</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-30 21:59</td>
+    <td>2026-12-01 07:59</td>
+    <td>59148.5</td>
+    <td>60702.9 <span style="color:#64748b">(2.63%)</span></td>
+    <td>16225U<div style="font-size:11px;color:#94a3b8">0.2743 BTC | 0.45x</div></td>
+    <td>59586.7</td>
+    <td class="red"><strong>-0.335R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-30 16:29</td>
+    <td>2026-12-01 06:59</td>
+    <td>59477.9</td>
+    <td>60702.9 <span style="color:#64748b">(2.06%)</span></td>
+    <td>7197U<div style="font-size:11px;color:#94a3b8">0.121 BTC | 0.2x</div></td>
+    <td>59309.9</td>
+    <td class="green"><strong>+0.069R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t2h">2h波段轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-27 23:59</td>
+    <td>2026-11-29 23:59</td>
+    <td>60078</td>
+    <td>62331.3 <span style="color:#64748b">(3.75%)</span></td>
+    <td>8446U<div style="font-size:11px;color:#94a3b8">0.1406 BTC | 0.23x</div></td>
+    <td>59957.2</td>
+    <td class="green"><strong>+0.016R</strong></td>
+    <td>TRAIL_EMA52</td>
+  </tr>
+<tr>
+    <td><span class="badge t4h">4h震荡轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-27 19:59</td>
+    <td>2026-11-27 23:59</td>
+    <td>61629.4</td>
+    <td>62688.8 <span style="color:#64748b">(1.72%)</span></td>
+    <td>30754U<div style="font-size:11px;color:#94a3b8">0.499 BTC | 0.87x</div></td>
+    <td>59510.5</td>
+    <td class="green"><strong>+1.92R</strong></td>
+    <td>TP_2R_HUB</td>
+  </tr>
+<tr>
+    <td><span class="badge t2h">2h波段轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-24 11:59</td>
+    <td>2026-11-26 07:59</td>
+    <td>60308.2</td>
+    <td>64701.9 <span style="color:#64748b">(7.29%)</span></td>
+    <td>4266U<div style="font-size:11px;color:#94a3b8">0.0707 BTC | 0.12x</div></td>
+    <td>60429.9</td>
+    <td class="red"><strong>-0.047R</strong></td>
+    <td>TRAIL_EMA52</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-24 10:59</td>
+    <td>2026-11-26 01:59</td>
+    <td>60062.9</td>
+    <td>61839.5 <span style="color:#64748b">(2.96%)</span></td>
+    <td>12234U<div style="font-size:11px;color:#94a3b8">0.2037 BTC | 0.35x</div></td>
+    <td>59582.6</td>
+    <td class="green"><strong>+0.223R</strong></td>
+    <td>STL_GUARD_EMA24</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-24 10:29</td>
+    <td>2026-11-25 16:59</td>
+    <td>60633.6</td>
+    <td>61755.6 <span style="color:#64748b">(1.85%)</span></td>
+    <td>21730U<div style="font-size:11px;color:#94a3b8">0.3584 BTC | 0.62x</div></td>
+    <td>59400.1</td>
+    <td class="green"><strong>+1.024R</strong></td>
+    <td>STL_GUARD_EMA24</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-17 18:59</td>
+    <td>2026-11-17 22:59</td>
+    <td>64090.3</td>
+    <td>65278.9 <span style="color:#64748b">(1.85%)</span></td>
+    <td>38054U<div style="font-size:11px;color:#94a3b8">0.5938 BTC | 1.06x</div></td>
+    <td>65278.9</td>
+    <td class="red"><strong>-1.076R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-17 18:29</td>
+    <td>2026-11-17 19:59</td>
+    <td>64225.9</td>
+    <td>64900.8 <span style="color:#64748b">(1.05%)</span></td>
+    <td>32928U<div style="font-size:11px;color:#94a3b8">0.5127 BTC | 0.92x</div></td>
+    <td>64900.8</td>
+    <td class="red"><strong>-1.134R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-17 10:29</td>
+    <td>2026-11-17 11:59</td>
+    <td>64374.4</td>
+    <td>65598.5 <span style="color:#64748b">(1.9%)</span></td>
+    <td>18373U<div style="font-size:11px;color:#94a3b8">0.2854 BTC | 0.51x</div></td>
+    <td>65028.7</td>
+    <td class="red"><strong>-0.609R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-16 09:59</td>
+    <td>2026-11-16 22:59</td>
+    <td>64537.6</td>
+    <td>65573.3 <span style="color:#64748b">(1.6%)</span></td>
+    <td>22029U<div style="font-size:11px;color:#94a3b8">0.3413 BTC | 0.6x</div></td>
+    <td>65573.3</td>
+    <td class="red"><strong>-1.088R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-12 13:59</td>
+    <td>2026-11-15 17:59</td>
+    <td>73554.5</td>
+    <td>74883.6 <span style="color:#64748b">(1.81%)</span></td>
+    <td>27414U<div style="font-size:11px;color:#94a3b8">0.3727 BTC | 0.87x</div></td>
+    <td>65313.8</td>
+    <td class="green"><strong>+6.127R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-12 13:59</td>
+    <td>2026-11-13 21:59</td>
+    <td>73554.5</td>
+    <td>74176.4 <span style="color:#64748b">(0.85%)</span></td>
+    <td>35743U<div style="font-size:11px;color:#94a3b8">0.4859 BTC | 1.13x</div></td>
+    <td>69536.3</td>
+    <td class="green"><strong>+6.3R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-10 18:59</td>
+    <td>2026-11-12 01:59</td>
+    <td>74200.3</td>
+    <td>75187.6 <span style="color:#64748b">(1.33%)</span></td>
+    <td>31920U<div style="font-size:11px;color:#94a3b8">0.4302 BTC | 1x</div></td>
+    <td>74487.4</td>
+    <td class="red"><strong>-0.396R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-11 22:29</td>
+    <td>2026-11-11 23:59</td>
+    <td>73507.4</td>
+    <td>74234.5 <span style="color:#64748b">(0.99%)</span></td>
+    <td>24718U<div style="font-size:11px;color:#94a3b8">0.3363 BTC | 0.77x</div></td>
+    <td>74234.5</td>
+    <td class="red"><strong>-1.142R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-10 17:29</td>
+    <td>2026-11-11 05:29</td>
+    <td>74432.7</td>
+    <td>75089.8 <span style="color:#64748b">(0.88%)</span></td>
+    <td>31804U<div style="font-size:11px;color:#94a3b8">0.4273 BTC | 1x</div></td>
+    <td>73943.4</td>
+    <td class="green"><strong>+0.587R</strong></td>
+    <td>TRAIL_EMA24_LOCK</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-09 13:29</td>
+    <td>2026-11-09 23:29</td>
+    <td>74528.3</td>
+    <td>75688.4 <span style="color:#64748b">(1.56%)</span></td>
+    <td>18826U<div style="font-size:11px;color:#94a3b8">0.2526 BTC | 0.59x</div></td>
+    <td>75060</td>
+    <td class="red"><strong>-0.549R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t4h">4h震荡轨</span></td>
+    <td class="green"><strong>LONG</strong></td>
+    <td>2026-10-30 11:59</td>
+    <td>2026-11-04 11:59</td>
+    <td>78192</td>
+    <td>75762.8 <span style="color:#64748b">(3.11%)</span></td>
+    <td>9310U<div style="font-size:11px;color:#94a3b8">0.1191 BTC | 0.29x</div></td>
+    <td>75762.8</td>
+    <td class="red"><strong>-1.044R</strong></td>
+    <td>STOP_LOSS</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-02 22:59</td>
+    <td>2026-11-03 23:59</td>
+    <td>77830.8</td>
+    <td>78496.6 <span style="color:#64748b">(0.86%)</span></td>
+    <td>24093U<div style="font-size:11px;color:#94a3b8">0.3096 BTC | 0.75x</div></td>
+    <td>77664.3</td>
+    <td class="green"><strong>+0.087R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t30">30m短轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-11-02 19:29</td>
+    <td>2026-11-03 20:29</td>
+    <td>77824.9</td>
+    <td>78493.9 <span style="color:#64748b">(0.86%)</span></td>
+    <td>30941U<div style="font-size:11px;color:#94a3b8">0.3976 BTC | 0.96x</div></td>
+    <td>77376.1</td>
+    <td class="green"><strong>+0.508R</strong></td>
+    <td>STL_GUARD_EMA24</td>
+  </tr>
+<tr>
+    <td><span class="badge t4h">4h震荡轨</span></td>
+    <td class="green"><strong>LONG</strong></td>
+    <td>2026-10-15 23:59</td>
+    <td>2026-10-22 23:59</td>
+    <td>82374</td>
+    <td>79095.6 <span style="color:#64748b">(3.98%)</span></td>
+    <td>7407U<div style="font-size:11px;color:#94a3b8">0.0899 BTC | 0.23x</div></td>
+    <td>81648.9</td>
+    <td class="red"><strong>-0.256R</strong></td>
+    <td>TIME</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-10-20 08:59</td>
+    <td>2026-10-20 11:59</td>
+    <td>81699.3</td>
+    <td>82363.2 <span style="color:#64748b">(0.81%)</span></td>
+    <td>57814U<div style="font-size:11px;color:#94a3b8">0.7076 BTC | 1.77x</div></td>
+    <td>82099.2</td>
+    <td class="red"><strong>-0.775R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr>
+<tr>
+    <td><span class="badge t1h">1h主轨</span></td>
+    <td class="red"><strong>SHORT</strong></td>
+    <td>2026-10-16 23:59</td>
+    <td>2026-10-18 10:59</td>
+    <td>81320.1</td>
+    <td>83024.9 <span style="color:#64748b">(2.1%)</span></td>
+    <td>19863U<div style="font-size:11px;color:#94a3b8">0.2443 BTC | 0.61x</div></td>
+    <td>81790</td>
+    <td class="red"><strong>-0.343R</strong></td>
+    <td>TRAIL_EMA60</td>
+  </tr></tbody>
+      </table>
+    </div>
+  </div>
   <div id="panel-v62" class="panel">
     <div class="ok"><strong>🏆 v6.2 机构流波版（v6.1 基底 + 加密永续周末流动性悖论 UTC周六/日禁开新仓 + Concretum CTA 逆波动率连续缩放 0.75x~1.25x）：</strong>540 天精选 <strong>203 笔</strong>，胜率跃升至 <strong>36.5%</strong>，<strong>PF 飙破 3.55</strong>，0.20% 高压测试高达 <strong>44510.6 U</strong>，进阶档逼近 5 倍达 <strong>48713.93 U (+387.14%)</strong> 且最大回撤创历史新低 <strong>10.42%</strong>（5年完整牛熊亦同步暴增至 +174%、回撤狂降 21%）！</div>
     <div class="grid">
@@ -252,6 +823,7 @@
           <tr><td><span class="badge t2h">2h 大波段轨</span></td><td>4h EMA52 + 2h BOS + K动 + 2h EMA52 跟踪 (1.0×)</td><td>39</td><td>12/27</td><td>30.8%</td><td class="green"><strong>+4.59R</strong></td><td class="green">+3.73R</td><td>1.34</td></tr>
           <tr><td><span class="badge t1h">1h 主波段轨</span></td><td>4h EMA52 + 1h BOS + 零轴过滤 + 1h EMA60 跟踪 (1.0×)</td><td>70</td><td>29/41</td><td>41.4%</td><td class="green"><strong>+78.51R</strong></td><td class="green">+75.91R</td><td>5.1</td></tr>
           <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>94</td><td>33/61</td><td>35.1%</td><td class="green"><strong>+61.61R</strong></td><td class="green">+58.5R</td><td>3.58</td></tr>
+          
           <tr><td><strong>Era 1（盲测 1）</strong></td><td>2025-06-23 ~ 2025-12-22</td><td>66</td><td>19/47</td><td>28.8%</td><td class="green"><strong>+28.79R</strong></td><td class="green">+26.44R</td><td>2.5</td></tr>
           <tr><td><strong>Era 2（盲测 2）</strong></td><td>2025-12-22 ~ 2026-06-22</td><td>68</td><td>24/44</td><td>35.3%</td><td class="green"><strong>+43.02R</strong></td><td class="green">+40.91R</td><td>3.06</td></tr>
           <tr><td><strong>Era 3（近半年）</strong></td><td>2026-06-22 ~ 2026-12-22</td><td>69</td><td>31/38</td><td>44.9%</td><td class="green"><strong>+72.89R</strong></td><td class="green">+70.79R</td><td>5.41</td></tr>
@@ -814,6 +1386,7 @@
           <tr><td><span class="badge t2h">2h 大波段轨</span></td><td>4h EMA52 + 2h BOS + K动 + 2h EMA52 跟踪 (1.0×)</td><td>49</td><td>15/34</td><td>30.6%</td><td class="green"><strong>+11.78R</strong></td><td class="green">+10.61R</td><td>1.66</td></tr>
           <tr><td><span class="badge t1h">1h 主波段轨</span></td><td>4h EMA52 + 1h BOS + 零轴过滤 + 1h EMA60 跟踪 (1.0×)</td><td>107</td><td>36/71</td><td>33.6%</td><td class="green"><strong>+68.13R</strong></td><td class="green">+63.37R</td><td>2.88</td></tr>
           <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>127</td><td>42/85</td><td>33.1%</td><td class="green"><strong>+56.45R</strong></td><td class="green">+52.01R</td><td>2.78</td></tr>
+          
           <tr><td><strong>Era 1（盲测 1）</strong></td><td>2025-06-23 ~ 2025-12-22</td><td>90</td><td>24/66</td><td>26.7%</td><td class="green"><strong>+21.39R</strong></td><td class="green">+18.01R</td><td>1.74</td></tr>
           <tr><td><strong>Era 2（盲测 2）</strong></td><td>2025-12-22 ~ 2026-06-22</td><td>93</td><td>32/61</td><td>34.4%</td><td class="green"><strong>+53.39R</strong></td><td class="green">+50.31R</td><td>2.97</td></tr>
           <tr><td><strong>Era 3（近半年）</strong></td><td>2026-06-22 ~ 2026-12-22</td><td>100</td><td>37/63</td><td>37%</td><td class="green"><strong>+61.59R</strong></td><td class="green">+57.67R</td><td>3.07</td></tr>
@@ -1376,6 +1949,7 @@
           <tr><td><span class="badge t2h">2h 大波段轨</span></td><td>4h EMA52 + 2h BOS + K动 + 2h EMA52 跟踪 (1.0×)</td><td>50</td><td>15/35</td><td>30%</td><td class="green"><strong>+10.68R</strong></td><td class="green">+9.49R</td><td>1.57</td></tr>
           <tr><td><span class="badge t1h">1h 主波段轨</span></td><td>4h EMA52 + 1h BOS + 零轴过滤 + 1h EMA60 跟踪 (1.0×)</td><td>107</td><td>35/72</td><td>32.7%</td><td class="green"><strong>+65.99R</strong></td><td class="green">+61.28R</td><td>2.76</td></tr>
           <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>129</td><td>41/88</td><td>31.8%</td><td class="green"><strong>+55.67R</strong></td><td class="green">+51.1R</td><td>2.68</td></tr>
+          
           <tr><td><strong>Era 1（盲测 1）</strong></td><td>2025-06-23 ~ 2025-12-22</td><td>93</td><td>24/69</td><td>25.8%</td><td class="green"><strong>+19.15R</strong></td><td class="green">+15.7R</td><td>1.62</td></tr>
           <tr><td><strong>Era 2（盲测 2）</strong></td><td>2025-12-22 ~ 2026-06-22</td><td>94</td><td>33/61</td><td>35.1%</td><td class="green"><strong>+52.69R</strong></td><td class="green">+49.55R</td><td>2.9</td></tr>
           <tr><td><strong>Era 3（近半年）</strong></td><td>2026-06-22 ~ 2026-12-22</td><td>99</td><td>34/65</td><td>34.3%</td><td class="green"><strong>+60.5R</strong></td><td class="green">+56.61R</td><td>2.95</td></tr>
@@ -1938,6 +2512,7 @@
           <tr><td><span class="badge t2h">2h 大波段轨</span></td><td>4h EMA52 + 2h BOS + K动 + 2h EMA52 跟踪 (1.0×)</td><td>54</td><td>17/37</td><td>31.5%</td><td class="green"><strong>+21.85R</strong></td><td class="green">+20.25R</td><td>1.96</td></tr>
           <tr><td><span class="badge t1h">1h 主波段轨</span></td><td>4h EMA52 + 1h BOS + 零轴过滤 + 1h EMA60 跟踪 (1.0×)</td><td>106</td><td>35/71</td><td>33%</td><td class="green"><strong>+46.13R</strong></td><td class="green">+41.14R</td><td>2.14</td></tr>
           <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>127</td><td>40/87</td><td>31.5%</td><td class="green"><strong>+44.53R</strong></td><td class="green">+40.13R</td><td>2.34</td></tr>
+          
           <tr><td><strong>Era 1（盲测 1）</strong></td><td>2025-06-23 ~ 2025-12-22</td><td>95</td><td>25/70</td><td>26.3%</td><td class="green"><strong>+21.04R</strong></td><td class="green">+17.34R</td><td>1.62</td></tr>
           <tr><td><strong>Era 2（盲测 2）</strong></td><td>2025-12-22 ~ 2026-06-22</td><td>94</td><td>32/62</td><td>34%</td><td class="green"><strong>+47.65R</strong></td><td class="green">+44.3R</td><td>2.54</td></tr>
           <tr><td><strong>Era 3（近半年）</strong></td><td>2026-06-22 ~ 2026-12-22</td><td>98</td><td>35/63</td><td>35.7%</td><td class="green"><strong>+43.82R</strong></td><td class="green">+39.87R</td><td>2.37</td></tr>
@@ -2500,6 +3075,7 @@
           <tr><td><span class="badge t2h">2h 大波段轨</span></td><td>4h EMA52 + 2h BOS + K动 + 2h EMA52 跟踪 (1.0×)</td><td>79</td><td>22/57</td><td>27.8%</td><td class="green"><strong>+15.42R</strong></td><td class="green">+12.72R</td><td>1.42</td></tr>
           <tr><td><span class="badge t1h">1h 主波段轨</span></td><td>4h EMA52 + 1h BOS + 零轴过滤 + 1h EMA60 跟踪 (1.0×)</td><td>117</td><td>35/82</td><td>29.9%</td><td class="green"><strong>+33.18R</strong></td><td class="green">+27.59R</td><td>1.7</td></tr>
           <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>178</td><td>54/124</td><td>30.3%</td><td class="green"><strong>+51.38R</strong></td><td class="green">+44.96R</td><td>2.1</td></tr>
+          
           <tr><td><strong>Era 1（盲测 1）</strong></td><td>2025-06-23 ~ 2025-12-22</td><td>121</td><td>33/88</td><td>27.3%</td><td class="green"><strong>+13.57R</strong></td><td class="green">+8.79R</td><td>1.31</td></tr>
           <tr><td><strong>Era 2（盲测 2）</strong></td><td>2025-12-22 ~ 2026-06-22</td><td>120</td><td>38/82</td><td>31.7%</td><td class="green"><strong>+45.98R</strong></td><td class="green">+41.4R</td><td>2.08</td></tr>
           <tr><td><strong>Era 3（近半年）</strong></td><td>2026-06-22 ~ 2026-12-22</td><td>133</td><td>40/93</td><td>30.1%</td><td class="green"><strong>+40.43R</strong></td><td class="green">+35.08R</td><td>1.91</td></tr>
@@ -2997,18 +3573,20 @@
 </div>
 <script>
   function switchTab(id) {
+    if (document.getElementById('panel-v63')) document.getElementById('panel-v63').classList.toggle('show', id === 'v63');
     if (document.getElementById('panel-v62')) document.getElementById('panel-v62').classList.toggle('show', id === 'v62');
     if (document.getElementById('panel-v61')) document.getElementById('panel-v61').classList.toggle('show', id === 'v61');
     if (document.getElementById('panel-v60')) document.getElementById('panel-v60').classList.toggle('show', id === 'v60');
     if (document.getElementById('panel-v50')) document.getElementById('panel-v50').classList.toggle('show', id === 'v50');
     document.getElementById('panel-v40').classList.toggle('show', id === 'v40');
+    if (document.getElementById('btn63')) document.getElementById('btn63').className = 'tab' + (id === 'v63' ? ' active-63' : '');
     if (document.getElementById('btn62')) document.getElementById('btn62').className = 'tab' + (id === 'v62' ? ' active-62' : '');
     if (document.getElementById('btn61')) document.getElementById('btn61').className = 'tab' + (id === 'v61' ? ' active-61' : '');
     if (document.getElementById('btn60')) document.getElementById('btn60').className = 'tab' + (id === 'v60' ? ' active-60' : '');
     if (document.getElementById('btn50')) document.getElementById('btn50').className = 'tab' + (id === 'v50' ? ' active-50' : '');
     document.getElementById('btn40').className = 'tab' + (id === 'v40' ? ' active-40' : '');
   }
-  switchTab('v62');
+  switchTab('v63');
 
   async function fetchLiveTick() {
     let px = null, src = '';

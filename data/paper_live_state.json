@@ -1,30 +1,30 @@
 {
-  "challengeName": "30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 五账户同步）",
+  "challengeName": "30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 / v6.3 六账户同步）",
   "startTime": 1797878860888,
   "startTimeStr": "2026-12-22 02:47",
   "endTime": 1800470860888,
   "endTimeStr": "2027-01-21 02:47",
   "riskProfile": "推荐进阶三轨 (2h 1.5% / 1h 1.5% / 30m 0.9%，并发极值 3.9% ≤ 5%)",
-  "scanCount": 53,
-  "lastScanTime": 1798387995991,
-  "lastScanStr": "2026-12-28 00:13",
-  "livePrice": 50005,
+  "scanCount": 54,
+  "lastScanTime": 1798391196862,
+  "lastScanStr": "2026-12-28 01:06",
+  "livePrice": 49931.2,
   "marketSnapshot": {
     "d1Bias": "空头 (<EMA52)",
     "d1Ema52": 55969,
     "h4Bias": "多头 (>EMA52)",
     "h4Ema52": 48033.5,
     "h1Bias": "多头 (>EMA52)",
-    "h1Ema52": 49344.3,
-    "m30Ema52": 49529.6,
-    "lastClosed30m": "2026-12-27 23:59"
+    "h1Ema52": 49364.2,
+    "m30Ema52": 49553.3,
+    "lastClosed30m": "2026-12-28 00:59"
   },
   "summary": {
     "v40": {
       "realizedEquity": 10382.77,
-      "floatingUsd": 403.94,
-      "totalEquity": 10786.71,
-      "returnPct": 7.87,
+      "floatingUsd": 368.57,
+      "totalEquity": 10751.34,
+      "returnPct": 7.51,
       "closedCount": 3,
       "wins": 2,
       "losses": 1,
@@ -99,9 +99,9 @@
             "lockedProfit": true,
             "triggerDesc": "收盘跌破 2h波段轨 EMA52 (48790.7) 或盘中触及止损 46531.8"
           },
-          "livePrice": 50005,
-          "unrealizedR": 1.86,
-          "unrealizedUsd": 279.63
+          "livePrice": 49931.2,
+          "unrealizedR": 1.8,
+          "unrealizedUsd": 270.33
         },
         {
           "track": "1h主轨",
@@ -117,7 +117,7 @@
           "effLev": 0.73,
           "entryTime": 1798311599999,
           "entryTimeStr": "2026-12-27 02:59",
-          "barsHeld": 21,
+          "barsHeld": 22,
           "maxFavR": 0.58,
           "partialTaken": false,
           "partialPx": 0,
@@ -171,13 +171,13 @@
           },
           "liveTrail": {
             "trailLineName": "EMA60",
-            "trailLineVal": 49266.2,
+            "trailLineVal": 49286.1,
             "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (49266.2) 或盘中触及止损 48615"
+            "triggerDesc": "收盘跌破 1h主轨 EMA60 (49286.1) 或盘中触及止损 48615"
           },
-          "livePrice": 50005,
-          "unrealizedR": 0.3,
-          "unrealizedUsd": 46.69
+          "livePrice": 49931.2,
+          "unrealizedR": 0.22,
+          "unrealizedUsd": 35.29
         },
         {
           "track": "30m短轨",
@@ -193,7 +193,7 @@
           "effLev": 0.95,
           "entryTime": 1798356599999,
           "entryTimeStr": "2026-12-27 15:29",
-          "barsHeld": 17,
+          "barsHeld": 19,
           "maxFavR": 1.45,
           "partialTaken": false,
           "partialPx": 0,
@@ -247,13 +247,13 @@
           },
           "liveTrail": {
             "trailLineName": "EMA60",
-            "trailLineVal": 49504.5,
+            "trailLineVal": 49526.8,
             "lockedProfit": false,
-            "triggerDesc": "收盘跌破 30m短轨 EMA60 (49504.5) 或盘中触及止损 49075.5"
+            "triggerDesc": "收盘跌破 30m短轨 EMA60 (49526.8) 或盘中触及止损 49075.5"
           },
-          "livePrice": 50005,
-          "unrealizedR": 0.83,
-          "unrealizedUsd": 77.62
+          "livePrice": 49931.2,
+          "unrealizedR": 0.67,
+          "unrealizedUsd": 62.95
         }
       ],
       "trades": [
@@ -495,9 +495,9 @@
     },
     "v50": {
       "realizedEquity": 10000,
-      "floatingUsd": 44.5,
-      "totalEquity": 10044.5,
-      "returnPct": 0.45,
+      "floatingUsd": 33.63,
+      "totalEquity": 10033.63,
+      "returnPct": 0.34,
       "closedCount": 0,
       "wins": 0,
       "losses": 0,
@@ -517,7 +517,7 @@
           "effLev": 0.73,
           "entryTime": 1798311599999,
           "entryTimeStr": "2026-12-27 02:59",
-          "barsHeld": 21,
+          "barsHeld": 22,
           "maxFavR": 0.58,
           "partialTaken": false,
           "partialPx": 0,
@@ -571,22 +571,22 @@
           },
           "liveTrail": {
             "trailLineName": "EMA60",
-            "trailLineVal": 49266.2,
+            "trailLineVal": 49286.1,
             "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (49266.2) 或盘中触及止损 48615"
+            "triggerDesc": "收盘跌破 1h主轨 EMA60 (49286.1) 或盘中触及止损 48615"
           },
-          "livePrice": 50005,
-          "unrealizedR": 0.3,
-          "unrealizedUsd": 44.5
+          "livePrice": 49931.2,
+          "unrealizedR": 0.22,
+          "unrealizedUsd": 33.63
         }
       ],
       "trades": []
     },
     "v60": {
       "realizedEquity": 10000,
-      "floatingUsd": 30.21,
-      "totalEquity": 10030.21,
-      "returnPct": 0.3,
+      "floatingUsd": 22.84,
+      "totalEquity": 10022.84,
+      "returnPct": 0.23,
       "closedCount": 0,
       "wins": 0,
       "losses": 0,
@@ -606,7 +606,7 @@
           "effLev": 0.5,
           "entryTime": 1798311599999,
           "entryTimeStr": "2026-12-27 02:59",
-          "barsHeld": 21,
+          "barsHeld": 22,
           "maxFavR": 0.58,
           "partialTaken": false,
           "partialPx": 0,
@@ -669,13 +669,13 @@
           },
           "liveTrail": {
             "trailLineName": "EMA60",
-            "trailLineVal": 49266.2,
+            "trailLineVal": 49286.1,
             "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (49266.2) 或盘中触及止损 48615"
+            "triggerDesc": "收盘跌破 1h主轨 EMA60 (49286.1) 或盘中触及止损 48615"
           },
-          "livePrice": 50005,
-          "unrealizedR": 0.3,
-          "unrealizedUsd": 30.21
+          "livePrice": 49931.2,
+          "unrealizedR": 0.22,
+          "unrealizedUsd": 22.84
         }
       ],
       "trades": []
@@ -693,6 +693,18 @@
       "trades": []
     },
     "v62": {
+      "realizedEquity": 10000,
+      "floatingUsd": 0,
+      "totalEquity": 10000,
+      "returnPct": 0,
+      "closedCount": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "openPositions": [],
+      "trades": []
+    },
+    "v63": {
       "realizedEquity": 10000,
       "floatingUsd": 0,
       "totalEquity": 10000,
@@ -793,7 +805,7 @@
         "effLev": 0.73,
         "entryTime": 1798311599999,
         "entryTimeStr": "2026-12-27 02:59",
-        "barsHeld": 21,
+        "barsHeld": 22,
         "maxFavR": 0.58,
         "partialTaken": false,
         "partialPx": 0,
@@ -847,9 +859,9 @@
         },
         "liveTrail": {
           "trailLineName": "EMA60",
-          "trailLineVal": 49266.2,
+          "trailLineVal": 49286.1,
           "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (49266.2) 或盘中触及止损 48615"
+          "triggerDesc": "收盘跌破 1h主轨 EMA60 (49286.1) 或盘中触及止损 48615"
         }
       },
       "30m短轨": {
@@ -866,7 +878,7 @@
         "effLev": 0.95,
         "entryTime": 1798356599999,
         "entryTimeStr": "2026-12-27 15:29",
-        "barsHeld": 17,
+        "barsHeld": 19,
         "maxFavR": 1.45,
         "partialTaken": false,
         "partialPx": 0,
@@ -920,9 +932,9 @@
         },
         "liveTrail": {
           "trailLineName": "EMA60",
-          "trailLineVal": 49504.5,
+          "trailLineVal": 49526.8,
           "lockedProfit": false,
-          "triggerDesc": "收盘跌破 30m短轨 EMA60 (49504.5) 或盘中触及止损 49075.5"
+          "triggerDesc": "收盘跌破 30m短轨 EMA60 (49526.8) 或盘中触及止损 49075.5"
         }
       }
     },
@@ -933,8 +945,8 @@
     },
     "lastProcessedCloseTime": {
       "2h波段轨": 1798387199999,
-      "1h主轨": 1798387199999,
-      "30m短轨": 1798387199999
+      "1h主轨": 1798390799999,
+      "30m短轨": 1798390799999
     },
     "trades": [
       {
@@ -1192,7 +1204,7 @@
         "effLev": 0.73,
         "entryTime": 1798311599999,
         "entryTimeStr": "2026-12-27 02:59",
-        "barsHeld": 21,
+        "barsHeld": 22,
         "maxFavR": 0.58,
         "partialTaken": false,
         "partialPx": 0,
@@ -1246,9 +1258,9 @@
         },
         "liveTrail": {
           "trailLineName": "EMA60",
-          "trailLineVal": 49266.2,
+          "trailLineVal": 49286.1,
           "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (49266.2) 或盘中触及止损 48615"
+          "triggerDesc": "收盘跌破 1h主轨 EMA60 (49286.1) 或盘中触及止损 48615"
         }
       },
       "30m短轨": null
@@ -1260,8 +1272,8 @@
     },
     "lastProcessedCloseTime": {
       "2h波段轨": 1798387199999,
-      "1h主轨": 1798387199999,
-      "30m短轨": 1798387199999
+      "1h主轨": 1798390799999,
+      "30m短轨": 1798390799999
     },
     "trades": []
   },
@@ -1284,7 +1296,7 @@
         "effLev": 0.5,
         "entryTime": 1798311599999,
         "entryTimeStr": "2026-12-27 02:59",
-        "barsHeld": 21,
+        "barsHeld": 22,
         "maxFavR": 0.58,
         "partialTaken": false,
         "partialPx": 0,
@@ -1347,9 +1359,9 @@
         },
         "liveTrail": {
           "trailLineName": "EMA60",
-          "trailLineVal": 49266.2,
+          "trailLineVal": 49286.1,
           "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (49266.2) 或盘中触及止损 48615"
+          "triggerDesc": "收盘跌破 1h主轨 EMA60 (49286.1) 或盘中触及止损 48615"
         }
       },
       "30m短轨": null
@@ -1361,8 +1373,8 @@
     },
     "lastProcessedCloseTime": {
       "2h波段轨": 1798387199999,
-      "1h主轨": 1798387199999,
-      "30m短轨": 1798387199999
+      "1h主轨": 1798390799999,
+      "30m短轨": 1798390799999
     },
     "trades": []
   },
@@ -1381,8 +1393,8 @@
     },
     "lastProcessedCloseTime": {
       "2h波段轨": 1798387199999,
-      "1h主轨": 1798387199999,
-      "30m短轨": 1798387199999
+      "1h主轨": 1798390799999,
+      "30m短轨": 1798390799999
     },
     "trades": []
   },
@@ -1401,8 +1413,31 @@
     },
     "lastProcessedCloseTime": {
       "2h波段轨": 1798387199999,
-      "1h主轨": 1798387199999,
-      "30m短轨": 1798387199999
+      "1h主轨": 1798390799999,
+      "30m短轨": 1798390799999
+    },
+    "trades": []
+  },
+  "v63": {
+    "startEquity": 10000,
+    "equity": 10000,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
+      "30m短轨": null,
+      "4h震荡轨": null
+    },
+    "cooldownBars": {
+      "2h波段轨": 0,
+      "1h主轨": 0,
+      "30m短轨": 0,
+      "4h震荡轨": 0
+    },
+    "lastProcessedCloseTime": {
+      "2h波段轨": 1798387199999,
+      "1h主轨": 1798390799999,
+      "30m短轨": 1798390799999,
+      "4h震荡轨": 1798387199999
     },
     "trades": []
   }

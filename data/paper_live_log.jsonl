@@ -99,3 +99,5 @@
 {"bjt":"2026-12-28 00:06","type":"ADD_V62_ACCOUNT","livePrice":49974.5,"joinedAt":"2026-12-28 00:06","initialEquity":10000}
 {"bjt":"2026-12-28 00:06","type":"SCAN","scanCount":52,"livePrice":49974.5,"v30Eq":10543.22,"v31Eq":10264.98,"v40Eq":10772.08,"v50Eq":10040.01,"v60Eq":10027.16,"v61Eq":10000,"v62Eq":10000,"actions":0}
 {"bjt":"2026-12-28 00:13","type":"SCAN","scanCount":53,"livePrice":50005,"v40Eq":10786.71,"v50Eq":10044.5,"v60Eq":10030.21,"v61Eq":10000,"v62Eq":10000,"actions":0}
+{"bjt":"2026-12-28 01:06","type":"ADD_V63_ACCOUNT","livePrice":49931.2,"joinedAt":"2026-12-28 01:06","initialEquity":10000}
+{"bjt":"2026-12-28 01:06","type":"SCAN","scanCount":54,"livePrice":49931.2,"v40Eq":10751.34,"v50Eq":10033.63,"v60Eq":10022.84,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":0}
