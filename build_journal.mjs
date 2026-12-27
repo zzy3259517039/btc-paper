@@ -27,16 +27,14 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62;
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62;
 
   const versions = [
     { key: 'v62', name: 'v6.2 机构流波版 (周末屏蔽+逆波动)', short: 'v6.2机构流波', icon: '🏆', color: '#10b981', s: s62 },
     { key: 'v61', name: 'v6.1 趋势进化版 (防追高+小转大)', short: 'v6.1趋势进化', icon: '💎', color: '#06b6d4', s: s61 },
     { key: 'v60', name: 'v6.0 终极融合版 (K动+PA+SMC)', short: 'v6.0终极融合', icon: '🔥', color: '#f43f5e', s: s60 },
     { key: 'v50', name: 'v5.0 趋势级别+锁利版', short: 'v5.0趋势锁利', icon: '👑', color: '#a855f7', s: s50 },
-    { key: 'v40', name: 'v4.0 四法融合版', short: 'v4.0四法融合', icon: '⚡', color: '#eab308', s: s40 },
-    { key: 'v30', name: 'v3.0 高收益版', short: 'v3.0高收益', icon: '🚀', color: '#38bdf8', s: s30 },
-    { key: 'v31', name: 'v3.1 高胜率舒适版', short: 'v3.1高胜率', icon: '🛡️', color: '#22c55e', s: s31 }
+    { key: 'v40', name: 'v4.0 四法融合版', short: 'v4.0四法融合', icon: '⚡', color: '#eab308', s: s40 }
   ].filter(v => v.s);
 
   const trackOrder = t => t === '30m短轨' ? 1 : (t === '1h主轨' ? 2 : 3);
@@ -302,8 +300,6 @@ export function buildJournalArtifacts(lv) {
     <button class="fbtn" data-fver="v60" onclick="setVer('v60', this)">🔥 v6.0 终极融合 (${items.filter(x => x.verKey === 'v60').length})</button>
     <button class="fbtn" data-fver="v50" onclick="setVer('v50', this)">👑 v5.0 趋势锁利 (${items.filter(x => x.verKey === 'v50').length})</button>
     <button class="fbtn" data-fver="v40" onclick="setVer('v40', this)">⚡ v4.0 四法融合 (${items.filter(x => x.verKey === 'v40').length})</button>
-    <button class="fbtn" data-fver="v30" onclick="setVer('v30', this)">🚀 v3.0 高收益 (${items.filter(x => x.verKey === 'v30').length})</button>
-    <button class="fbtn" data-fver="v31" onclick="setVer('v31', this)">🛡️ v3.1 高胜率 (${items.filter(x => x.verKey === 'v31').length})</button>
     <div class="sep"></div>
     <button class="fbtn active" data-fst="all" onclick="setSt('all', this)">全部状态</button>
     <button class="fbtn" data-fst="open" onclick="setSt('open', this)">🟢 仅看持仓中</button>
@@ -400,14 +396,12 @@ export function buildJournalArtifacts(lv) {
     `> 更新时间：${lv.lastScanStr}（第 #${lv.scanCount} 次巡检）｜ 币安 BTCUSDT 实时价：**${lv.livePrice}** ｜ 4h 背景：${lv.marketSnapshot.h4Bias} ｜ 1h 背景：${lv.marketSnapshot.h1Bias}`,
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
-    `## 七账户当前总览`,
+    `## 五账户当前总览`,
     ...(s62 ? [`- **🏆 v6.2 机构流波版 (周末屏蔽+逆波动)**：${s62.totalEquity} U (${s62.returnPct >= 0 ? '+' : ''}${s62.returnPct}%) ｜ 持仓 ${s62.openPositions.length} 笔 ｜ 已平 ${s62.closedCount} 笔`] : []),
     ...(s61 ? [`- **💎 v6.1 趋势进化版 (防追高+小转大)**：${s61.totalEquity} U (${s61.returnPct >= 0 ? '+' : ''}${s61.returnPct}%) ｜ 持仓 ${s61.openPositions.length} 笔 ｜ 已平 ${s61.closedCount} 笔`] : []),
     ...(s60 ? [`- **🔥 v6.0 终极融合版 (K动+PA+SMC)**：${s60.totalEquity} U (${s60.returnPct >= 0 ? '+' : ''}${s60.returnPct}%) ｜ 持仓 ${s60.openPositions.length} 笔 ｜ 已平 ${s60.closedCount} 笔`] : []),
     ...(s50 ? [`- **👑 v5.0 趋势级别+锁利版**：${s50.totalEquity} U (${s50.returnPct >= 0 ? '+' : ''}${s50.returnPct}%) ｜ 持仓 ${s50.openPositions.length} 笔 ｜ 已平 ${s50.closedCount} 笔`] : []),
     `- **⚡ v4.0 四法融合版**：${s40.totalEquity} U (${s40.returnPct >= 0 ? '+' : ''}${s40.returnPct}%) ｜ 持仓 ${s40.openPositions.length} 笔 ｜ 已平 ${s40.closedCount} 笔`,
-    `- **🚀 v3.0 高收益版**：${s30.totalEquity} U (${s30.returnPct >= 0 ? '+' : ''}${s30.returnPct}%) ｜ 持仓 ${s30.openPositions.length} 笔 ｜ 已平 ${s30.closedCount} 笔`,
-    `- **🛡️ v3.1 高胜率版**：${s31.totalEquity} U (${s31.returnPct >= 0 ? '+' : ''}${s31.returnPct}%) ｜ 持仓 ${s31.openPositions.length} 笔 ｜ 已平 ${s31.closedCount} 笔`,
     ``,
     `---`,
     ``

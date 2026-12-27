@@ -493,7 +493,7 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
 
 function backfillMissingLogic(state, tracksData) {
   const tdMap = Object.fromEntries(tracksData.map(td => [td.trackId, td]));
-  for (const [verKey, acc] of [['v30', state.v30], ['v31', state.v31], ['v40', state.v40], ['v50', state.v50], ['v60', state.v60], ['v61', state.v61], ['v62', state.v62]]) {
+  for (const [verKey, acc] of [['v40', state.v40], ['v50', state.v50], ['v60', state.v60], ['v61', state.v61], ['v62', state.v62]]) {
     if (!acc) continue;
     for (const [trackId, pos] of Object.entries(acc.positions || {})) {
       if (!pos) continue;
@@ -680,11 +680,11 @@ async function main() {
       state.endTimeStr = toBjtStr(targetEnd30d);
       logEvent({ type: 'EXTEND_30D_CHALLENGE', newEndTimeStr: state.endTimeStr, extendedAt: toBjtStr(now) });
     }
-    state.challengeName = '30 天前瞻实时模拟实战（v3.0 / v3.1 / v4.0 / v5.0 / v6.0 / v6.1 / v6.2 七账户同步）';
+    state.challengeName = '30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 五账户同步）';
+    delete state.v30;
+    delete state.v31;
   }
 
-  const a30 = advanceAccount('v3.0', state.v30, tracksData, state.endTime, 'v30');
-  const a31 = advanceAccount('v3.1', state.v31, tracksData, state.endTime, 'v31');
   const a40 = advanceAccount('v4.0', state.v40, tracksData, state.endTime, 'v40');
   const a50 = advanceAccount('v5.0', state.v50, tracksData, state.endTime, 'v50');
   const a60 = advanceAccount('v6.0', state.v60, tracksData, state.endTime, 'v60');
@@ -709,8 +709,6 @@ async function main() {
     lastClosed30m: toBjtStr(last30.closeTime)
   };
   state.summary = {
-    v30: summarizeLive(state.v30, livePrice),
-    v31: summarizeLive(state.v31, livePrice),
     v40: summarizeLive(state.v40, livePrice),
     v50: summarizeLive(state.v50, livePrice),
     v60: summarizeLive(state.v60, livePrice),
@@ -719,17 +717,15 @@ async function main() {
   };
 
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
-  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v30Eq: state.summary.v30.totalEquity, v31Eq: state.summary.v31.totalEquity, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, v61Eq: state.summary.v61.totalEquity, v62Eq: state.summary.v62.totalEquity, actions: a30.length + a31.length + a40.length + a50.length + a60.length + a61.length + a62.length });
+  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, v61Eq: state.summary.v61.totalEquity, v62Eq: state.summary.v62.totalEquity, actions: a40.length + a50.length + a60.length + a61.length + a62.length });
 
   console.log(`[30D LIVE PAPER #${state.scanCount}] ${state.lastScanStr} | BTC=${livePrice} | 1d=${state.marketSnapshot.d1Bias} | 4h=${state.marketSnapshot.h4Bias} | 1h=${state.marketSnapshot.h1Bias}`);
-  console.log(`  v3.0 高收益版: 净值 ${state.summary.v30.totalEquity}U (${state.summary.v30.returnPct >= 0 ? '+' : ''}${state.summary.v30.returnPct}%) | 持仓 ${state.summary.v30.openPositions.length} | 已平 ${state.summary.v30.closedCount}`);
-  console.log(`  v3.1 高胜率版: 净值 ${state.summary.v31.totalEquity}U (${state.summary.v31.returnPct >= 0 ? '+' : ''}${state.summary.v31.returnPct}%) | 持仓 ${state.summary.v31.openPositions.length} | 已平 ${state.summary.v31.closedCount}`);
   console.log(`  v4.0 四法融合: 净值 ${state.summary.v40.totalEquity}U (${state.summary.v40.returnPct >= 0 ? '+' : ''}${state.summary.v40.returnPct}%) | 持仓 ${state.summary.v40.openPositions.length} | 已平 ${state.summary.v40.closedCount}`);
   console.log(`  v5.0 趋势锁利: 净值 ${state.summary.v50.totalEquity}U (${state.summary.v50.returnPct >= 0 ? '+' : ''}${state.summary.v50.returnPct}%) | 持仓 ${state.summary.v50.openPositions.length} | 已平 ${state.summary.v50.closedCount}`);
   console.log(`  v6.0 终极融合: 净值 ${state.summary.v60.totalEquity}U (${state.summary.v60.returnPct >= 0 ? '+' : ''}${state.summary.v60.returnPct}%) | 持仓 ${state.summary.v60.openPositions.length} | 已平 ${state.summary.v60.closedCount}`);
   console.log(`  v6.1 趋势进化: 净值 ${state.summary.v61.totalEquity}U (${state.summary.v61.returnPct >= 0 ? '+' : ''}${state.summary.v61.returnPct}%) | 持仓 ${state.summary.v61.openPositions.length} | 已平 ${state.summary.v61.closedCount}`);
   console.log(`  v6.2 机构流波: 净值 ${state.summary.v62.totalEquity}U (${state.summary.v62.returnPct >= 0 ? '+' : ''}${state.summary.v62.returnPct}%) | 持仓 ${state.summary.v62.openPositions.length} | 已平 ${state.summary.v62.closedCount}`);
-  if (a30.length || a31.length || a40.length || a50.length || a60.length || a61.length || a62.length) console.log('  New Actions:', JSON.stringify([...a30, ...a31, ...a40, ...a50, ...a60, ...a61, ...a62]));
+  if (a40.length || a50.length || a60.length || a61.length || a62.length) console.log('  New Actions:', JSON.stringify([...a40, ...a50, ...a60, ...a61, ...a62]));
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
