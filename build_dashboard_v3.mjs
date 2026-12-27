@@ -13,6 +13,8 @@ const d60Path = path.join(WORK_DIR, 'data/backtest_v6_result.json');
 const d60 = fs.existsSync(d60Path) ? JSON.parse(fs.readFileSync(d60Path, 'utf8')) : null;
 const d61Path = path.join(WORK_DIR, 'data/backtest_v61_result.json');
 const d61 = fs.existsSync(d61Path) ? JSON.parse(fs.readFileSync(d61Path, 'utf8')) : null;
+const d62Path = path.join(WORK_DIR, 'data/backtest_v62_result.json');
+const d62 = fs.existsSync(d62Path) ? JSON.parse(fs.readFileSync(d62Path, 'utf8')) : null;
 const livePath = path.join(WORK_DIR, 'data/paper_live_state.json');
 const live = fs.existsSync(livePath) ? JSON.parse(fs.readFileSync(livePath, 'utf8')) : null;
 
@@ -134,6 +136,7 @@ const b40Text = `<strong>v4.0 四法深度融合版（K动+Brooks+缠论+SMC 4h�
 const b50Text = d50 ? `<strong>v5.0 趋势锁利+防黑天鹅版（4h EMA24/52趋势排列 + 30m顺日线 + ≥2.5R切EMA24锁利 + 防黑天鹅：单日亏4%熔断24h &amp; 三轨总杠杆硬帽≤2.0x）：</strong>540 天精选 <strong>${d50.overall.count} 笔</strong>，胜率 <strong>${d50.overall.winRate}%</strong>，<strong>PF 突破 ${d50.overall.pf}</strong>，0.20% 高压测试高达 <strong>${d50.curves.c15Stress.finalEquity} U</strong>，进阶档 <strong>${d50.curves.c15.finalEquity} U (+${d50.curves.c15.returnPct}%)</strong> 且最大回撤暴降至 <strong>${d50.curves.c15.maxDrawdownPct}%</strong>（总杠杆锁死 ≤2.0x，彻底杜绝黑天鹅爆仓）！` : '';
 const b60Text = d60 ? `<strong>🔥 v6.0 终极融合版（v5.0 基底 + 米坨子K动双确认分级 1.3x/1.0x/0.65x + Brooks PA信号K实体饱满度 1.1x/0.9x + SMC扫流动性Sweep→BOS加权 1.2x/0.95x + 防黑天鹅双盾）：</strong>540 天精选 <strong>${d60.overall.count} 笔</strong>，胜率 <strong>${d60.overall.winRate}%</strong>，<strong>PF 跃升至 ${d60.overall.pf}</strong>，0.20% 高压测试高达 <strong>${d60.curves.c15Stress.finalEquity} U</strong>，进阶档 <strong>${d60.curves.c15.finalEquity} U (+${d60.curves.c15.returnPct}%)</strong> 且最大回撤再降至 <strong>${d60.curves.c15.maxDrawdownPct}%</strong>（1.0%/1.5%/2.0% 全三档通杀 v5.0）！` : '';
 const b61Text = d61 ? `<strong>💎 v6.1 趋势进化版（v6.0 基底 + 趋势浪子精华①：离EMA52 &gt;3.5ATR 防追高否决 + 精华②：浮盈≥1.2R 反向放量饱满实体砸穿EMA24 小转大急刹锁利）：</strong>540 天精选 <strong>${d61.overall.count} 笔</strong>，胜率 <strong>${d61.overall.winRate}%</strong>，<strong>PF 再破新高至 ${d61.overall.pf}</strong>，0.20% 高压测试跃升至 <strong>${d61.curves.c15Stress.finalEquity} U</strong>，进阶档 <strong>${d61.curves.c15.finalEquity} U (+${d61.curves.c15.returnPct}%)</strong> 且最大回撤再降至 <strong>${d61.curves.c15.maxDrawdownPct}%</strong>（收益/胜率/PF/回撤/高压全维通杀 v6.0）！` : '';
+const b62Text = d62 ? `<strong>🏆 v6.2 机构流波版（v6.1 基底 + 加密永续周末流动性悖论 UTC周六/日禁开新仓 + Concretum CTA 逆波动率连续缩放 0.75x~1.25x）：</strong>540 天精选 <strong>${d62.overall.count} 笔</strong>，胜率跃升至 <strong>${d62.overall.winRate}%</strong>，<strong>PF 飙破 ${d62.overall.pf}</strong>，0.20% 高压测试高达 <strong>${d62.curves.c15Stress.finalEquity} U</strong>，进阶档逼近 5 倍达 <strong>${d62.curves.c15.finalEquity} U (+${d62.curves.c15.returnPct}%)</strong> 且最大回撤创历史新低 <strong>${d62.curves.c15.maxDrawdownPct}%</strong>（5年完整牛熊亦同步暴增至 +174%、回撤狂降 21%）！` : '';
 
 function buildLiveChallengeHtml(lv) {
   if (!lv) return '';
@@ -152,8 +155,8 @@ function buildLiveChallengeHtml(lv) {
     all.sort((a, b) => (a.entryTimeStr || '').localeCompare(b.entryTimeStr || '') || (trackOrder(a.track) - trackOrder(b.track)));
     all.forEach((x, i) => seqMap.set(x.id, i + 1));
   };
-  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61;
-  buildSeqFor(s30, 'v30'); buildSeqFor(s31, 'v31'); buildSeqFor(s40, 'v40'); buildSeqFor(s50, 'v50'); buildSeqFor(s60, 'v60'); buildSeqFor(s61, 'v61');
+  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62;
+  buildSeqFor(s30, 'v30'); buildSeqFor(s31, 'v31'); buildSeqFor(s40, 'v40'); buildSeqFor(s50, 'v50'); buildSeqFor(s60, 'v60'); buildSeqFor(s61, 'v61'); buildSeqFor(s62, 'v62');
 
   const renderPosList = (list, verKey) => list.length ? list.map(p => {
     const tp08 = Number((p.dir === 'LONG' ? p.entry + 0.8 * p.initRisk : p.entry - 0.8 * p.initRisk).toFixed(1));
@@ -182,7 +185,8 @@ function buildLiveChallengeHtml(lv) {
     ...(s40 ? s40.trades.map(t => ({ ...t, ver: 'v4.0四法融合', verKey: 'v40' })) : []),
     ...(s50 ? s50.trades.map(t => ({ ...t, ver: 'v5.0趋势锁利', verKey: 'v50' })) : []),
     ...(s60 ? s60.trades.map(t => ({ ...t, ver: 'v6.0终极融合', verKey: 'v60' })) : []),
-    ...(s61 ? s61.trades.map(t => ({ ...t, ver: 'v6.1趋势进化', verKey: 'v61' })) : [])
+    ...(s61 ? s61.trades.map(t => ({ ...t, ver: 'v6.1趋势进化', verKey: 'v61' })) : []),
+    ...(s62 ? s62.trades.map(t => ({ ...t, ver: 'v6.2机构流波', verKey: 'v62' })) : [])
   ].sort((a, b) => (b.exitTimeStr || '').localeCompare(a.exitTimeStr || ''));
 
   const formatDur = (sStr, eStr) => {
@@ -204,7 +208,7 @@ function buildLiveChallengeHtml(lv) {
 
   return `<div class="section" style="border:1.5px solid #0284c7;background:linear-gradient(180deg,#10203a 0%,#131c31 100%);">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v3.0 / v3.1 / v4.0 / v5.0 / v6.0 / v6.1 六账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
+      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v3.0 / v3.1 / v4.0 / v5.0 / v6.0 / v6.1 / v6.2 七账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="journal.html" style="display:inline-block;text-decoration:none;background:#ca8a04;color:#fff;padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:700;">📖 打开逐笔做单逻辑复盘页 →</a>
         <div style="font-size:12.5px;color:#cbd5e1;">
@@ -256,6 +260,12 @@ function buildLiveChallengeHtml(lv) {
         <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s61.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v61">${s61.floatingUsd >= 0 ? '+' : ''}${s61.floatingUsd}U</span> ｜ 已平：${s61.closedCount}笔 (胜率 ${s61.winRate}%)</div>
         ${renderPosList(s61.openPositions, 'v61')}
       </div>` : ''}
+      ${s62 ? `<div class="card" style="border-color:#10b981;">
+        <h3>🏆 v6.2 机构流波版 (周末屏蔽+逆波动) · 实时PK (10,000U起)</h3>
+        <div id="acc-eq-v62" class="big ${s62.returnPct >= 0 ? 'green' : 'red'}">${s62.totalEquity} U <span style="font-size:14px;">(${s62.returnPct >= 0 ? '+' : ''}${s62.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s62.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v62">${s62.floatingUsd >= 0 ? '+' : ''}${s62.floatingUsd}U</span> ｜ 已平：${s62.closedCount}笔 (胜率 ${s62.winRate}%)</div>
+        ${renderPosList(s62.openPositions, 'v62')}
+      </div>` : ''}
     </div>
     <script>
       window.__LIVE_ACC__ = ${JSON.stringify({
@@ -264,7 +274,8 @@ function buildLiveChallengeHtml(lv) {
         v40: s40 ? { realized: s40.realizedEquity, pos: s40.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
         v50: s50 ? { realized: s50.realizedEquity, pos: s50.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
         v60: s60 ? { realized: s60.realizedEquity, pos: s60.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
-        v61: s61 ? { realized: s61.realizedEquity, pos: s61.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null
+        v61: s61 ? { realized: s61.realizedEquity, pos: s61.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
+        v62: s62 ? { realized: s62.realizedEquity, pos: s62.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null
       })};
     </script>
     ${closedHtml}
@@ -276,7 +287,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>BTC 模拟交易工作台（六版本对照 + 30天前瞻实战）</title>
+<title>BTC 模拟交易工作台（七版本对照 + 30天前瞻实战）</title>
 <style>
   :root { --bg:#0b1120; --card:#131c31; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --orange:#f97316; --gold:#eab308; }
   * { box-sizing:border-box; }
@@ -294,6 +305,7 @@ const html = `<!DOCTYPE html>
   .tab.active-50 { background:#9333ea; color:#fff; }
   .tab.active-60 { background:#e11d48; color:#fff; }
   .tab.active-61 { background:#0891b2; color:#fff; }
+  .tab.active-62 { background:#059669; color:#fff; }
   .panel { display:none; }
   .panel.show { display:block; }
   .ok { background:#0c291e; border:1px solid #15803d; color:#bbf7d0; padding:12px 16px; border-radius:10px; font-size:13px; margin-bottom:18px; }
@@ -325,12 +337,13 @@ const html = `<!DOCTYPE html>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>BTC 模拟交易与回测工作台（六版本对照 + 30天前瞻实战）</h1>
+    <h1>BTC 模拟交易与回测工作台（七版本对照 + 30天前瞻实战）</h1>
     <div class="tabs">
-      ${d61 ? `<button id="btn61" class="tab active-61" onclick="switchTab('v61')">💎 v6.1 趋势进化 (PF ${d61.overall.pf} / DD ${d61.curves.c15.maxDrawdownPct}%)</button>` : ''}
-      ${d60 ? `<button id="btn60" class="tab${d61 ? '' : ' active-60'}" onclick="switchTab('v60')">🔥 v6.0 终极融合 (PF ${d60.overall.pf} / DD ${d60.curves.c15.maxDrawdownPct}%)</button>` : ''}
-      ${d50 ? `<button id="btn50" class="tab${(d61 || d60) ? '' : ' active-50'}" onclick="switchTab('v50')">👑 v5.0 趋势锁利 (PF ${d50.overall.pf} / DD ${d50.curves.c15.maxDrawdownPct}%)</button>` : ''}
-      <button id="btn40" class="tab${(d61 || d60 || d50) ? '' : ' active-40'}" onclick="switchTab('v40')">⚡ v4.0 四法融合 (PF ${d40.overall.pf} / DD ${d40.curves.c15.maxDrawdownPct}%)</button>
+      ${d62 ? `<button id="btn62" class="tab active-62" onclick="switchTab('v62')">🏆 v6.2 机构流波 (PF ${d62.overall.pf} / DD ${d62.curves.c15.maxDrawdownPct}%)</button>` : ''}
+      ${d61 ? `<button id="btn61" class="tab${d62 ? '' : ' active-61'}" onclick="switchTab('v61')">💎 v6.1 趋势进化 (PF ${d61.overall.pf} / DD ${d61.curves.c15.maxDrawdownPct}%)</button>` : ''}
+      ${d60 ? `<button id="btn60" class="tab${(d62 || d61) ? '' : ' active-60'}" onclick="switchTab('v60')">🔥 v6.0 终极融合 (PF ${d60.overall.pf} / DD ${d60.curves.c15.maxDrawdownPct}%)</button>` : ''}
+      ${d50 ? `<button id="btn50" class="tab${(d62 || d61 || d60) ? '' : ' active-50'}" onclick="switchTab('v50')">👑 v5.0 趋势锁利 (PF ${d50.overall.pf} / DD ${d50.curves.c15.maxDrawdownPct}%)</button>` : ''}
+      <button id="btn40" class="tab${(d62 || d61 || d60 || d50) ? '' : ' active-40'}" onclick="switchTab('v40')">⚡ v4.0 四法融合 (PF ${d40.overall.pf} / DD ${d40.curves.c15.maxDrawdownPct}%)</button>
       <button id="btn30" class="tab" onclick="switchTab('v30')">🚀 v3.0 高收益版 (+99.2R)</button>
       <button id="btn31" class="tab" onclick="switchTab('v31')">🛡️ v3.1 高胜率版 (胜率 ${d31.overall.winRate}%)</button>
     </div>
@@ -339,6 +352,7 @@ const html = `<!DOCTYPE html>
 
   ${buildLiveChallengeHtml(live)}
 
+  ${d62 ? renderPanel(d62, 'panel-v62', b62Text, String(d62.overall.maxConsecLoss)) : ''}
   ${d61 ? renderPanel(d61, 'panel-v61', b61Text, String(d61.overall.maxConsecLoss)) : ''}
   ${d60 ? renderPanel(d60, 'panel-v60', b60Text, String(d60.overall.maxConsecLoss)) : ''}
   ${d50 ? renderPanel(d50, 'panel-v50', b50Text, String(d50.overall.maxConsecLoss)) : ''}
@@ -348,12 +362,14 @@ const html = `<!DOCTYPE html>
 </div>
 <script>
   function switchTab(id) {
+    if (document.getElementById('panel-v62')) document.getElementById('panel-v62').classList.toggle('show', id === 'v62');
     if (document.getElementById('panel-v61')) document.getElementById('panel-v61').classList.toggle('show', id === 'v61');
     if (document.getElementById('panel-v60')) document.getElementById('panel-v60').classList.toggle('show', id === 'v60');
     if (document.getElementById('panel-v50')) document.getElementById('panel-v50').classList.toggle('show', id === 'v50');
     document.getElementById('panel-v40').classList.toggle('show', id === 'v40');
     document.getElementById('panel-v30').classList.toggle('show', id === 'v30');
     document.getElementById('panel-v31').classList.toggle('show', id === 'v31');
+    if (document.getElementById('btn62')) document.getElementById('btn62').className = 'tab' + (id === 'v62' ? ' active-62' : '');
     if (document.getElementById('btn61')) document.getElementById('btn61').className = 'tab' + (id === 'v61' ? ' active-61' : '');
     if (document.getElementById('btn60')) document.getElementById('btn60').className = 'tab' + (id === 'v60' ? ' active-60' : '');
     if (document.getElementById('btn50')) document.getElementById('btn50').className = 'tab' + (id === 'v50' ? ' active-50' : '');
@@ -361,7 +377,7 @@ const html = `<!DOCTYPE html>
     document.getElementById('btn30').className = 'tab' + (id === 'v30' ? ' active-30' : '');
     document.getElementById('btn31').className = 'tab' + (id === 'v31' ? ' active-31' : '');
   }
-  switchTab(${d61 ? "'v61'" : d60 ? "'v60'" : d50 ? "'v50'" : "'v40'"});
+  switchTab(${d62 ? "'v62'" : d61 ? "'v61'" : d60 ? "'v60'" : d50 ? "'v50'" : "'v40'"});
 
   async function fetchLiveTick() {
     let px = null, src = '';

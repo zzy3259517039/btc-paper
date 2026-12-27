@@ -27,9 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61;
+  const s30 = lv.summary.v30, s31 = lv.summary.v31, s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62;
 
   const versions = [
+    { key: 'v62', name: 'v6.2 机构流波版 (周末屏蔽+逆波动)', short: 'v6.2机构流波', icon: '🏆', color: '#10b981', s: s62 },
     { key: 'v61', name: 'v6.1 趋势进化版 (防追高+小转大)', short: 'v6.1趋势进化', icon: '💎', color: '#06b6d4', s: s61 },
     { key: 'v60', name: 'v6.0 终极融合版 (K动+PA+SMC)', short: 'v6.0终极融合', icon: '🔥', color: '#f43f5e', s: s60 },
     { key: 'v50', name: 'v5.0 趋势级别+锁利版', short: 'v5.0趋势锁利', icon: '👑', color: '#a855f7', s: s50 },
@@ -296,6 +297,7 @@ export function buildJournalArtifacts(lv) {
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
+    <button class="fbtn" data-fver="v62" onclick="setVer('v62', this)">🏆 v6.2 机构流波 (${items.filter(x => x.verKey === 'v62').length})</button>
     <button class="fbtn" data-fver="v61" onclick="setVer('v61', this)">💎 v6.1 趋势进化 (${items.filter(x => x.verKey === 'v61').length})</button>
     <button class="fbtn" data-fver="v60" onclick="setVer('v60', this)">🔥 v6.0 终极融合 (${items.filter(x => x.verKey === 'v60').length})</button>
     <button class="fbtn" data-fver="v50" onclick="setVer('v50', this)">👑 v5.0 趋势锁利 (${items.filter(x => x.verKey === 'v50').length})</button>
@@ -398,7 +400,8 @@ export function buildJournalArtifacts(lv) {
     `> 更新时间：${lv.lastScanStr}（第 #${lv.scanCount} 次巡检）｜ 币安 BTCUSDT 实时价：**${lv.livePrice}** ｜ 4h 背景：${lv.marketSnapshot.h4Bias} ｜ 1h 背景：${lv.marketSnapshot.h1Bias}`,
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
-    `## 六账户当前总览`,
+    `## 七账户当前总览`,
+    ...(s62 ? [`- **🏆 v6.2 机构流波版 (周末屏蔽+逆波动)**：${s62.totalEquity} U (${s62.returnPct >= 0 ? '+' : ''}${s62.returnPct}%) ｜ 持仓 ${s62.openPositions.length} 笔 ｜ 已平 ${s62.closedCount} 笔`] : []),
     ...(s61 ? [`- **💎 v6.1 趋势进化版 (防追高+小转大)**：${s61.totalEquity} U (${s61.returnPct >= 0 ? '+' : ''}${s61.returnPct}%) ｜ 持仓 ${s61.openPositions.length} 笔 ｜ 已平 ${s61.closedCount} 笔`] : []),
     ...(s60 ? [`- **🔥 v6.0 终极融合版 (K动+PA+SMC)**：${s60.totalEquity} U (${s60.returnPct >= 0 ? '+' : ''}${s60.returnPct}%) ｜ 持仓 ${s60.openPositions.length} 笔 ｜ 已平 ${s60.closedCount} 笔`] : []),
     ...(s50 ? [`- **👑 v5.0 趋势级别+锁利版**：${s50.totalEquity} U (${s50.returnPct >= 0 ? '+' : ''}${s50.returnPct}%) ｜ 持仓 ${s50.openPositions.length} 笔 ｜ 已平 ${s50.closedCount} 笔`] : []),
