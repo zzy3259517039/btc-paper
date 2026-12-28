@@ -104,3 +104,8 @@
 {"bjt":"2026-12-28 02:00","type":"SCAN","scanCount":55,"livePrice":50157.59,"v40Eq":10859.85,"v50Eq":10066.96,"v60Eq":10045.47,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":0}
 {"bjt":"2026-12-28 06:07","acc":"v4.0","type":"CLOSE","track":"30m短轨","dir":"LONG","exitPx":49658.09,"totalNetR":0.093,"pnlUsd":8.64,"reason":"TRAIL_EMA60","barClose":"2026-12-28 05:59"}
 {"bjt":"2026-12-28 06:07","type":"SCAN","scanCount":56,"livePrice":49813.61,"v40Eq":10664.03,"v50Eq":10016.32,"v60Eq":10011.08,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":1}
+{"bjt":"2026-12-28 10:21","acc":"v4.0","type":"CLOSE","track":"2h波段轨","dir":"LONG","exitPx":48812.09,"totalNetR":0.861,"pnlUsd":129.21,"reason":"TRAIL_EMA52","barClose":"2026-12-28 09:59"}
+{"bjt":"2026-12-28 10:21","acc":"v4.0","type":"CLOSE","track":"1h主轨","dir":"LONG","exitPx":49282.2,"totalNetR":-0.413,"pnlUsd":-64.95,"reason":"TRAIL_EMA60","barClose":"2026-12-28 07:59"}
+{"bjt":"2026-12-28 10:21","acc":"v5.0","type":"CLOSE","track":"1h主轨","dir":"LONG","exitPx":49282.2,"totalNetR":-0.413,"pnlUsd":-61.91,"reason":"TRAIL_EMA60","barClose":"2026-12-28 07:59"}
+{"bjt":"2026-12-28 10:21","acc":"v6.0","type":"CLOSE","track":"1h主轨","dir":"LONG","exitPx":49282.2,"totalNetR":-0.413,"pnlUsd":-42.03,"reason":"TRAIL_EMA60","barClose":"2026-12-28 07:59"}
+{"bjt":"2026-12-28 10:21","type":"SCAN","scanCount":57,"livePrice":48659.05,"v40Eq":10455.67,"v50Eq":9938.09,"v60Eq":9957.97,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":4}
