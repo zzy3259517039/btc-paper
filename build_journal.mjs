@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WORK_DIR = path.dirname(fileURLToPath(import.meta.url));
-const badgeCls = t => t === '4h震荡轨' ? 't4h' : (t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30'));
+const badgeCls = t => (t || '').includes('滚仓') ? 'tpyr' : (t === '4h宏观CTA' ? 'tcta' : (t === '4h震荡轨' ? 't4h' : (t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30'))));
 
 function slugId(verKey, status, track, entryTimeStr) {
   return `${verKey}-${status}-${track}-${(entryTimeStr || '').replace(/[^0-9]/g, '')}`;
@@ -27,9 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64;
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s71 = lv.summary.v71;
 
   const versions = [
+    { key: 'v71', name: 'v7.1 币圈大佬融合版 (1.7%·5轨+滚仓)', short: 'v7.1大佬融合CTA', icon: '👑', color: '#facc15', s: s71 },
     { key: 'v64', name: 'v6.4 精控双引擎 (止损≤2.5%+4h震荡)', short: 'v6.4精控双引擎', icon: '🎯', color: '#38bdf8', s: s64 },
     { key: 'v63', name: 'v6.3 双引擎全天候 (趋势+4h震荡)', short: 'v6.3双引擎版', icon: '🚀', color: '#f97316', s: s63 },
     { key: 'v62', name: 'v6.2 机构流波版 (周末屏蔽+逆波动)', short: 'v6.2机构流波', icon: '🏆', color: '#10b981', s: s62 },
@@ -273,7 +274,7 @@ export function buildJournalArtifacts(lv) {
   .review-note { margin-top:8px; padding:8px 10px; background:#172554; border-left:3px solid #eab308; border-radius:6px; color:#fef08a; font-size:12.5px; }
   .green { color:var(--green); } .red { color:var(--red); }
   .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }
-  .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
+  .t4h { background:#7c2d12; color:#fdba74; } .tcta { background:#14532d; color:#86efac; } .tpyr { background:#831843; color:#f9a8d4; } .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
   @media (max-width:680px) {
     body { padding:12px; }
     h1 { font-size:18px; }
@@ -297,6 +298,9 @@ export function buildJournalArtifacts(lv) {
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
+    <button class="fbtn" data-fver="v71" onclick="setVer('v71', this)">👑 v7.1 大佬融合 (${items.filter(x => x.verKey === 'v71').length})</button>
+    <button class="fbtn" data-fver="v64" onclick="setVer('v64', this)">🎯 v6.4 精控双引擎 (${items.filter(x => x.verKey === 'v64').length})</button>
+    <button class="fbtn" data-fver="v63" onclick="setVer('v63', this)">🚀 v6.3 双引擎 (${items.filter(x => x.verKey === 'v63').length})</button>
     <button class="fbtn" data-fver="v62" onclick="setVer('v62', this)">🏆 v6.2 机构流波 (${items.filter(x => x.verKey === 'v62').length})</button>
     <button class="fbtn" data-fver="v61" onclick="setVer('v61', this)">💎 v6.1 趋势进化 (${items.filter(x => x.verKey === 'v61').length})</button>
     <button class="fbtn" data-fver="v60" onclick="setVer('v60', this)">🔥 v6.0 终极融合 (${items.filter(x => x.verKey === 'v60').length})</button>
@@ -398,7 +402,10 @@ export function buildJournalArtifacts(lv) {
     `> 更新时间：${lv.lastScanStr}（第 #${lv.scanCount} 次巡检）｜ 币安 BTCUSDT 实时价：**${lv.livePrice}** ｜ 4h 背景：${lv.marketSnapshot.h4Bias} ｜ 1h 背景：${lv.marketSnapshot.h1Bias}`,
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
-    `## 五账户当前总览`,
+    `## 八账户当前总览`,
+    ...(s71 ? [`- **👑 v7.1 币圈大佬融合版 (1.7%·5轨+滚仓)**：${s71.totalEquity} U (${s71.returnPct >= 0 ? '+' : ''}${s71.returnPct}%) ｜ 持仓 ${s71.openPositions.length} 笔 ｜ 已平 ${s71.closedCount} 笔`] : []),
+    ...(s64 ? [`- **🎯 v6.4 精控双引擎 (止损≤2.5%+4h震荡)**：${s64.totalEquity} U (${s64.returnPct >= 0 ? '+' : ''}${s64.returnPct}%) ｜ 持仓 ${s64.openPositions.length} 笔 ｜ 已平 ${s64.closedCount} 笔`] : []),
+    ...(s63 ? [`- **🚀 v6.3 双引擎全天候 (趋势+4h震荡)**：${s63.totalEquity} U (${s63.returnPct >= 0 ? '+' : ''}${s63.returnPct}%) ｜ 持仓 ${s63.openPositions.length} 笔 ｜ 已平 ${s63.closedCount} 笔`] : []),
     ...(s62 ? [`- **🏆 v6.2 机构流波版 (周末屏蔽+逆波动)**：${s62.totalEquity} U (${s62.returnPct >= 0 ? '+' : ''}${s62.returnPct}%) ｜ 持仓 ${s62.openPositions.length} 笔 ｜ 已平 ${s62.closedCount} 笔`] : []),
     ...(s61 ? [`- **💎 v6.1 趋势进化版 (防追高+小转大)**：${s61.totalEquity} U (${s61.returnPct >= 0 ? '+' : ''}${s61.returnPct}%) ｜ 持仓 ${s61.openPositions.length} 笔 ｜ 已平 ${s61.closedCount} 笔`] : []),
     ...(s60 ? [`- **🔥 v6.0 终极融合版 (K动+PA+SMC)**：${s60.totalEquity} U (${s60.returnPct >= 0 ? '+' : ''}${s60.returnPct}%) ｜ 持仓 ${s60.openPositions.length} 笔 ｜ 已平 ${s60.closedCount} 笔`] : []),

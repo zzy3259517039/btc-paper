@@ -1,30 +1,30 @@
 {
-  "challengeName": "30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 / v6.3 / v6.4 七账户同步）",
+  "challengeName": "30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 / v6.3 / v6.4 / v7.1 八账户同步）",
   "startTime": 1797878860888,
   "startTimeStr": "2026-12-22 02:47",
   "endTime": 1800470860888,
   "endTimeStr": "2027-01-21 02:47",
   "riskProfile": "推荐进阶三轨 (2h 1.5% / 1h 1.5% / 30m 0.9%，并发极值 3.9% ≤ 5%)",
-  "scanCount": 62,
-  "lastScanTime": 1798546712442,
-  "lastScanStr": "2026-12-29 20:18",
-  "livePrice": 48367.61,
+  "scanCount": 63,
+  "lastScanTime": 1798564792101,
+  "lastScanStr": "2026-12-30 01:19",
+  "livePrice": 48261.5,
   "marketSnapshot": {
     "d1Bias": "空头 (<EMA52)",
-    "d1Ema52": 55487,
+    "d1Ema52": 55459.3,
     "h4Bias": "空头 (<EMA52)",
-    "h4Ema52": 48289.8,
+    "h4Ema52": 48266.4,
     "h1Bias": "空头 (<EMA52)",
-    "h1Ema52": 48863.8,
-    "m30Ema52": 48764.3,
-    "lastClosed30m": "2026-12-29 19:59"
+    "h1Ema52": 48741.8,
+    "m30Ema52": 48586.1,
+    "lastClosed30m": "2026-12-30 00:59"
   },
   "summary": {
     "v40": {
       "realizedEquity": 10335.69,
-      "floatingUsd": -20.62,
-      "totalEquity": 10315.07,
-      "returnPct": 3.15,
+      "floatingUsd": -5.84,
+      "totalEquity": 10329.85,
+      "returnPct": 3.3,
       "closedCount": 8,
       "wins": 4,
       "losses": 4,
@@ -44,8 +44,8 @@
           "effLev": 0.65,
           "entryTime": 1798545599999,
           "entryTimeStr": "2026-12-29 19:59",
-          "barsHeld": 0,
-          "maxFavR": 0,
+          "barsHeld": 10,
+          "maxFavR": 0.63,
           "partialTaken": false,
           "partialPx": 0,
           "partialRealizedUsd": 0,
@@ -100,13 +100,13 @@
           },
           "liveTrail": {
             "trailLineName": "EMA60",
-            "trailLineVal": 48783.7,
+            "trailLineVal": 48617.7,
             "lockedProfit": false,
-            "triggerDesc": "收盘站回 30m短轨 EMA60 (48783.7) 或盘中触及止损 48955.5"
+            "triggerDesc": "收盘站回 30m短轨 EMA60 (48617.7) 或盘中触及止损 48955.5"
           },
-          "livePrice": 48367.61,
-          "unrealizedR": -0.22,
-          "unrealizedUsd": -20.62
+          "livePrice": 48261.5,
+          "unrealizedR": -0.06,
+          "unrealizedUsd": -5.84
         }
       ],
       "trades": [
@@ -1442,6 +1442,18 @@
       "winRate": 0,
       "openPositions": [],
       "trades": []
+    },
+    "v71": {
+      "realizedEquity": 10000,
+      "floatingUsd": 0,
+      "totalEquity": 10000,
+      "returnPct": 0,
+      "closedCount": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "openPositions": [],
+      "trades": []
     }
   },
   "v40": {
@@ -1464,8 +1476,8 @@
         "effLev": 0.65,
         "entryTime": 1798545599999,
         "entryTimeStr": "2026-12-29 19:59",
-        "barsHeld": 0,
-        "maxFavR": 0,
+        "barsHeld": 10,
+        "maxFavR": 0.63,
         "partialTaken": false,
         "partialPx": 0,
         "partialRealizedUsd": 0,
@@ -1520,21 +1532,21 @@
         },
         "liveTrail": {
           "trailLineName": "EMA60",
-          "trailLineVal": 48783.7,
+          "trailLineVal": 48617.7,
           "lockedProfit": false,
-          "triggerDesc": "收盘站回 30m短轨 EMA60 (48783.7) 或盘中触及止损 48955.5"
+          "triggerDesc": "收盘站回 30m短轨 EMA60 (48617.7) 或盘中触及止损 48955.5"
         }
       }
     },
     "cooldownBars": {
-      "2h波段轨": 1,
+      "2h波段轨": 0,
       "1h主轨": 0,
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798545599999,
-      "1h主轨": 1798545599999,
-      "30m短轨": 1798545599999
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999
     },
     "trades": [
       {
@@ -2183,14 +2195,14 @@
       "30m短轨": null
     },
     "cooldownBars": {
-      "2h波段轨": 1,
+      "2h波段轨": 0,
       "1h主轨": 0,
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798545599999,
-      "1h主轨": 1798545599999,
-      "30m短轨": 1798545599999
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999
     },
     "trades": [
       {
@@ -2372,14 +2384,14 @@
       "30m短轨": null
     },
     "cooldownBars": {
-      "2h波段轨": 1,
+      "2h波段轨": 0,
       "1h主轨": 0,
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798545599999,
-      "1h主轨": 1798545599999,
-      "30m短轨": 1798545599999
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999
     },
     "trades": [
       {
@@ -2580,14 +2592,14 @@
       "30m短轨": null
     },
     "cooldownBars": {
-      "2h波段轨": 1,
+      "2h波段轨": 0,
       "1h主轨": 0,
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798545599999,
-      "1h主轨": 1798545599999,
-      "30m短轨": 1798545599999
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999
     },
     "trades": [
       {
@@ -2699,14 +2711,14 @@
       "30m短轨": null
     },
     "cooldownBars": {
-      "2h波段轨": 1,
+      "2h波段轨": 0,
       "1h主轨": 0,
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798545599999,
-      "1h主轨": 1798545599999,
-      "30m短轨": 1798545599999
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999
     },
     "trades": [
       {
@@ -2819,16 +2831,16 @@
       "4h震荡轨": null
     },
     "cooldownBars": {
-      "2h波段轨": 1,
+      "2h波段轨": 0,
       "1h主轨": 0,
       "30m短轨": 0,
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798545599999,
-      "1h主轨": 1798545599999,
-      "30m短轨": 1798545599999,
-      "4h震荡轨": 1798545599999
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999,
+      "4h震荡轨": 1798559999999
     },
     "trades": [
       {
@@ -2947,11 +2959,37 @@
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798545599999,
-      "1h主轨": 1798545599999,
-      "30m短轨": 1798545599999,
-      "4h震荡轨": 1798545599999
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999,
+      "4h震荡轨": 1798559999999
     },
     "trades": []
+  },
+  "v71": {
+    "startEquity": 10000,
+    "equity": 10000,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
+      "30m短轨": null,
+      "4h震荡轨": null,
+      "4h宏观CTA": null
+    },
+    "cooldownBars": {
+      "2h波段轨": 0,
+      "1h主轨": 0,
+      "30m短轨": 0,
+      "4h震荡轨": 0
+    },
+    "lastProcessedCloseTime": {
+      "2h波段轨": 1798559999999,
+      "1h主轨": 1798563599999,
+      "30m短轨": 1798563599999,
+      "4h震荡轨": 1798559999999,
+      "4h宏观CTA": 1798559999999
+    },
+    "trades": [],
+    "peakEquity": 10000
   }
 }
