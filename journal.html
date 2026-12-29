@@ -63,17 +63,17 @@
     <a class="back-btn" href="index.html">← 返回主工作台 (index.html)</a>
   </div>
   <div class="sub">
-    巡检第 <strong>#60</strong> 次 (2026-12-29 11:57) ｜ BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;">49119.72</strong> <span id="live-tick-status" style="color:#4ade80;font-size:12px;">(连接实时行情中...)</span> ｜
-    共记录 <strong>9</strong> 笔订单（持仓中 1 笔 / 已平仓 8 笔）｜ 每次巡检自动更新，严禁实盘自动下单
+    巡检第 <strong>#61</strong> 次 (2026-12-29 18:46) ｜ BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;">48246.2</strong> <span id="live-tick-status" style="color:#4ade80;font-size:12px;">(连接实时行情中...)</span> ｜
+    共记录 <strong>15</strong> 笔订单（持仓中 0 笔 / 已平仓 15 笔）｜ 每次巡检自动更新，严禁实盘自动下单
   </div>
 
   <div class="filters">
-    <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (9)</button>
-    <button class="fbtn" data-fver="v62" onclick="setVer('v62', this)">🏆 v6.2 机构流波 (0)</button>
-    <button class="fbtn" data-fver="v61" onclick="setVer('v61', this)">💎 v6.1 趋势进化 (0)</button>
-    <button class="fbtn" data-fver="v60" onclick="setVer('v60', this)">🔥 v6.0 终极融合 (1)</button>
-    <button class="fbtn" data-fver="v50" onclick="setVer('v50', this)">👑 v5.0 趋势锁利 (1)</button>
-    <button class="fbtn" data-fver="v40" onclick="setVer('v40', this)">⚡ v4.0 四法融合 (7)</button>
+    <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (15)</button>
+    <button class="fbtn" data-fver="v62" onclick="setVer('v62', this)">🏆 v6.2 机构流波 (1)</button>
+    <button class="fbtn" data-fver="v61" onclick="setVer('v61', this)">💎 v6.1 趋势进化 (1)</button>
+    <button class="fbtn" data-fver="v60" onclick="setVer('v60', this)">🔥 v6.0 终极融合 (2)</button>
+    <button class="fbtn" data-fver="v50" onclick="setVer('v50', this)">👑 v5.0 趋势锁利 (2)</button>
+    <button class="fbtn" data-fver="v40" onclick="setVer('v40', this)">⚡ v4.0 四法融合 (8)</button>
     <div class="sep"></div>
     <button class="fbtn active" data-fst="all" onclick="setSt('all', this)">全部状态</button>
     <button class="fbtn" data-fst="open" onclick="setSt('open', this)">🟢 仅看持仓中</button>
@@ -84,26 +84,578 @@
   </div>
 
   <div id="cards">
-    <article id="v40-open-30m短轨-202612290759" class="jcard" data-ver="v40" data-status="open" data-seq="7" data-entryts="2026-12-29 07:59" data-dir="LONG" data-entry="49024.3" data-initrisk="617.6000000000058" data-riskusd="94.1" data-partial="0">
+    <article id="v40-closed-2h波段轨-202612291159" class="jcard" data-ver="v40" data-status="closed" data-seq="8" data-entryts="2026-12-29 11:59">
+      <div class="jhead">
+        <div class="jhead-l">
+          <span class="seq-tag">第 8 笔</span>
+          <span class="ver-tag" style="border-color:#eab308;color:#eab308;">⚡ v4.0四法融合</span>
+          <span class="badge t2h">2h波段轨</span>
+          <strong class="green" style="font-size:15px;">做多 LONG</strong>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
+          
+        </div>
+        <div class="jhead-r">
+          <span class="mono">2026-12-29 11:59 → 2026-12-29 17:59（持仓 6小时）</span>
+          <span class="mono">价位：<strong>49129.7</strong> → <strong class="">48637.3</strong></span>
+          <span class="pnl-pill red">-0.522R (-81.82U)</span>
+        </div>
+      </div>
+      <div class="sltp-bar">
+        <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48054.6</strong> <span style="color:#94a3b8;">(距入场 2.19% ｜ 预设风险 156.84U)</span></div>
+        <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA52 = <strong>48790.6</strong></div>
+        <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>7167U</strong> (0.69x)</div>
+      </div>
+      <div class="jbody">
+        <div class="col-l">
+          <div class="col-title">📌 开仓逻辑 5 步拆解</div>
+          
+      <div class="step">
+        <div class="step-t">① 大级别方向背景（EMA52 顺势定调）</div>
+        <div class="step-b">
+          4h 收盘 <strong>49129.7</strong> > 4h EMA52 (<strong>48258.1</strong>)
+          
+          → 大级别确认为 <strong class="green">多头背景（只做多）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">② 位置质量检验（SMC 4h 区间 + 防追高 ATR）</div>
+        <div class="step-b">
+          4h 近20根高低区间 <strong>47616.2 ~ 50469.1</strong>，开仓价处于 <strong>53.1%（均衡区(中轴)）</strong>；
+          距离本周期 EMA52 (48800.6) 为 <strong>0.59 ATR</strong>（ATR=558.5）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">③ 破结构触发 &amp; 信号 K 线（缠论/ICT BOS + Brooks PA）</div>
+        <div class="step-b">
+          本周期已收盘 K 线（开 48943.7 / 高 49215.1 / 低 48669.9 / <strong>收 49129.7</strong>）
+          实体向上突破前有效摆动高点 <strong>48960</strong>（形成于 2026-12-28 21:59），
+          且信号 K 线为 <strong>同向阳线（有效）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">④ K 线动能确认（MACD 零轴与能量柱）</div>
+        <div class="step-b">
+          开仓时刻 DIF = <strong>-108.3</strong>，DEA = <strong>-156.54</strong>（金叉多头动能，位于零轴下方）；
+          MACD 能量柱由 <strong>39.78</strong> 变为 <strong>96.48</strong>（<strong>动能柱放大</strong>）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">⑤ 结构止损与以损定仓（风控算式）</div>
+        <div class="step-b">
+          取近 6 根结构极值 <strong>48150.9</strong>（2026-12-29 01:59）外加 0.2% 缓冲 → 止损设在 <strong>48054.6</strong>（止损幅 <strong>2.19%</strong>）。<br/>
+          当时净值 10455.67U × 单笔风险 1.5% = <strong>156.84U</strong> ÷ 2.19% = 开仓名义价值 <strong>7167U</strong>（0.1459 BTC，有效杠杆 <strong>0.69x</strong>）。
+        </div>
+      </div>
+    
+        </div>
+        <div class="col-r">
+          
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA52）</div>
+        <div class="step-b">
+          • <strong>出场时间与价格：</strong>2026-12-29 17:59 @ <strong>48637.3</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>6小时</strong>（3 根K线） ｜ 期间最高浮盈 <strong>+0.14R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.522R / -81.82U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48485.5 / 高 48845.8 / 低 48257.2 / 收 48637.3（EMA52=48790.6）<br/>
+          • <strong>为什么平仓：</strong>持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。</div>
+        </div>
+      </div>
+    
+          
+      <div class="box cmp-box">
+        <div class="box-t">⚖️ 同一时刻五版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="step-b">
+          • <strong>🚀 v3.0 高收益版：</strong>放行（满足大级别EMA52 + BOS破结构 + MACD同向）<br/>
+          • <strong>🛡️ v3.1 高胜率版：</strong>放行（距本周期EMA52仅 0.59 ATR ≤ 2.5 ATR）<br/>
+          • <strong>⚡ v4.0 四法融合：</strong>放行（4h位置 53.1% 合格 + Brooks同向K线 + MACD柱放大）<br/>• <strong>👑 v5.0 趋势锁利：</strong>放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）<br/>• <strong>🔥 v6.0 终极融合：</strong>放行（v5条件全过 + 终极三维动态仓位）
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </article>
+<article id="v60-closed-2h波段轨-202612291159" class="jcard" data-ver="v60" data-status="closed" data-seq="2" data-entryts="2026-12-29 11:59">
+      <div class="jhead">
+        <div class="jhead-l">
+          <span class="seq-tag">第 2 笔</span>
+          <span class="ver-tag" style="border-color:#f43f5e;color:#f43f5e;">🔥 v6.0终极融合</span>
+          <span class="badge t2h">2h波段轨</span>
+          <strong class="green" style="font-size:15px;">做多 LONG</strong>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
+          
+        </div>
+        <div class="jhead-r">
+          <span class="mono">2026-12-29 11:59 → 2026-12-29 17:59（持仓 6小时）</span>
+          <span class="mono">价位：<strong>49129.7</strong> → <strong class="">48637.3</strong></span>
+          <span class="pnl-pill red">-0.522R (-43.32U)</span>
+        </div>
+      </div>
+      <div class="sltp-bar">
+        <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48054.6</strong> <span style="color:#94a3b8;">(距入场 2.19% ｜ 预设风险 83.05U)</span></div>
+        <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA52 = <strong>48790.6</strong></div>
+        <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>3795U</strong> (0.38x)</div>
+      </div>
+      <div class="jbody">
+        <div class="col-l">
+          <div class="col-title">📌 开仓逻辑 5 步拆解</div>
+          
+      <div class="step">
+        <div class="step-t">① 大级别方向背景（EMA52 顺势定调）</div>
+        <div class="step-b">
+          4h 收盘 <strong>49129.7</strong> > 4h EMA52 (<strong>48258.1</strong>)
+          
+          → 大级别确认为 <strong class="green">多头背景（只做多）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">② 位置质量检验（SMC 4h 区间 + 防追高 ATR）</div>
+        <div class="step-b">
+          4h 近20根高低区间 <strong>47616.2 ~ 50469.1</strong>，开仓价处于 <strong>53.1%（均衡区(中轴)）</strong>；
+          距离本周期 EMA52 (48800.6) 为 <strong>0.59 ATR</strong>（ATR=558.5）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">③ 破结构触发 &amp; 信号 K 线（缠论/ICT BOS + Brooks PA）</div>
+        <div class="step-b">
+          本周期已收盘 K 线（开 48943.7 / 高 49215.1 / 低 48669.9 / <strong>收 49129.7</strong>）
+          实体向上突破前有效摆动高点 <strong>48960</strong>（形成于 2026-12-28 21:59），
+          且信号 K 线为 <strong>同向阳线（有效）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">④ K 线动能确认（MACD 零轴与能量柱）</div>
+        <div class="step-b">
+          开仓时刻 DIF = <strong>-108.3</strong>，DEA = <strong>-156.54</strong>（金叉多头动能，位于零轴下方）；
+          MACD 能量柱由 <strong>39.78</strong> 变为 <strong>96.48</strong>（<strong>动能柱放大</strong>）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">⑤ 结构止损与以损定仓（风控算式）</div>
+        <div class="step-b">
+          取近 6 根结构极值 <strong>48150.9</strong>（2026-12-29 01:59）外加 0.2% 缓冲 → 止损设在 <strong>48054.6</strong>（止损幅 <strong>2.19%</strong>）。<br/>
+          当时净值 9957.97U × 单笔风险 1.5% = <strong>83.05U</strong> ÷ 2.19% = 开仓名义价值 <strong>3795U</strong>（0.0772 BTC，有效杠杆 <strong>0.38x</strong>）。
+        </div>
+      </div>
+    
+        </div>
+        <div class="col-r">
+          
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA52）</div>
+        <div class="step-b">
+          • <strong>出场时间与价格：</strong>2026-12-29 17:59 @ <strong>48637.3</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>6小时</strong>（3 根K线） ｜ 期间最高浮盈 <strong>+0.14R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.522R / -43.32U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48485.5 / 高 48845.8 / 低 48257.2 / 收 48637.3（EMA52=48790.6）<br/>
+          • <strong>为什么平仓：</strong>持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。</div>
+        </div>
+      </div>
+    
+          
+      <div class="box cmp-box">
+        <div class="box-t">⚖️ 同一时刻五版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="step-b">
+          • <strong>🚀 v3.0 高收益版：</strong>放行（满足大级别EMA52 + BOS破结构 + MACD同向）<br/>
+          • <strong>🛡️ v3.1 高胜率版：</strong>放行（距本周期EMA52仅 0.59 ATR ≤ 2.5 ATR）<br/>
+          • <strong>⚡ v4.0 四法融合：</strong>放行（4h位置 53.1% 合格 + Brooks同向K线 + MACD柱放大）<br/>• <strong>👑 v5.0 趋势锁利：</strong>放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）<br/>• <strong>🔥 v6.0 终极融合：</strong>放行（v5条件全过 + 终极三维动态仓位：K动0.65x × PA饱满0.9x × SMC扫流动性0.95x = 0.556x）
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </article>
+<article id="v50-closed-2h波段轨-202612291159" class="jcard" data-ver="v50" data-status="closed" data-seq="2" data-entryts="2026-12-29 11:59">
+      <div class="jhead">
+        <div class="jhead-l">
+          <span class="seq-tag">第 2 笔</span>
+          <span class="ver-tag" style="border-color:#a855f7;color:#a855f7;">👑 v5.0趋势锁利</span>
+          <span class="badge t2h">2h波段轨</span>
+          <strong class="green" style="font-size:15px;">做多 LONG</strong>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
+          
+        </div>
+        <div class="jhead-r">
+          <span class="mono">2026-12-29 11:59 → 2026-12-29 17:59（持仓 6小时）</span>
+          <span class="mono">价位：<strong>49129.7</strong> → <strong class="">48637.3</strong></span>
+          <span class="pnl-pill red">-0.522R (-77.76U)</span>
+        </div>
+      </div>
+      <div class="sltp-bar">
+        <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48054.6</strong> <span style="color:#94a3b8;">(距入场 2.19% ｜ 预设风险 149.07U)</span></div>
+        <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA52 = <strong>48790.6</strong></div>
+        <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>6812U</strong> (0.69x)</div>
+      </div>
+      <div class="jbody">
+        <div class="col-l">
+          <div class="col-title">📌 开仓逻辑 5 步拆解</div>
+          
+      <div class="step">
+        <div class="step-t">① 大级别方向背景（EMA52 顺势定调）</div>
+        <div class="step-b">
+          4h 收盘 <strong>49129.7</strong> > 4h EMA52 (<strong>48258.1</strong>)
+          
+          → 大级别确认为 <strong class="green">多头背景（只做多）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">② 位置质量检验（SMC 4h 区间 + 防追高 ATR）</div>
+        <div class="step-b">
+          4h 近20根高低区间 <strong>47616.2 ~ 50469.1</strong>，开仓价处于 <strong>53.1%（均衡区(中轴)）</strong>；
+          距离本周期 EMA52 (48800.6) 为 <strong>0.59 ATR</strong>（ATR=558.5）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">③ 破结构触发 &amp; 信号 K 线（缠论/ICT BOS + Brooks PA）</div>
+        <div class="step-b">
+          本周期已收盘 K 线（开 48943.7 / 高 49215.1 / 低 48669.9 / <strong>收 49129.7</strong>）
+          实体向上突破前有效摆动高点 <strong>48960</strong>（形成于 2026-12-28 21:59），
+          且信号 K 线为 <strong>同向阳线（有效）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">④ K 线动能确认（MACD 零轴与能量柱）</div>
+        <div class="step-b">
+          开仓时刻 DIF = <strong>-108.3</strong>，DEA = <strong>-156.54</strong>（金叉多头动能，位于零轴下方）；
+          MACD 能量柱由 <strong>39.78</strong> 变为 <strong>96.48</strong>（<strong>动能柱放大</strong>）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">⑤ 结构止损与以损定仓（风控算式）</div>
+        <div class="step-b">
+          取近 6 根结构极值 <strong>48150.9</strong>（2026-12-29 01:59）外加 0.2% 缓冲 → 止损设在 <strong>48054.6</strong>（止损幅 <strong>2.19%</strong>）。<br/>
+          当时净值 9938.09U × 单笔风险 1.5% = <strong>149.07U</strong> ÷ 2.19% = 开仓名义价值 <strong>6812U</strong>（0.1387 BTC，有效杠杆 <strong>0.69x</strong>）。
+        </div>
+      </div>
+    
+        </div>
+        <div class="col-r">
+          
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA52）</div>
+        <div class="step-b">
+          • <strong>出场时间与价格：</strong>2026-12-29 17:59 @ <strong>48637.3</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>6小时</strong>（3 根K线） ｜ 期间最高浮盈 <strong>+0.14R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.522R / -77.76U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48485.5 / 高 48845.8 / 低 48257.2 / 收 48637.3（EMA52=48790.6）<br/>
+          • <strong>为什么平仓：</strong>持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。</div>
+        </div>
+      </div>
+    
+          
+      <div class="box cmp-box">
+        <div class="box-t">⚖️ 同一时刻五版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="step-b">
+          • <strong>🚀 v3.0 高收益版：</strong>放行（满足大级别EMA52 + BOS破结构 + MACD同向）<br/>
+          • <strong>🛡️ v3.1 高胜率版：</strong>放行（距本周期EMA52仅 0.59 ATR ≤ 2.5 ATR）<br/>
+          • <strong>⚡ v4.0 四法融合：</strong>放行（4h位置 53.1% 合格 + Brooks同向K线 + MACD柱放大）<br/>• <strong>👑 v5.0 趋势锁利：</strong>放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）<br/>• <strong>🔥 v6.0 终极融合：</strong>放行（v5条件全过 + 终极三维动态仓位）
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </article>
+<article id="v63-closed-2h波段轨-202612291159" class="jcard" data-ver="v63" data-status="closed" data-seq="1" data-entryts="2026-12-29 11:59">
+      <div class="jhead">
+        <div class="jhead-l">
+          <span class="seq-tag">第 1 笔</span>
+          <span class="ver-tag" style="border-color:#f97316;color:#f97316;">🚀 v6.3双引擎版</span>
+          <span class="badge t2h">2h波段轨</span>
+          <strong class="green" style="font-size:15px;">做多 LONG</strong>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
+          
+        </div>
+        <div class="jhead-r">
+          <span class="mono">2026-12-29 11:59 → 2026-12-29 17:59（持仓 6小时）</span>
+          <span class="mono">价位：<strong>49129.7</strong> → <strong class="">48637.3</strong></span>
+          <span class="pnl-pill red">-0.522R (-50.31U)</span>
+        </div>
+      </div>
+      <div class="sltp-bar">
+        <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48054.6</strong> <span style="color:#94a3b8;">(距入场 2.19% ｜ 预设风险 96.45U)</span></div>
+        <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA52 = <strong>48790.6</strong></div>
+        <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>4408U</strong> (0.44x)</div>
+      </div>
+      <div class="jbody">
+        <div class="col-l">
+          <div class="col-title">📌 开仓逻辑 5 步拆解</div>
+          
+      <div class="step">
+        <div class="step-t">① 大级别方向背景（EMA52 顺势定调）</div>
+        <div class="step-b">
+          4h 收盘 <strong>49129.7</strong> > 4h EMA52 (<strong>48258.1</strong>)
+          
+          → 大级别确认为 <strong class="green">多头背景（只做多）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">② 位置质量检验（SMC 4h 区间 + 防追高 ATR）</div>
+        <div class="step-b">
+          4h 近20根高低区间 <strong>47616.2 ~ 50469.1</strong>，开仓价处于 <strong>53.1%（均衡区(中轴)）</strong>；
+          距离本周期 EMA52 (48800.6) 为 <strong>0.59 ATR</strong>（ATR=558.5）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">③ 破结构触发 &amp; 信号 K 线（缠论/ICT BOS + Brooks PA）</div>
+        <div class="step-b">
+          本周期已收盘 K 线（开 48943.7 / 高 49215.1 / 低 48669.9 / <strong>收 49129.7</strong>）
+          实体向上突破前有效摆动高点 <strong>48960</strong>（形成于 2026-12-28 21:59），
+          且信号 K 线为 <strong>同向阳线（有效）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">④ K 线动能确认（MACD 零轴与能量柱）</div>
+        <div class="step-b">
+          开仓时刻 DIF = <strong>-108.3</strong>，DEA = <strong>-156.54</strong>（金叉多头动能，位于零轴下方）；
+          MACD 能量柱由 <strong>39.78</strong> 变为 <strong>96.48</strong>（<strong>动能柱放大</strong>）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">⑤ 结构止损与以损定仓（风控算式）</div>
+        <div class="step-b">
+          取近 6 根结构极值 <strong>48150.9</strong>（2026-12-29 01:59）外加 0.2% 缓冲 → 止损设在 <strong>48054.6</strong>（止损幅 <strong>2.19%</strong>）。<br/>
+          当时净值 10000U × 单笔风险 1.5% = <strong>96.45U</strong> ÷ 2.19% = 开仓名义价值 <strong>4408U</strong>（0.0897 BTC，有效杠杆 <strong>0.44x</strong>）。
+        </div>
+      </div>
+    
+        </div>
+        <div class="col-r">
+          
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA52）</div>
+        <div class="step-b">
+          • <strong>出场时间与价格：</strong>2026-12-29 17:59 @ <strong>48637.3</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>6小时</strong>（3 根K线） ｜ 期间最高浮盈 <strong>+0.14R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.522R / -50.31U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48485.5 / 高 48845.8 / 低 48257.2 / 收 48637.3（EMA52=48790.6）<br/>
+          • <strong>为什么平仓：</strong>持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。</div>
+        </div>
+      </div>
+    
+          
+      <div class="box cmp-box">
+        <div class="box-t">⚖️ 同一时刻五版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="step-b">
+          • <strong>🚀 v3.0 高收益版：</strong>放行（满足大级别EMA52 + BOS破结构 + MACD同向）<br/>
+          • <strong>🛡️ v3.1 高胜率版：</strong>放行（距本周期EMA52仅 0.59 ATR ≤ 2.5 ATR）<br/>
+          • <strong>⚡ v4.0 四法融合：</strong>放行（4h位置 53.1% 合格 + Brooks同向K线 + MACD柱放大）<br/>• <strong>👑 v5.0 趋势锁利：</strong>放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）<br/>• <strong>🔥 v6.0 终极融合：</strong>放行（v5条件全过 + 终极三维动态仓位：K动0.65x × PA饱满0.9x × SMC扫流动性0.95x = 0.643x）
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </article>
+<article id="v62-closed-2h波段轨-202612291159" class="jcard" data-ver="v62" data-status="closed" data-seq="1" data-entryts="2026-12-29 11:59">
+      <div class="jhead">
+        <div class="jhead-l">
+          <span class="seq-tag">第 1 笔</span>
+          <span class="ver-tag" style="border-color:#10b981;color:#10b981;">🏆 v6.2机构流波</span>
+          <span class="badge t2h">2h波段轨</span>
+          <strong class="green" style="font-size:15px;">做多 LONG</strong>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
+          
+        </div>
+        <div class="jhead-r">
+          <span class="mono">2026-12-29 11:59 → 2026-12-29 17:59（持仓 6小时）</span>
+          <span class="mono">价位：<strong>49129.7</strong> → <strong class="">48637.3</strong></span>
+          <span class="pnl-pill red">-0.522R (-50.31U)</span>
+        </div>
+      </div>
+      <div class="sltp-bar">
+        <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48054.6</strong> <span style="color:#94a3b8;">(距入场 2.19% ｜ 预设风险 96.45U)</span></div>
+        <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA52 = <strong>48790.6</strong></div>
+        <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>4408U</strong> (0.44x)</div>
+      </div>
+      <div class="jbody">
+        <div class="col-l">
+          <div class="col-title">📌 开仓逻辑 5 步拆解</div>
+          
+      <div class="step">
+        <div class="step-t">① 大级别方向背景（EMA52 顺势定调）</div>
+        <div class="step-b">
+          4h 收盘 <strong>49129.7</strong> > 4h EMA52 (<strong>48258.1</strong>)
+          
+          → 大级别确认为 <strong class="green">多头背景（只做多）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">② 位置质量检验（SMC 4h 区间 + 防追高 ATR）</div>
+        <div class="step-b">
+          4h 近20根高低区间 <strong>47616.2 ~ 50469.1</strong>，开仓价处于 <strong>53.1%（均衡区(中轴)）</strong>；
+          距离本周期 EMA52 (48800.6) 为 <strong>0.59 ATR</strong>（ATR=558.5）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">③ 破结构触发 &amp; 信号 K 线（缠论/ICT BOS + Brooks PA）</div>
+        <div class="step-b">
+          本周期已收盘 K 线（开 48943.7 / 高 49215.1 / 低 48669.9 / <strong>收 49129.7</strong>）
+          实体向上突破前有效摆动高点 <strong>48960</strong>（形成于 2026-12-28 21:59），
+          且信号 K 线为 <strong>同向阳线（有效）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">④ K 线动能确认（MACD 零轴与能量柱）</div>
+        <div class="step-b">
+          开仓时刻 DIF = <strong>-108.3</strong>，DEA = <strong>-156.54</strong>（金叉多头动能，位于零轴下方）；
+          MACD 能量柱由 <strong>39.78</strong> 变为 <strong>96.48</strong>（<strong>动能柱放大</strong>）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">⑤ 结构止损与以损定仓（风控算式）</div>
+        <div class="step-b">
+          取近 6 根结构极值 <strong>48150.9</strong>（2026-12-29 01:59）外加 0.2% 缓冲 → 止损设在 <strong>48054.6</strong>（止损幅 <strong>2.19%</strong>）。<br/>
+          当时净值 10000U × 单笔风险 1.5% = <strong>96.45U</strong> ÷ 2.19% = 开仓名义价值 <strong>4408U</strong>（0.0897 BTC，有效杠杆 <strong>0.44x</strong>）。
+        </div>
+      </div>
+    
+        </div>
+        <div class="col-r">
+          
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA52）</div>
+        <div class="step-b">
+          • <strong>出场时间与价格：</strong>2026-12-29 17:59 @ <strong>48637.3</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>6小时</strong>（3 根K线） ｜ 期间最高浮盈 <strong>+0.14R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.522R / -50.31U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48485.5 / 高 48845.8 / 低 48257.2 / 收 48637.3（EMA52=48790.6）<br/>
+          • <strong>为什么平仓：</strong>持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。</div>
+        </div>
+      </div>
+    
+          
+      <div class="box cmp-box">
+        <div class="box-t">⚖️ 同一时刻五版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="step-b">
+          • <strong>🚀 v3.0 高收益版：</strong>放行（满足大级别EMA52 + BOS破结构 + MACD同向）<br/>
+          • <strong>🛡️ v3.1 高胜率版：</strong>放行（距本周期EMA52仅 0.59 ATR ≤ 2.5 ATR）<br/>
+          • <strong>⚡ v4.0 四法融合：</strong>放行（4h位置 53.1% 合格 + Brooks同向K线 + MACD柱放大）<br/>• <strong>👑 v5.0 趋势锁利：</strong>放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）<br/>• <strong>🔥 v6.0 终极融合：</strong>放行（v5条件全过 + 终极三维动态仓位：K动0.65x × PA饱满0.9x × SMC扫流动性0.95x = 0.643x）
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </article>
+<article id="v61-closed-2h波段轨-202612291159" class="jcard" data-ver="v61" data-status="closed" data-seq="1" data-entryts="2026-12-29 11:59">
+      <div class="jhead">
+        <div class="jhead-l">
+          <span class="seq-tag">第 1 笔</span>
+          <span class="ver-tag" style="border-color:#06b6d4;color:#06b6d4;">💎 v6.1趋势进化</span>
+          <span class="badge t2h">2h波段轨</span>
+          <strong class="green" style="font-size:15px;">做多 LONG</strong>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
+          
+        </div>
+        <div class="jhead-r">
+          <span class="mono">2026-12-29 11:59 → 2026-12-29 17:59（持仓 6小时）</span>
+          <span class="mono">价位：<strong>49129.7</strong> → <strong class="">48637.3</strong></span>
+          <span class="pnl-pill red">-0.522R (-43.51U)</span>
+        </div>
+      </div>
+      <div class="sltp-bar">
+        <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48054.6</strong> <span style="color:#94a3b8;">(距入场 2.19% ｜ 预设风险 83.4U)</span></div>
+        <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA52 = <strong>48790.6</strong></div>
+        <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>3811U</strong> (0.38x)</div>
+      </div>
+      <div class="jbody">
+        <div class="col-l">
+          <div class="col-title">📌 开仓逻辑 5 步拆解</div>
+          
+      <div class="step">
+        <div class="step-t">① 大级别方向背景（EMA52 顺势定调）</div>
+        <div class="step-b">
+          4h 收盘 <strong>49129.7</strong> > 4h EMA52 (<strong>48258.1</strong>)
+          
+          → 大级别确认为 <strong class="green">多头背景（只做多）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">② 位置质量检验（SMC 4h 区间 + 防追高 ATR）</div>
+        <div class="step-b">
+          4h 近20根高低区间 <strong>47616.2 ~ 50469.1</strong>，开仓价处于 <strong>53.1%（均衡区(中轴)）</strong>；
+          距离本周期 EMA52 (48800.6) 为 <strong>0.59 ATR</strong>（ATR=558.5）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">③ 破结构触发 &amp; 信号 K 线（缠论/ICT BOS + Brooks PA）</div>
+        <div class="step-b">
+          本周期已收盘 K 线（开 48943.7 / 高 49215.1 / 低 48669.9 / <strong>收 49129.7</strong>）
+          实体向上突破前有效摆动高点 <strong>48960</strong>（形成于 2026-12-28 21:59），
+          且信号 K 线为 <strong>同向阳线（有效）</strong>。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">④ K 线动能确认（MACD 零轴与能量柱）</div>
+        <div class="step-b">
+          开仓时刻 DIF = <strong>-108.3</strong>，DEA = <strong>-156.54</strong>（金叉多头动能，位于零轴下方）；
+          MACD 能量柱由 <strong>39.78</strong> 变为 <strong>96.48</strong>（<strong>动能柱放大</strong>）。
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-t">⑤ 结构止损与以损定仓（风控算式）</div>
+        <div class="step-b">
+          取近 6 根结构极值 <strong>48150.9</strong>（2026-12-29 01:59）外加 0.2% 缓冲 → 止损设在 <strong>48054.6</strong>（止损幅 <strong>2.19%</strong>）。<br/>
+          当时净值 10000U × 单笔风险 1.5% = <strong>83.4U</strong> ÷ 2.19% = 开仓名义价值 <strong>3811U</strong>（0.0776 BTC，有效杠杆 <strong>0.38x</strong>）。
+        </div>
+      </div>
+    
+        </div>
+        <div class="col-r">
+          
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA52）</div>
+        <div class="step-b">
+          • <strong>出场时间与价格：</strong>2026-12-29 17:59 @ <strong>48637.3</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>6小时</strong>（3 根K线） ｜ 期间最高浮盈 <strong>+0.14R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.522R / -43.51U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48485.5 / 高 48845.8 / 低 48257.2 / 收 48637.3（EMA52=48790.6）<br/>
+          • <strong>为什么平仓：</strong>持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。</div>
+        </div>
+      </div>
+    
+          
+      <div class="box cmp-box">
+        <div class="box-t">⚖️ 同一时刻五版本横向对照（为什么有的开、有的过滤？）</div>
+        <div class="step-b">
+          • <strong>🚀 v3.0 高收益版：</strong>放行（满足大级别EMA52 + BOS破结构 + MACD同向）<br/>
+          • <strong>🛡️ v3.1 高胜率版：</strong>放行（距本周期EMA52仅 0.59 ATR ≤ 2.5 ATR）<br/>
+          • <strong>⚡ v4.0 四法融合：</strong>放行（4h位置 53.1% 合格 + Brooks同向K线 + MACD柱放大）<br/>• <strong>👑 v5.0 趋势锁利：</strong>放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）<br/>• <strong>🔥 v6.0 终极融合：</strong>放行（v5条件全过 + 终极三维动态仓位：K动0.65x × PA饱满0.9x × SMC扫流动性0.95x = 0.556x）
+        </div>
+      </div>
+    
+        </div>
+      </div>
+    </article>
+<article id="v40-closed-30m短轨-202612290759" class="jcard" data-ver="v40" data-status="closed" data-seq="7" data-entryts="2026-12-29 07:59">
       <div class="jhead">
         <div class="jhead-l">
           <span class="seq-tag">第 7 笔</span>
           <span class="ver-tag" style="border-color:#eab308;color:#eab308;">⚡ v4.0四法融合</span>
           <span class="badge t30">30m短轨</span>
           <strong class="green" style="font-size:15px;">做多 LONG</strong>
-          <span class="st-tag st-open">🟢 持仓中</span>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
           
         </div>
         <div class="jhead-r">
-          <span class="mono">2026-12-29 07:59 → 持仓中（持仓 3小时58分钟）</span>
-          <span class="mono">价位：<strong>49024.3</strong> → <strong class="js-live-px">49119.72</strong></span>
-          <span class="pnl-pill js-live-pill green">+0.04R (+4.07U)</span>
+          <span class="mono">2026-12-29 07:59 → 2026-12-29 15:29（持仓 7小时30分钟）</span>
+          <span class="mono">价位：<strong>49024.3</strong> → <strong class="">48842.3</strong></span>
+          <span class="pnl-pill red">-0.406R (-38.16U)</span>
         </div>
       </div>
       <div class="sltp-bar">
         <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48406.7</strong> <span style="color:#94a3b8;">(距入场 1.26% ｜ 预设风险 94.1U)</span></div>
         <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
-        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>30m短轨 EMA60 = <strong>48815</strong> <span style="color:#94a3b8;">(随K线上移中)</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA60 = <strong>48850.7</strong></div>
         <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>7469U</strong> (0.71x)</div>
       </div>
       <div class="jbody">
@@ -151,14 +703,15 @@
         </div>
         <div class="col-r">
           
-      <div class="box live-box">
-        <div class="box-t">🟢 当前持仓演变与下一步平仓条件</div>
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA60）</div>
         <div class="step-b">
-          • <strong>最新实时价：</strong><span class="js-live-px">49119.72</span> ｜ <strong>当前浮盈：</strong><span class="js-live-pnl green"><strong>+4.07U (+0.04R)</strong></span><br/>
-          • <strong>持仓时长：</strong>已持仓 <strong>3小时58分钟</strong>（7 根K线） ｜ 期间最高浮盈曾达 <strong>+0.43R</strong><br/>
-          
-          • <strong>最新动态跟踪线：</strong>本周期 EMA60 = <strong>48815</strong>（尚在成本区附近，继续用原结构止损兜底）<br/>
-          • <strong>平仓触发条件：</strong>收盘跌破 30m短轨 EMA60 (48815) 或盘中触及止损 48406.7
+          • <strong>出场时间与价格：</strong>2026-12-29 15:29 @ <strong>48842.3</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>7小时30分钟</strong>（15 根K线） ｜ 期间最高浮盈 <strong>+0.43R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.406R / -38.16U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48914.2 / 高 48953.1 / 低 48822.3 / 收 48842.3（EMA60=48850.7）<br/>
+          • <strong>为什么平仓：</strong>持仓满 15 根K线后，收盘价 48842.3 跌破本周期跟踪线 EMA60 (48850.7)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.43R），但 EMA60 提前止损离场，比硬扛到原止损 48406.7 少亏了约 0.71R。</div>
         </div>
       </div>
     
