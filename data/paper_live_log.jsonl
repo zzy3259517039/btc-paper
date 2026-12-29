@@ -111,3 +111,5 @@
 {"bjt":"2026-12-28 10:21","type":"SCAN","scanCount":57,"livePrice":48659.05,"v40Eq":10455.67,"v50Eq":9938.09,"v60Eq":9957.97,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":4}
 {"bjt":"2026-12-28 18:16","type":"SCAN","scanCount":58,"livePrice":48298.55,"v40Eq":10455.67,"v50Eq":9938.09,"v60Eq":9957.97,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":0}
 {"bjt":"2026-12-29 05:04","type":"SCAN","scanCount":59,"livePrice":48682.67,"v40Eq":10455.67,"v50Eq":9938.09,"v60Eq":9957.97,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":0}
+{"bjt":"2026-12-29 11:57","acc":"v4.0","type":"OPEN","track":"30m短轨","dir":"LONG","entry":49024.35,"stop":48406.7,"notionalUsd":7469,"effLev":0.71,"barClose":"2026-12-29 07:59"}
+{"bjt":"2026-12-29 11:57","type":"SCAN","scanCount":60,"livePrice":49119.72,"v40Eq":10459.74,"v50Eq":9938.09,"v60Eq":9957.97,"v61Eq":10000,"v62Eq":10000,"v63Eq":10000,"actions":1}
