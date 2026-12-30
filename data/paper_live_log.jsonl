@@ -138,3 +138,13 @@
 {"bjt":"2026-12-30 11:30","acc":"v4.0","type":"CLOSE","track":"30m短轨","dir":"SHORT","exitPx":48412.8,"totalNetR":-0.289,"pnlUsd":-26.91,"reason":"TRAIL_EMA60","barClose":"2026-12-30 10:29"}
 {"bjt":"2026-12-30 11:30","type":"SCAN","scanCount":66,"livePrice":48222.6,"v40Eq":10308.78,"v50Eq":9860.33,"v60Eq":9914.65,"v61Eq":9956.49,"v62Eq":9949.69,"v63Eq":9949.69,"v64Eq":10000,"v77Eq":10000,"actions":1}
 {"bjt":"2026-12-30 16:35","type":"SCAN","scanCount":67,"livePrice":48666,"v40Eq":10308.78,"v50Eq":9860.33,"v60Eq":9914.65,"v61Eq":9956.49,"v62Eq":9949.69,"v63Eq":9949.69,"v64Eq":10000,"v77Eq":10000,"actions":0}
+{"bjt":"2026-12-31 00:56","acc":"v4.0","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":10475,"effLev":1.02,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","acc":"v4.0","type":"OPEN","track":"30m短轨","dir":"LONG","entry":48982.01,"stop":48468,"notionalUsd":8842,"effLev":0.86,"barClose":"2026-12-30 22:29"}
+{"bjt":"2026-12-31 00:56","acc":"v5.0","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":10019,"effLev":1.02,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","acc":"v6.0","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":8614,"effLev":0.87,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","acc":"v6.1","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":8650,"effLev":0.87,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","acc":"v6.2","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":8280,"effLev":0.83,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","acc":"v6.3","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":8280,"effLev":0.83,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","acc":"v6.4","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":8322,"effLev":0.83,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","acc":"v7.7","type":"OPEN","track":"1h主轨","dir":"LONG","entry":49120.73,"stop":48395.6,"notionalUsd":10785,"effLev":1.08,"barClose":"2026-12-30 22:59"}
+{"bjt":"2026-12-31 00:56","type":"SCAN","scanCount":68,"livePrice":48693.04,"v40Eq":10138.48,"v50Eq":9759.13,"v60Eq":9827.64,"v61Eq":9869.12,"v62Eq":9866.06,"v63Eq":9866.06,"v64Eq":9915.94,"v77Eq":9891.07,"actions":9}
