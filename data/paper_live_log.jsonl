@@ -137,3 +137,4 @@
 {"bjt":"2026-12-30 11:30","type":"UPGRADE_V71_TO_V77_ACCOUNT","livePrice":48222.6,"joinedAt":"2026-12-30 11:30","initialEquity":10000}
 {"bjt":"2026-12-30 11:30","acc":"v4.0","type":"CLOSE","track":"30m短轨","dir":"SHORT","exitPx":48412.8,"totalNetR":-0.289,"pnlUsd":-26.91,"reason":"TRAIL_EMA60","barClose":"2026-12-30 10:29"}
 {"bjt":"2026-12-30 11:30","type":"SCAN","scanCount":66,"livePrice":48222.6,"v40Eq":10308.78,"v50Eq":9860.33,"v60Eq":9914.65,"v61Eq":9956.49,"v62Eq":9949.69,"v63Eq":9949.69,"v64Eq":10000,"v77Eq":10000,"actions":1}
+{"bjt":"2026-12-30 16:35","type":"SCAN","scanCount":67,"livePrice":48666,"v40Eq":10308.78,"v50Eq":9860.33,"v60Eq":9914.65,"v61Eq":9956.49,"v62Eq":9949.69,"v63Eq":9949.69,"v64Eq":10000,"v77Eq":10000,"actions":0}
