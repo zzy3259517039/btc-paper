@@ -5,132 +5,129 @@
   "endTime": 1800470860888,
   "endTimeStr": "2027-01-21 02:47",
   "riskProfile": "推荐进阶三轨 (2h 1.5% / 1h 1.5% / 30m 0.9%，并发极值 3.9% ≤ 5%)",
-  "scanCount": 68,
-  "lastScanTime": 1798649785603,
-  "lastScanStr": "2026-12-31 00:56",
-  "livePrice": 48693.04,
+  "scanCount": 69,
+  "lastScanTime": 1798670647197,
+  "lastScanStr": "2026-12-31 06:44",
+  "livePrice": 49811.61,
   "marketSnapshot": {
     "d1Bias": "空头 (<EMA52)",
     "d1Ema52": 55125.3,
     "h4Bias": "多头 (>EMA52)",
-    "h4Ema52": 48303.8,
+    "h4Ema52": 48308.1,
     "h1Bias": "多头 (>EMA52)",
-    "h1Ema52": 48598,
-    "m30Ema52": 48580.2,
-    "lastClosed30m": "2026-12-31 00:29"
+    "h1Ema52": 48578.6,
+    "m30Ema52": 48594.2,
+    "lastClosed30m": "2026-12-31 06:29"
   },
   "summary": {
     "v40": {
-      "realizedEquity": 10308.78,
-      "floatingUsd": -170.3,
-      "totalEquity": 10138.48,
-      "returnPct": 1.38,
-      "closedCount": 9,
+      "realizedEquity": 10034.5,
+      "floatingUsd": 9.92,
+      "totalEquity": 10044.42,
+      "returnPct": 0.44,
+      "closedCount": 11,
       "wins": 4,
-      "losses": 5,
-      "winRate": 44.4,
+      "losses": 7,
+      "winRate": 36.4,
       "openPositions": [
-        {
-          "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 1,
-          "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
-          "stopPct": 1.48,
-          "riskUsd": 154.63,
-          "notionalUsd": 10475,
-          "btcQty": 0.2133,
-          "effLev": 1.02,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
-          "reason": "1h主轨顺势BOS破高 48995 + 四法PD/K柱",
-          "entryLogic": {
-            "h4Close": 48673.8,
-            "h4Ema52": 48280.7,
-            "h1Close": null,
-            "h1Ema52": null,
-            "h4High": 50419.3,
-            "h4Low": 47676.3,
-            "pdPct": 52.7,
-            "pdZone": "均衡区(中轴)",
-            "swingPx": 48995,
-            "swingTimeStr": "2026-12-30 17:59",
-            "barOpen": 48811,
-            "barClose": 49120.7,
-            "barHigh": 49250,
-            "barLow": 48602.9,
-            "brooksSameDir": true,
-            "ema24": 48548.7,
-            "ema52": 48586.5,
-            "ema60": 48609.8,
-            "atr": 366.1,
-            "distAtr": 1.46,
-            "dif": 129.65,
-            "dea": 42.99,
-            "macd": 173.31,
-            "prevMacd": 146.07,
-            "macdExpanding": true,
-            "stopExtreme": 48468.3,
-            "stopBarTimeStr": "2026-12-30 15:59",
-            "stopLookback": 8,
-            "stopBufPct": 0.15,
-            "trailRule": "1h主 EMA60",
-            "accEquityAtEntry": 10308.78,
-            "riskPct": 1.5,
-            "riskUsd": 154.63,
-            "stopPct": 1.48,
-            "notionalUsd": 10475,
-            "effLev": 1.02,
-            "crossCompare": {
-              "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
-              "v31": "放行（距本周期EMA52仅 1.46 ATR ≤ 2.5 ATR）",
-              "v40": "放行（4h位置 52.7% 合格 + Brooks同向K线 + MACD柱放大）",
-              "v50": "放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）",
-              "v60": "放行（v5条件全过 + 终极三维动态仓位）",
-              "v61": "放行（v6全过 + 防追高 1.46ATR≤3.5 + ≥1.2R小转大急刹保护）",
-              "v62": "放行（v6.1全过 + 工作日流动性确认 + CTA逆波动率缩放）"
-            },
-            "v6Meta": null
-          },
-          "liveTrail": {
-            "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -105.8
-        },
         {
           "track": "30m短轨",
           "riskWeight": 0.6,
           "v6Mult": 1,
           "dir": "LONG",
-          "entry": 48982,
-          "stop": 48468,
-          "initRisk": 514.0012300000017,
-          "stopPct": 1.05,
-          "riskUsd": 92.78,
-          "notionalUsd": 8842,
-          "btcQty": 0.1805,
-          "effLev": 0.86,
-          "entryTime": 1798640999999,
-          "entryTimeStr": "2026-12-30 22:29",
-          "barsHeld": 4,
-          "maxFavR": 0.52,
+          "entry": 49582.1,
+          "stop": 48125.8,
+          "initRisk": 1456.3171350000048,
+          "stopPct": 2.94,
+          "riskUsd": 90.31,
+          "notionalUsd": 3075,
+          "btcQty": 0.062,
+          "effLev": 0.31,
+          "entryTime": 1798669799999,
+          "entryTimeStr": "2026-12-31 06:29",
+          "barsHeld": 0,
+          "maxFavR": 0,
           "partialTaken": false,
           "partialPx": 0,
           "partialRealizedUsd": 0,
           "pyramided": false,
+          "reason": "30m短轨顺势BOS破高 49249.99 + 四法PD/K柱",
+          "entryLogic": {
+            "h4Close": 48417.2,
+            "h4Ema52": 48308.1,
+            "h1Close": 48871.8,
+            "h1Ema52": 48578.6,
+            "h4High": 50419.3,
+            "h4Low": 47676.3,
+            "pdPct": 69.5,
+            "pdZone": "溢价区(偏高)",
+            "swingPx": 49250,
+            "swingTimeStr": "2026-12-30 22:59",
+            "barOpen": 48871.8,
+            "barClose": 49582.1,
+            "barHigh": 49999,
+            "barLow": 48805.1,
+            "brooksSameDir": true,
+            "ema24": 48671.2,
+            "ema52": 48594.2,
+            "ema60": 48586.3,
+            "atr": 341.1,
+            "distAtr": 2.9,
+            "dif": 70.43,
+            "dea": 9.41,
+            "macd": 122.04,
+            "prevMacd": -8.92,
+            "macdExpanding": true,
+            "stopExtreme": 48198.1,
+            "stopBarTimeStr": "2026-12-31 02:29",
+            "stopLookback": 8,
+            "stopBufPct": 0.15,
+            "trailRule": "30m EMA60",
+            "accEquityAtEntry": 10034.5,
+            "riskPct": 0.9,
+            "riskUsd": 90.31,
+            "stopPct": 2.94,
+            "notionalUsd": 3075,
+            "effLev": 0.31,
+            "crossCompare": {
+              "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
+              "v31": "拦截（距本周期EMA52达 2.9 ATR > 2.5 ATR，触发防追高）",
+              "v40": "放行（4h位置 69.5% 合格 + Brooks同向K线 + MACD柱放大）",
+              "v50": "拦截（30m短轨逆日线1d EMA52主趋势）",
+              "v60": "拦截（30m短轨逆日线1d EMA52主趋势）",
+              "v61": "拦截（30m短轨逆日线1d EMA52主趋势）",
+              "v62": "拦截（30m短轨逆日线1d EMA52主趋势）"
+            },
+            "v6Meta": null
+          },
+          "liveTrail": {
+            "trailLineName": "EMA60",
+            "trailLineVal": 48586.3,
+            "lockedProfit": false,
+            "triggerDesc": "收盘跌破 30m短轨 EMA60 (48586.3) 或盘中触及止损 48125.8"
+          },
+          "livePrice": 49811.61,
+          "unrealizedR": 0.11,
+          "unrealizedUsd": 9.92
+        }
+      ],
+      "trades": [
+        {
+          "track": "30m短轨",
+          "dir": "LONG",
+          "entryTimeStr": "2026-12-30 22:29",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 48982,
+          "stopPrice": 48468,
+          "exitPrice": 48468,
+          "stopPct": 1.05,
+          "notionalUsd": 8842,
+          "btcQty": 0.1805,
+          "effLev": 0.86,
+          "riskUsd": 92.78,
+          "netR": -1.133,
+          "pnlUsd": -105.09,
+          "exitReason": "STOP_LOSS",
           "reason": "30m短轨顺势BOS破高 48961.49 + 四法PD/K柱",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -180,18 +177,105 @@
             },
             "v6Meta": null
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48701.4,
+            "exitBarHigh": 48712.9,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48572.3,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 30m短轨 EMA60 (48572.3) 或盘中触及止损 48468"
+            "trailLineVal": 48574.8,
+            "barsHeld": 7,
+            "maxFavR": 0.52,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48468，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.52R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
+        },
+        {
+          "track": "1h主轨",
+          "dir": "LONG",
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
+          "stopPct": 1.48,
+          "notionalUsd": 10475,
+          "btcQty": 0.2133,
+          "effLev": 1.02,
+          "riskUsd": 154.63,
+          "netR": -1.094,
+          "pnlUsd": -169.19,
+          "exitReason": "STOP_LOSS",
+          "reason": "1h主轨顺势BOS破高 48995 + 四法PD/K柱",
+          "entryLogic": {
+            "h4Close": 48673.8,
+            "h4Ema52": 48280.7,
+            "h1Close": null,
+            "h1Ema52": null,
+            "h4High": 50419.3,
+            "h4Low": 47676.3,
+            "pdPct": 52.7,
+            "pdZone": "均衡区(中轴)",
+            "swingPx": 48995,
+            "swingTimeStr": "2026-12-30 17:59",
+            "barOpen": 48811,
+            "barClose": 49120.7,
+            "barHigh": 49250,
+            "barLow": 48602.9,
+            "brooksSameDir": true,
+            "ema24": 48548.7,
+            "ema52": 48586.5,
+            "ema60": 48609.8,
+            "atr": 366.1,
+            "distAtr": 1.46,
+            "dif": 129.65,
+            "dea": 42.99,
+            "macd": 173.31,
+            "prevMacd": 146.07,
+            "macdExpanding": true,
+            "stopExtreme": 48468.3,
+            "stopBarTimeStr": "2026-12-30 15:59",
+            "stopLookback": 8,
+            "stopBufPct": 0.15,
+            "trailRule": "1h主 EMA60",
+            "accEquityAtEntry": 10308.78,
+            "riskPct": 1.5,
+            "riskUsd": 154.63,
+            "stopPct": 1.48,
+            "notionalUsd": 10475,
+            "effLev": 1.02,
+            "crossCompare": {
+              "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
+              "v31": "放行（距本周期EMA52仅 1.46 ATR ≤ 2.5 ATR）",
+              "v40": "放行（4h位置 52.7% 合格 + Brooks同向K线 + MACD柱放大）",
+              "v50": "放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）",
+              "v60": "放行（v5条件全过 + 终极三维动态仓位）",
+              "v61": "放行（v6全过 + 防追高 1.46ATR≤3.5 + ≥1.2R小转大急刹保护）",
+              "v62": "放行（v6.1全过 + 工作日流动性确认 + CTA逆波动率缩放）"
+            },
+            "v6Meta": null
           },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.7,
-          "unrealizedUsd": -64.5
-        }
-      ],
-      "trades": [
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
+            "trailLineName": "EMA60",
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
+        },
         {
           "track": "30m短轨",
           "dir": "SHORT",
@@ -912,36 +996,32 @@
       ]
     },
     "v50": {
-      "realizedEquity": 9860.33,
-      "floatingUsd": -101.2,
-      "totalEquity": 9759.13,
-      "returnPct": -2.41,
-      "closedCount": 2,
+      "realizedEquity": 9698.51,
+      "floatingUsd": 0,
+      "totalEquity": 9698.51,
+      "returnPct": -3.01,
+      "closedCount": 3,
       "wins": 0,
-      "losses": 2,
+      "losses": 3,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 1,
           "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
           "stopPct": 1.48,
-          "riskUsd": 147.9,
           "notionalUsd": 10019,
           "btcQty": 0.204,
           "effLev": 1.02,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 147.9,
+          "netR": -1.094,
+          "pnlUsd": -161.82,
+          "exitReason": "STOP_LOSS",
           "reason": "1h主轨顺势BOS破高 48995 + v5趋势排列+锁利",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -991,18 +1071,23 @@
             },
             "v6Meta": null
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -101.2
-        }
-      ],
-      "trades": [
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
+        },
         {
           "track": "2h波段轨",
           "dir": "LONG",
@@ -1168,36 +1253,32 @@
       ]
     },
     "v60": {
-      "realizedEquity": 9914.65,
-      "floatingUsd": -87.01,
-      "totalEquity": 9827.64,
-      "returnPct": -1.72,
-      "closedCount": 2,
+      "realizedEquity": 9775.52,
+      "floatingUsd": 0,
+      "totalEquity": 9775.52,
+      "returnPct": -2.24,
+      "closedCount": 3,
       "wins": 0,
-      "losses": 2,
+      "losses": 3,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 0.855,
           "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
           "stopPct": 1.48,
-          "riskUsd": 127.16,
           "notionalUsd": 8614,
           "btcQty": 0.1754,
           "effLev": 0.87,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 127.16,
+          "netR": -1.094,
+          "pnlUsd": -139.13,
+          "exitReason": "STOP_LOSS",
           "reason": "1h主轨顺势BOS破高 48995 + v6融合(0.855x: K动1·PA0.9·SMC0.95)",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -1258,18 +1339,23 @@
               "v6Mult": 0.855
             }
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -87.01
-        }
-      ],
-      "trades": [
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
+        },
         {
           "track": "2h波段轨",
           "dir": "LONG",
@@ -1454,36 +1540,32 @@
       ]
     },
     "v61": {
-      "realizedEquity": 9956.49,
-      "floatingUsd": -87.37,
-      "totalEquity": 9869.12,
-      "returnPct": -1.31,
-      "closedCount": 1,
+      "realizedEquity": 9816.78,
+      "floatingUsd": 0,
+      "totalEquity": 9816.78,
+      "returnPct": -1.83,
+      "closedCount": 2,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 0.855,
           "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
           "stopPct": 1.48,
-          "riskUsd": 127.69,
           "notionalUsd": 8650,
           "btcQty": 0.1761,
           "effLev": 0.87,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 127.69,
+          "netR": -1.094,
+          "pnlUsd": -139.71,
+          "exitReason": "STOP_LOSS",
           "reason": "1h主轨顺势BOS破高 48995 + v6.1进化(0.855x + 防追高≤3.5ATR + 小转大保护)",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -1544,18 +1626,23 @@
               "v6Mult": 0.855
             }
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -87.37
-        }
-      ],
-      "trades": [
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
+        },
         {
           "track": "2h波段轨",
           "dir": "LONG",
@@ -1651,36 +1738,32 @@
       ]
     },
     "v62": {
-      "realizedEquity": 9949.69,
-      "floatingUsd": -83.63,
-      "totalEquity": 9866.06,
-      "returnPct": -1.34,
-      "closedCount": 1,
+      "realizedEquity": 9815.95,
+      "floatingUsd": 0,
+      "totalEquity": 9815.95,
+      "returnPct": -1.84,
+      "closedCount": 2,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 0.819,
           "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
           "stopPct": 1.48,
-          "riskUsd": 122.23,
           "notionalUsd": 8280,
           "btcQty": 0.1686,
           "effLev": 0.83,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 122.23,
+          "netR": -1.094,
+          "pnlUsd": -133.74,
+          "exitReason": "STOP_LOSS",
           "reason": "1h主轨顺势BOS破高 48995 + v6.2机构版(0.855x×逆波动0.958x=0.819x + 工作日过滤)",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -1741,18 +1824,23 @@
               "v6Mult": 0.819
             }
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -83.63
-        }
-      ],
-      "trades": [
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
+        },
         {
           "track": "2h波段轨",
           "dir": "LONG",
@@ -1848,36 +1936,32 @@
       ]
     },
     "v63": {
-      "realizedEquity": 9949.69,
-      "floatingUsd": -83.63,
-      "totalEquity": 9866.06,
-      "returnPct": -1.34,
-      "closedCount": 1,
+      "realizedEquity": 9815.95,
+      "floatingUsd": 0,
+      "totalEquity": 9815.95,
+      "returnPct": -1.84,
+      "closedCount": 2,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 0.819,
           "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
           "stopPct": 1.48,
-          "riskUsd": 122.23,
           "notionalUsd": 8280,
           "btcQty": 0.1686,
           "effLev": 0.83,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 122.23,
+          "netR": -1.094,
+          "pnlUsd": -133.74,
+          "exitReason": "STOP_LOSS",
           "reason": "1h主轨顺势BOS破高 48995 + v6.3趋势引擎(0.855x×逆波动0.958x=0.819x + 工作日)",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -1938,18 +2022,23 @@
               "v6Mult": 0.819
             }
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -83.63
-        }
-      ],
-      "trades": [
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
+        },
         {
           "track": "2h波段轨",
           "dir": "LONG",
@@ -2045,36 +2134,32 @@
       ]
     },
     "v64": {
-      "realizedEquity": 10000,
-      "floatingUsd": -84.06,
-      "totalEquity": 9915.94,
-      "returnPct": -0.84,
-      "closedCount": 0,
+      "realizedEquity": 9865.59,
+      "floatingUsd": 0,
+      "totalEquity": 9865.59,
+      "returnPct": -1.34,
+      "closedCount": 1,
       "wins": 0,
-      "losses": 0,
+      "losses": 1,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 0.819,
           "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
           "stopPct": 1.48,
-          "riskUsd": 122.85,
           "notionalUsd": 8322,
           "btcQty": 0.1694,
           "effLev": 0.83,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 122.85,
+          "netR": -1.094,
+          "pnlUsd": -134.41,
+          "exitReason": "STOP_LOSS",
           "reason": "1h主轨顺势BOS破高 48995 + v6.4精控版(0.855x×逆波动0.958x=0.819x + 工作日 + 止损≤2.5%)",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -2135,50 +2220,52 @@
               "v6Mult": 0.819
             }
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -84.06
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
         }
-      ],
-      "trades": []
+      ]
     },
     "v77": {
-      "realizedEquity": 10000,
-      "floatingUsd": -108.93,
-      "totalEquity": 9891.07,
-      "returnPct": -1.09,
-      "closedCount": 0,
+      "realizedEquity": 9825.8,
+      "floatingUsd": 0,
+      "totalEquity": 9825.8,
+      "returnPct": -1.74,
+      "closedCount": 1,
       "wins": 0,
-      "losses": 0,
+      "losses": 1,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "1h主轨",
-          "riskWeight": 1,
-          "v6Mult": 1.098,
           "dir": "LONG",
-          "entry": 49120.7,
-          "stop": 48395.6,
-          "initRisk": 725.1024949999992,
+          "entryTimeStr": "2026-12-30 22:59",
+          "exitTimeStr": "2026-12-31 01:59",
+          "entryPrice": 49120.7,
+          "stopPrice": 48395.6,
+          "exitPrice": 48395.6,
           "stopPct": 1.48,
-          "riskUsd": 159.21,
           "notionalUsd": 10785,
           "btcQty": 0.2196,
           "effLev": 1.08,
-          "entryTime": 1798642799999,
-          "entryTimeStr": "2026-12-30 22:59",
-          "barsHeld": 1,
-          "maxFavR": 0.08,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 159.21,
+          "netR": -1.094,
+          "pnlUsd": -174.2,
+          "exitReason": "STOP_LOSS",
           "reason": "1h主轨顺势BOS破高 48995 + v7.7机构旗舰(Park逆波0.958x·量能1.2x·综合1.098x · Mon-Thu · 止损≤2.5%)",
           "entryLogic": {
             "h4Close": 48673.8,
@@ -2239,165 +2326,95 @@
               "v6Mult": 1.098
             }
           },
-          "liveTrail": {
+          "exitLogic": {
+            "exitBarOpen": 48689,
+            "exitBarHigh": 48759.6,
+            "exitBarLow": 48362,
+            "exitBarClose": 48415.2,
             "trailLineName": "EMA60",
-            "trailLineVal": 48619.1,
-            "lockedProfit": false,
-            "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-          },
-          "livePrice": 48693.04,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -108.93
+            "trailLineVal": 48614.6,
+            "barsHeld": 3,
+            "maxFavR": 0.08,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+            "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+          }
         }
-      ],
-      "trades": []
+      ]
     }
   },
   "v40": {
     "startEquity": 10000,
-    "equity": 10308.78,
+    "equity": 10034.5,
     "positions": {
       "2h波段轨": null,
-      "1h主轨": {
-        "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 1,
-        "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
-        "stopPct": 1.48,
-        "riskUsd": 154.63,
-        "notionalUsd": 10475,
-        "btcQty": 0.2133,
-        "effLev": 1.02,
-        "entryTime": 1798642799999,
-        "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
-        "reason": "1h主轨顺势BOS破高 48995 + 四法PD/K柱",
-        "entryLogic": {
-          "h4Close": 48673.8,
-          "h4Ema52": 48280.7,
-          "h1Close": null,
-          "h1Ema52": null,
-          "h4High": 50419.3,
-          "h4Low": 47676.3,
-          "pdPct": 52.7,
-          "pdZone": "均衡区(中轴)",
-          "swingPx": 48995,
-          "swingTimeStr": "2026-12-30 17:59",
-          "barOpen": 48811,
-          "barClose": 49120.7,
-          "barHigh": 49250,
-          "barLow": 48602.9,
-          "brooksSameDir": true,
-          "ema24": 48548.7,
-          "ema52": 48586.5,
-          "ema60": 48609.8,
-          "atr": 366.1,
-          "distAtr": 1.46,
-          "dif": 129.65,
-          "dea": 42.99,
-          "macd": 173.31,
-          "prevMacd": 146.07,
-          "macdExpanding": true,
-          "stopExtreme": 48468.3,
-          "stopBarTimeStr": "2026-12-30 15:59",
-          "stopLookback": 8,
-          "stopBufPct": 0.15,
-          "trailRule": "1h主 EMA60",
-          "accEquityAtEntry": 10308.78,
-          "riskPct": 1.5,
-          "riskUsd": 154.63,
-          "stopPct": 1.48,
-          "notionalUsd": 10475,
-          "effLev": 1.02,
-          "crossCompare": {
-            "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
-            "v31": "放行（距本周期EMA52仅 1.46 ATR ≤ 2.5 ATR）",
-            "v40": "放行（4h位置 52.7% 合格 + Brooks同向K线 + MACD柱放大）",
-            "v50": "放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）",
-            "v60": "放行（v5条件全过 + 终极三维动态仓位）",
-            "v61": "放行（v6全过 + 防追高 1.46ATR≤3.5 + ≥1.2R小转大急刹保护）",
-            "v62": "放行（v6.1全过 + 工作日流动性确认 + CTA逆波动率缩放）"
-          },
-          "v6Meta": null
-        },
-        "liveTrail": {
-          "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
-        }
-      },
+      "1h主轨": null,
       "30m短轨": {
         "track": "30m短轨",
         "riskWeight": 0.6,
         "v6Mult": 1,
         "dir": "LONG",
-        "entry": 48982,
-        "stop": 48468,
-        "initRisk": 514.0012300000017,
-        "stopPct": 1.05,
-        "riskUsd": 92.78,
-        "notionalUsd": 8842,
-        "btcQty": 0.1805,
-        "effLev": 0.86,
-        "entryTime": 1798640999999,
-        "entryTimeStr": "2026-12-30 22:29",
-        "barsHeld": 4,
-        "maxFavR": 0.52,
+        "entry": 49582.1,
+        "stop": 48125.8,
+        "initRisk": 1456.3171350000048,
+        "stopPct": 2.94,
+        "riskUsd": 90.31,
+        "notionalUsd": 3075,
+        "btcQty": 0.062,
+        "effLev": 0.31,
+        "entryTime": 1798669799999,
+        "entryTimeStr": "2026-12-31 06:29",
+        "barsHeld": 0,
+        "maxFavR": 0,
         "partialTaken": false,
         "partialPx": 0,
         "partialRealizedUsd": 0,
         "pyramided": false,
-        "reason": "30m短轨顺势BOS破高 48961.49 + 四法PD/K柱",
+        "reason": "30m短轨顺势BOS破高 49249.99 + 四法PD/K柱",
         "entryLogic": {
-          "h4Close": 48673.8,
-          "h4Ema52": 48280.7,
-          "h1Close": 48811,
-          "h1Ema52": 48565.5,
+          "h4Close": 48417.2,
+          "h4Ema52": 48308.1,
+          "h1Close": 48871.8,
+          "h1Ema52": 48578.6,
           "h4High": 50419.3,
           "h4Low": 47676.3,
-          "pdPct": 47.6,
-          "pdZone": "均衡区(中轴)",
-          "swingPx": 48961.5,
-          "swingTimeStr": "2026-12-30 19:59",
-          "barOpen": 48811,
-          "barClose": 48982,
-          "barHigh": 49125,
-          "barLow": 48774.6,
+          "pdPct": 69.5,
+          "pdZone": "溢价区(偏高)",
+          "swingPx": 49250,
+          "swingTimeStr": "2026-12-30 22:59",
+          "barOpen": 48871.8,
+          "barClose": 49582.1,
+          "barHigh": 49999,
+          "barLow": 48805.1,
           "brooksSameDir": true,
-          "ema24": 48619.8,
-          "ema52": 48521,
-          "ema60": 48520.4,
-          "atr": 244.3,
-          "distAtr": 1.89,
-          "dif": 129.1,
-          "dea": 124.05,
-          "macd": 10.11,
-          "prevMacd": -17.18,
+          "ema24": 48671.2,
+          "ema52": 48594.2,
+          "ema60": 48586.3,
+          "atr": 341.1,
+          "distAtr": 2.9,
+          "dif": 70.43,
+          "dea": 9.41,
+          "macd": 122.04,
+          "prevMacd": -8.92,
           "macdExpanding": true,
-          "stopExtreme": 48540.8,
-          "stopBarTimeStr": "2026-12-30 18:59",
+          "stopExtreme": 48198.1,
+          "stopBarTimeStr": "2026-12-31 02:29",
           "stopLookback": 8,
           "stopBufPct": 0.15,
           "trailRule": "30m EMA60",
-          "accEquityAtEntry": 10308.78,
+          "accEquityAtEntry": 10034.5,
           "riskPct": 0.9,
-          "riskUsd": 92.78,
-          "stopPct": 1.05,
-          "notionalUsd": 8842,
-          "effLev": 0.86,
+          "riskUsd": 90.31,
+          "stopPct": 2.94,
+          "notionalUsd": 3075,
+          "effLev": 0.31,
           "crossCompare": {
             "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
-            "v31": "放行（距本周期EMA52仅 1.89 ATR ≤ 2.5 ATR）",
-            "v40": "放行（4h位置 47.6% 合格 + Brooks同向K线 + MACD柱放大）",
+            "v31": "拦截（距本周期EMA52达 2.9 ATR > 2.5 ATR，触发防追高）",
+            "v40": "放行（4h位置 69.5% 合格 + Brooks同向K线 + MACD柱放大）",
             "v50": "拦截（30m短轨逆日线1d EMA52主趋势）",
             "v60": "拦截（30m短轨逆日线1d EMA52主趋势）",
             "v61": "拦截（30m短轨逆日线1d EMA52主趋势）",
@@ -2407,9 +2424,9 @@
         },
         "liveTrail": {
           "trailLineName": "EMA60",
-          "trailLineVal": 48572.3,
+          "trailLineVal": 48586.3,
           "lockedProfit": false,
-          "triggerDesc": "收盘跌破 30m短轨 EMA60 (48572.3) 或盘中触及止损 48468"
+          "triggerDesc": "收盘跌破 30m短轨 EMA60 (48586.3) 或盘中触及止损 48125.8"
         }
       }
     },
@@ -2419,9 +2436,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999
     },
     "trades": [
       {
@@ -3140,36 +3157,24 @@
           "plainReason": "持仓满 29 根K线后，收盘价 48412.8 站回本周期跟踪线 EMA60 (48363)，触发均线跟踪离场。",
           "reviewNote": "复盘归因：行情未能延续（最高浮盈仅 0.83R），但 EMA60 提前止损离场，比硬扛到原止损 48955.5 少亏了约 0.81R。"
         }
-      }
-    ]
-  },
-  "v50": {
-    "startEquity": 10000,
-    "equity": 9860.33,
-    "positions": {
-      "2h波段轨": null,
-      "1h主轨": {
+      },
+      {
         "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 1,
         "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
-        "stopPct": 1.48,
-        "riskUsd": 147.9,
-        "notionalUsd": 10019,
-        "btcQty": 0.204,
-        "effLev": 1.02,
-        "entryTime": 1798642799999,
         "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
-        "reason": "1h主轨顺势BOS破高 48995 + v5趋势排列+锁利",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
+        "stopPct": 1.48,
+        "notionalUsd": 10475,
+        "btcQty": 0.2133,
+        "effLev": 1.02,
+        "riskUsd": 154.63,
+        "netR": -1.094,
+        "pnlUsd": -169.19,
+        "exitReason": "STOP_LOSS",
+        "reason": "1h主轨顺势BOS破高 48995 + 四法PD/K柱",
         "entryLogic": {
           "h4Close": 48673.8,
           "h4Ema52": 48280.7,
@@ -3201,11 +3206,11 @@
           "stopLookback": 8,
           "stopBufPct": 0.15,
           "trailRule": "1h主 EMA60",
-          "accEquityAtEntry": 9860.33,
+          "accEquityAtEntry": 10308.78,
           "riskPct": 1.5,
-          "riskUsd": 147.9,
+          "riskUsd": 154.63,
           "stopPct": 1.48,
-          "notionalUsd": 10019,
+          "notionalUsd": 10475,
           "effLev": 1.02,
           "crossCompare": {
             "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
@@ -3218,13 +3223,113 @@
           },
           "v6Meta": null
         },
-        "liveTrail": {
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
           "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
       },
+      {
+        "track": "30m短轨",
+        "dir": "LONG",
+        "entryTimeStr": "2026-12-30 22:29",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 48982,
+        "stopPrice": 48468,
+        "exitPrice": 48468,
+        "stopPct": 1.05,
+        "notionalUsd": 8842,
+        "btcQty": 0.1805,
+        "effLev": 0.86,
+        "riskUsd": 92.78,
+        "netR": -1.133,
+        "pnlUsd": -105.09,
+        "exitReason": "STOP_LOSS",
+        "reason": "30m短轨顺势BOS破高 48961.49 + 四法PD/K柱",
+        "entryLogic": {
+          "h4Close": 48673.8,
+          "h4Ema52": 48280.7,
+          "h1Close": 48811,
+          "h1Ema52": 48565.5,
+          "h4High": 50419.3,
+          "h4Low": 47676.3,
+          "pdPct": 47.6,
+          "pdZone": "均衡区(中轴)",
+          "swingPx": 48961.5,
+          "swingTimeStr": "2026-12-30 19:59",
+          "barOpen": 48811,
+          "barClose": 48982,
+          "barHigh": 49125,
+          "barLow": 48774.6,
+          "brooksSameDir": true,
+          "ema24": 48619.8,
+          "ema52": 48521,
+          "ema60": 48520.4,
+          "atr": 244.3,
+          "distAtr": 1.89,
+          "dif": 129.1,
+          "dea": 124.05,
+          "macd": 10.11,
+          "prevMacd": -17.18,
+          "macdExpanding": true,
+          "stopExtreme": 48540.8,
+          "stopBarTimeStr": "2026-12-30 18:59",
+          "stopLookback": 8,
+          "stopBufPct": 0.15,
+          "trailRule": "30m EMA60",
+          "accEquityAtEntry": 10308.78,
+          "riskPct": 0.9,
+          "riskUsd": 92.78,
+          "stopPct": 1.05,
+          "notionalUsd": 8842,
+          "effLev": 0.86,
+          "crossCompare": {
+            "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
+            "v31": "放行（距本周期EMA52仅 1.89 ATR ≤ 2.5 ATR）",
+            "v40": "放行（4h位置 47.6% 合格 + Brooks同向K线 + MACD柱放大）",
+            "v50": "拦截（30m短轨逆日线1d EMA52主趋势）",
+            "v60": "拦截（30m短轨逆日线1d EMA52主趋势）",
+            "v61": "拦截（30m短轨逆日线1d EMA52主趋势）",
+            "v62": "拦截（30m短轨逆日线1d EMA52主趋势）"
+          },
+          "v6Meta": null
+        },
+        "exitLogic": {
+          "exitBarOpen": 48701.4,
+          "exitBarHigh": 48712.9,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
+          "trailLineName": "EMA60",
+          "trailLineVal": 48574.8,
+          "barsHeld": 7,
+          "maxFavR": 0.52,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48468，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.52R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+        }
+      }
+    ]
+  },
+  "v50": {
+    "startEquity": 10000,
+    "equity": 9698.51,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
       "30m短轨": null
     },
     "cooldownBars": {
@@ -3233,9 +3338,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999
     },
     "trades": [
       {
@@ -3399,42 +3504,24 @@
           "plainReason": "持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。",
           "reviewNote": "复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。"
         }
-      }
-    ],
-    "recentCloses": [
+      },
       {
-        "time": 1798538399999,
-        "pnlUsd": -77.76
-      }
-    ]
-  },
-  "v60": {
-    "startEquity": 10000,
-    "equity": 9914.65,
-    "positions": {
-      "2h波段轨": null,
-      "1h主轨": {
         "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 0.855,
         "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
-        "stopPct": 1.48,
-        "riskUsd": 127.16,
-        "notionalUsd": 8614,
-        "btcQty": 0.1754,
-        "effLev": 0.87,
-        "entryTime": 1798642799999,
         "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
-        "reason": "1h主轨顺势BOS破高 48995 + v6融合(0.855x: K动1·PA0.9·SMC0.95)",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
+        "stopPct": 1.48,
+        "notionalUsd": 10019,
+        "btcQty": 0.204,
+        "effLev": 1.02,
+        "riskUsd": 147.9,
+        "netR": -1.094,
+        "pnlUsd": -161.82,
+        "exitReason": "STOP_LOSS",
+        "reason": "1h主轨顺势BOS破高 48995 + v5趋势排列+锁利",
         "entryLogic": {
           "h4Close": 48673.8,
           "h4Ema52": 48280.7,
@@ -3466,41 +3553,54 @@
           "stopLookback": 8,
           "stopBufPct": 0.15,
           "trailRule": "1h主 EMA60",
-          "accEquityAtEntry": 9914.65,
+          "accEquityAtEntry": 9860.33,
           "riskPct": 1.5,
-          "riskUsd": 127.16,
+          "riskUsd": 147.9,
           "stopPct": 1.48,
-          "notionalUsd": 8614,
-          "effLev": 0.87,
+          "notionalUsd": 10019,
+          "effLev": 1.02,
           "crossCompare": {
             "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
             "v31": "放行（距本周期EMA52仅 1.46 ATR ≤ 2.5 ATR）",
             "v40": "放行（4h位置 52.7% 合格 + Brooks同向K线 + MACD柱放大）",
             "v50": "放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）",
-            "v60": "放行（v5条件全过 + 终极三维动态仓位：K动1x × PA饱满0.9x × SMC扫流动性0.95x = 0.855x）",
+            "v60": "放行（v5条件全过 + 终极三维动态仓位）",
             "v61": "放行（v6全过 + 防追高 1.46ATR≤3.5 + ≥1.2R小转大急刹保护）",
             "v62": "放行（v6.1全过 + 工作日流动性确认 + CTA逆波动率缩放）"
           },
-          "v6Meta": {
-            "dif3": true,
-            "h4Macd": false,
-            "bodyRatio": 0.48,
-            "sweptLiq": false,
-            "kMult": 1,
-            "paMult": 0.9,
-            "smcMult": 0.95,
-            "invVolMult": 1,
-            "volBreakMult": 1,
-            "v6Mult": 0.855
-          }
+          "v6Meta": null
         },
-        "liveTrail": {
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
           "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
-      },
+      }
+    ],
+    "recentCloses": [
+      {
+        "time": 1798653599999,
+        "pnlUsd": -161.82
+      }
+    ]
+  },
+  "v60": {
+    "startEquity": 10000,
+    "equity": 9775.52,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
       "30m短轨": null
     },
     "cooldownBars": {
@@ -3509,9 +3609,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999
     },
     "trades": [
       {
@@ -3694,42 +3794,24 @@
           "plainReason": "持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。",
           "reviewNote": "复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。"
         }
-      }
-    ],
-    "recentCloses": [
+      },
       {
-        "time": 1798538399999,
-        "pnlUsd": -43.32
-      }
-    ]
-  },
-  "v61": {
-    "startEquity": 10000,
-    "equity": 9956.49,
-    "positions": {
-      "2h波段轨": null,
-      "1h主轨": {
         "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 0.855,
         "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
-        "stopPct": 1.48,
-        "riskUsd": 127.69,
-        "notionalUsd": 8650,
-        "btcQty": 0.1761,
-        "effLev": 0.87,
-        "entryTime": 1798642799999,
         "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
-        "reason": "1h主轨顺势BOS破高 48995 + v6.1进化(0.855x + 防追高≤3.5ATR + 小转大保护)",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
+        "stopPct": 1.48,
+        "notionalUsd": 8614,
+        "btcQty": 0.1754,
+        "effLev": 0.87,
+        "riskUsd": 127.16,
+        "netR": -1.094,
+        "pnlUsd": -139.13,
+        "exitReason": "STOP_LOSS",
+        "reason": "1h主轨顺势BOS破高 48995 + v6融合(0.855x: K动1·PA0.9·SMC0.95)",
         "entryLogic": {
           "h4Close": 48673.8,
           "h4Ema52": 48280.7,
@@ -3761,11 +3843,11 @@
           "stopLookback": 8,
           "stopBufPct": 0.15,
           "trailRule": "1h主 EMA60",
-          "accEquityAtEntry": 9956.49,
+          "accEquityAtEntry": 9914.65,
           "riskPct": 1.5,
-          "riskUsd": 127.69,
+          "riskUsd": 127.16,
           "stopPct": 1.48,
-          "notionalUsd": 8650,
+          "notionalUsd": 8614,
           "effLev": 0.87,
           "crossCompare": {
             "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
@@ -3789,13 +3871,37 @@
             "v6Mult": 0.855
           }
         },
-        "liveTrail": {
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
           "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
-      },
+      }
+    ],
+    "recentCloses": [
+      {
+        "time": 1798653599999,
+        "pnlUsd": -139.13
+      }
+    ]
+  },
+  "v61": {
+    "startEquity": 10000,
+    "equity": 9816.78,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
       "30m短轨": null
     },
     "cooldownBars": {
@@ -3804,9 +3910,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999
     },
     "trades": [
       {
@@ -3900,42 +4006,24 @@
           "plainReason": "持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。",
           "reviewNote": "复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。"
         }
-      }
-    ],
-    "recentCloses": [
+      },
       {
-        "time": 1798538399999,
-        "pnlUsd": -43.51
-      }
-    ]
-  },
-  "v62": {
-    "startEquity": 10000,
-    "equity": 9949.69,
-    "positions": {
-      "2h波段轨": null,
-      "1h主轨": {
         "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 0.819,
         "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
-        "stopPct": 1.48,
-        "riskUsd": 122.23,
-        "notionalUsd": 8280,
-        "btcQty": 0.1686,
-        "effLev": 0.83,
-        "entryTime": 1798642799999,
         "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
-        "reason": "1h主轨顺势BOS破高 48995 + v6.2机构版(0.855x×逆波动0.958x=0.819x + 工作日过滤)",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
+        "stopPct": 1.48,
+        "notionalUsd": 8650,
+        "btcQty": 0.1761,
+        "effLev": 0.87,
+        "riskUsd": 127.69,
+        "netR": -1.094,
+        "pnlUsd": -139.71,
+        "exitReason": "STOP_LOSS",
+        "reason": "1h主轨顺势BOS破高 48995 + v6.1进化(0.855x + 防追高≤3.5ATR + 小转大保护)",
         "entryLogic": {
           "h4Close": 48673.8,
           "h4Ema52": 48280.7,
@@ -3967,18 +4055,18 @@
           "stopLookback": 8,
           "stopBufPct": 0.15,
           "trailRule": "1h主 EMA60",
-          "accEquityAtEntry": 9949.69,
+          "accEquityAtEntry": 9956.49,
           "riskPct": 1.5,
-          "riskUsd": 122.23,
+          "riskUsd": 127.69,
           "stopPct": 1.48,
-          "notionalUsd": 8280,
-          "effLev": 0.83,
+          "notionalUsd": 8650,
+          "effLev": 0.87,
           "crossCompare": {
             "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
             "v31": "放行（距本周期EMA52仅 1.46 ATR ≤ 2.5 ATR）",
             "v40": "放行（4h位置 52.7% 合格 + Brooks同向K线 + MACD柱放大）",
             "v50": "放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）",
-            "v60": "放行（v5条件全过 + 终极三维动态仓位：K动1x × PA饱满0.9x × SMC扫流动性0.95x = 0.819x）",
+            "v60": "放行（v5条件全过 + 终极三维动态仓位：K动1x × PA饱满0.9x × SMC扫流动性0.95x = 0.855x）",
             "v61": "放行（v6全过 + 防追高 1.46ATR≤3.5 + ≥1.2R小转大急刹保护）",
             "v62": "放行（v6.1全过 + 工作日流动性确认 + CTA逆波动率缩放）"
           },
@@ -3990,18 +4078,42 @@
             "kMult": 1,
             "paMult": 0.9,
             "smcMult": 0.95,
-            "invVolMult": 0.958,
+            "invVolMult": 1,
             "volBreakMult": 1,
-            "v6Mult": 0.819
+            "v6Mult": 0.855
           }
         },
-        "liveTrail": {
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
           "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
-      },
+      }
+    ],
+    "recentCloses": [
+      {
+        "time": 1798653599999,
+        "pnlUsd": -139.71
+      }
+    ]
+  },
+  "v62": {
+    "startEquity": 10000,
+    "equity": 9815.95,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
       "30m短轨": null
     },
     "cooldownBars": {
@@ -4010,9 +4122,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999
     },
     "trades": [
       {
@@ -4106,42 +4218,24 @@
           "plainReason": "持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。",
           "reviewNote": "复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。"
         }
-      }
-    ],
-    "recentCloses": [
+      },
       {
-        "time": 1798538399999,
-        "pnlUsd": -50.31
-      }
-    ]
-  },
-  "v63": {
-    "startEquity": 10000,
-    "equity": 9949.69,
-    "positions": {
-      "2h波段轨": null,
-      "1h主轨": {
         "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 0.819,
         "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
+        "entryTimeStr": "2026-12-30 22:59",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
         "stopPct": 1.48,
-        "riskUsd": 122.23,
         "notionalUsd": 8280,
         "btcQty": 0.1686,
         "effLev": 0.83,
-        "entryTime": 1798642799999,
-        "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
-        "reason": "1h主轨顺势BOS破高 48995 + v6.3趋势引擎(0.855x×逆波动0.958x=0.819x + 工作日)",
+        "riskUsd": 122.23,
+        "netR": -1.094,
+        "pnlUsd": -133.74,
+        "exitReason": "STOP_LOSS",
+        "reason": "1h主轨顺势BOS破高 48995 + v6.2机构版(0.855x×逆波动0.958x=0.819x + 工作日过滤)",
         "entryLogic": {
           "h4Close": 48673.8,
           "h4Ema52": 48280.7,
@@ -4201,13 +4295,37 @@
             "v6Mult": 0.819
           }
         },
-        "liveTrail": {
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
           "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
-      },
+      }
+    ],
+    "recentCloses": [
+      {
+        "time": 1798653599999,
+        "pnlUsd": -133.74
+      }
+    ]
+  },
+  "v63": {
+    "startEquity": 10000,
+    "equity": 9815.95,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
       "30m短轨": null,
       "4h震荡轨": null
     },
@@ -4218,10 +4336,10 @@
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999,
-      "4h震荡轨": 1798646399999
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999,
+      "4h震荡轨": 1798660799999
     },
     "trades": [
       {
@@ -4315,41 +4433,146 @@
           "plainReason": "持仓满 3 根K线后，收盘价 48637.3 跌破本周期跟踪线 EMA52 (48790.6)，触发均线跟踪离场。",
           "reviewNote": "复盘归因：行情未能延续（最高浮盈仅 0.14R），但 EMA52 提前止损离场，比硬扛到原止损 48054.6 少亏了约 0.54R。"
         }
+      },
+      {
+        "track": "1h主轨",
+        "dir": "LONG",
+        "entryTimeStr": "2026-12-30 22:59",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
+        "stopPct": 1.48,
+        "notionalUsd": 8280,
+        "btcQty": 0.1686,
+        "effLev": 0.83,
+        "riskUsd": 122.23,
+        "netR": -1.094,
+        "pnlUsd": -133.74,
+        "exitReason": "STOP_LOSS",
+        "reason": "1h主轨顺势BOS破高 48995 + v6.3趋势引擎(0.855x×逆波动0.958x=0.819x + 工作日)",
+        "entryLogic": {
+          "h4Close": 48673.8,
+          "h4Ema52": 48280.7,
+          "h1Close": null,
+          "h1Ema52": null,
+          "h4High": 50419.3,
+          "h4Low": 47676.3,
+          "pdPct": 52.7,
+          "pdZone": "均衡区(中轴)",
+          "swingPx": 48995,
+          "swingTimeStr": "2026-12-30 17:59",
+          "barOpen": 48811,
+          "barClose": 49120.7,
+          "barHigh": 49250,
+          "barLow": 48602.9,
+          "brooksSameDir": true,
+          "ema24": 48548.7,
+          "ema52": 48586.5,
+          "ema60": 48609.8,
+          "atr": 366.1,
+          "distAtr": 1.46,
+          "dif": 129.65,
+          "dea": 42.99,
+          "macd": 173.31,
+          "prevMacd": 146.07,
+          "macdExpanding": true,
+          "stopExtreme": 48468.3,
+          "stopBarTimeStr": "2026-12-30 15:59",
+          "stopLookback": 8,
+          "stopBufPct": 0.15,
+          "trailRule": "1h主 EMA60",
+          "accEquityAtEntry": 9949.69,
+          "riskPct": 1.5,
+          "riskUsd": 122.23,
+          "stopPct": 1.48,
+          "notionalUsd": 8280,
+          "effLev": 0.83,
+          "crossCompare": {
+            "v30": "放行（满足大级别EMA52 + BOS破结构 + MACD同向）",
+            "v31": "放行（距本周期EMA52仅 1.46 ATR ≤ 2.5 ATR）",
+            "v40": "放行（4h位置 52.7% 合格 + Brooks同向K线 + MACD柱放大）",
+            "v50": "放行（v4条件全过 + 4h趋势排列 + 2.5R后切EMA24锁利）",
+            "v60": "放行（v5条件全过 + 终极三维动态仓位：K动1x × PA饱满0.9x × SMC扫流动性0.95x = 0.819x）",
+            "v61": "放行（v6全过 + 防追高 1.46ATR≤3.5 + ≥1.2R小转大急刹保护）",
+            "v62": "放行（v6.1全过 + 工作日流动性确认 + CTA逆波动率缩放）"
+          },
+          "v6Meta": {
+            "dif3": true,
+            "h4Macd": false,
+            "bodyRatio": 0.48,
+            "sweptLiq": false,
+            "kMult": 1,
+            "paMult": 0.9,
+            "smcMult": 0.95,
+            "invVolMult": 0.958,
+            "volBreakMult": 1,
+            "v6Mult": 0.819
+          }
+        },
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
+          "trailLineName": "EMA60",
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
+        }
       }
     ],
     "recentCloses": [
       {
-        "time": 1798538399999,
-        "pnlUsd": -50.31
+        "time": 1798653599999,
+        "pnlUsd": -133.74
       }
     ]
   },
   "v64": {
     "startEquity": 10000,
-    "equity": 10000,
+    "equity": 9865.59,
     "positions": {
       "2h波段轨": null,
-      "1h主轨": {
+      "1h主轨": null,
+      "30m短轨": null,
+      "4h震荡轨": null
+    },
+    "cooldownBars": {
+      "2h波段轨": 0,
+      "1h主轨": 0,
+      "30m短轨": 0,
+      "4h震荡轨": 0
+    },
+    "lastProcessedCloseTime": {
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999,
+      "4h震荡轨": 1798660799999
+    },
+    "trades": [
+      {
         "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 0.819,
         "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
+        "entryTimeStr": "2026-12-30 22:59",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
         "stopPct": 1.48,
-        "riskUsd": 122.85,
         "notionalUsd": 8322,
         "btcQty": 0.1694,
         "effLev": 0.83,
-        "entryTime": 1798642799999,
-        "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
+        "riskUsd": 122.85,
+        "netR": -1.094,
+        "pnlUsd": -134.41,
+        "exitReason": "STOP_LOSS",
         "reason": "1h主轨顺势BOS破高 48995 + v6.4精控版(0.855x×逆波动0.958x=0.819x + 工作日 + 止损≤2.5%)",
         "entryLogic": {
           "h4Close": 48673.8,
@@ -4410,15 +4633,40 @@
             "v6Mult": 0.819
           }
         },
-        "liveTrail": {
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
           "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
-      },
+      }
+    ],
+    "recentCloses": [
+      {
+        "time": 1798653599999,
+        "pnlUsd": -134.41
+      }
+    ]
+  },
+  "v77": {
+    "startEquity": 10000,
+    "equity": 9825.8,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
       "30m短轨": null,
-      "4h震荡轨": null
+      "4h震荡轨": null,
+      "4h宏观CTA": null
     },
     "cooldownBars": {
       "2h波段轨": 0,
@@ -4427,39 +4675,29 @@
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999,
-      "4h震荡轨": 1798646399999
+      "2h波段轨": 1798667999999,
+      "1h主轨": 1798667999999,
+      "30m短轨": 1798669799999,
+      "4h震荡轨": 1798660799999,
+      "4h宏观CTA": 1798660799999
     },
-    "trades": []
-  },
-  "v77": {
-    "startEquity": 10000,
-    "equity": 10000,
-    "positions": {
-      "2h波段轨": null,
-      "1h主轨": {
+    "trades": [
+      {
         "track": "1h主轨",
-        "riskWeight": 1,
-        "v6Mult": 1.098,
         "dir": "LONG",
-        "entry": 49120.7,
-        "stop": 48395.6,
-        "initRisk": 725.1024949999992,
+        "entryTimeStr": "2026-12-30 22:59",
+        "exitTimeStr": "2026-12-31 01:59",
+        "entryPrice": 49120.7,
+        "stopPrice": 48395.6,
+        "exitPrice": 48395.6,
         "stopPct": 1.48,
-        "riskUsd": 159.21,
         "notionalUsd": 10785,
         "btcQty": 0.2196,
         "effLev": 1.08,
-        "entryTime": 1798642799999,
-        "entryTimeStr": "2026-12-30 22:59",
-        "barsHeld": 1,
-        "maxFavR": 0.08,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
+        "riskUsd": 159.21,
+        "netR": -1.094,
+        "pnlUsd": -174.2,
+        "exitReason": "STOP_LOSS",
         "reason": "1h主轨顺势BOS破高 48995 + v7.7机构旗舰(Park逆波0.958x·量能1.2x·综合1.098x · Mon-Thu · 止损≤2.5%)",
         "entryLogic": {
           "h4Close": 48673.8,
@@ -4520,32 +4758,31 @@
             "v6Mult": 1.098
           }
         },
-        "liveTrail": {
+        "exitLogic": {
+          "exitBarOpen": 48689,
+          "exitBarHigh": 48759.6,
+          "exitBarLow": 48362,
+          "exitBarClose": 48415.2,
           "trailLineName": "EMA60",
-          "trailLineVal": 48619.1,
-          "lockedProfit": false,
-          "triggerDesc": "收盘跌破 1h主轨 EMA60 (48619.1) 或盘中触及止损 48395.6"
+          "trailLineVal": 48614.6,
+          "barsHeld": 3,
+          "maxFavR": 0.08,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
+          "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
-      },
-      "30m短轨": null,
-      "4h震荡轨": null,
-      "4h宏观CTA": null
-    },
-    "cooldownBars": {
-      "2h波段轨": 0,
-      "1h主轨": 0,
-      "30m短轨": 0,
-      "4h震荡轨": 0
-    },
-    "lastProcessedCloseTime": {
-      "2h波段轨": 1798646399999,
-      "1h主轨": 1798646399999,
-      "30m短轨": 1798648199999,
-      "4h震荡轨": 1798646399999,
-      "4h宏观CTA": 1798646399999
-    },
-    "trades": [],
+      }
+    ],
     "peakEquity": 10000,
-    "consecLoss": 0
+    "consecLoss": 1,
+    "recentCloses": [
+      {
+        "time": 1798653599999,
+        "pnlUsd": -174.2
+      }
+    ]
   }
 }
