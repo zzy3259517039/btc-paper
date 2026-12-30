@@ -27,10 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s71 = lv.summary.v71;
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77;
 
   const versions = [
-    { key: 'v71', name: 'v7.1 币圈大佬融合版 (1.7%·5轨+滚仓)', short: 'v7.1大佬融合CTA', icon: '👑', color: '#facc15', s: s71 },
+    { key: 'v77', name: 'v7.7 全天候机构旗舰 (1.45%·50/50全正)', short: 'v7.7机构旗舰CTA', icon: '👑', color: '#facc15', s: s77 },
     { key: 'v64', name: 'v6.4 精控双引擎 (止损≤2.5%+4h震荡)', short: 'v6.4精控双引擎', icon: '🎯', color: '#38bdf8', s: s64 },
     { key: 'v63', name: 'v6.3 双引擎全天候 (趋势+4h震荡)', short: 'v6.3双引擎版', icon: '🚀', color: '#f97316', s: s63 },
     { key: 'v62', name: 'v6.2 机构流波版 (周末屏蔽+逆波动)', short: 'v6.2机构流波', icon: '🏆', color: '#10b981', s: s62 },
@@ -298,7 +298,7 @@ export function buildJournalArtifacts(lv) {
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
-    <button class="fbtn" data-fver="v71" onclick="setVer('v71', this)">👑 v7.1 大佬融合 (${items.filter(x => x.verKey === 'v71').length})</button>
+    <button class="fbtn" data-fver="v77" onclick="setVer('v77', this)">👑 v7.7 机构旗舰 (${items.filter(x => x.verKey === 'v77').length})</button>
     <button class="fbtn" data-fver="v64" onclick="setVer('v64', this)">🎯 v6.4 精控双引擎 (${items.filter(x => x.verKey === 'v64').length})</button>
     <button class="fbtn" data-fver="v63" onclick="setVer('v63', this)">🚀 v6.3 双引擎 (${items.filter(x => x.verKey === 'v63').length})</button>
     <button class="fbtn" data-fver="v62" onclick="setVer('v62', this)">🏆 v6.2 机构流波 (${items.filter(x => x.verKey === 'v62').length})</button>
@@ -403,7 +403,7 @@ export function buildJournalArtifacts(lv) {
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
     `## 八账户当前总览`,
-    ...(s71 ? [`- **👑 v7.1 币圈大佬融合版 (1.7%·5轨+滚仓)**：${s71.totalEquity} U (${s71.returnPct >= 0 ? '+' : ''}${s71.returnPct}%) ｜ 持仓 ${s71.openPositions.length} 笔 ｜ 已平 ${s71.closedCount} 笔`] : []),
+    ...(s77 ? [`- **👑 v7.7 全天候机构旗舰 (1.45%·50/50全正)**：${s77.totalEquity} U (${s77.returnPct >= 0 ? '+' : ''}${s77.returnPct}%) ｜ 持仓 ${s77.openPositions.length} 笔 ｜ 已平 ${s77.closedCount} 笔`] : []),
     ...(s64 ? [`- **🎯 v6.4 精控双引擎 (止损≤2.5%+4h震荡)**：${s64.totalEquity} U (${s64.returnPct >= 0 ? '+' : ''}${s64.returnPct}%) ｜ 持仓 ${s64.openPositions.length} 笔 ｜ 已平 ${s64.closedCount} 笔`] : []),
     ...(s63 ? [`- **🚀 v6.3 双引擎全天候 (趋势+4h震荡)**：${s63.totalEquity} U (${s63.returnPct >= 0 ? '+' : ''}${s63.returnPct}%) ｜ 持仓 ${s63.openPositions.length} 笔 ｜ 已平 ${s63.closedCount} 笔`] : []),
     ...(s62 ? [`- **🏆 v6.2 机构流波版 (周末屏蔽+逆波动)**：${s62.totalEquity} U (${s62.returnPct >= 0 ? '+' : ''}${s62.returnPct}%) ｜ 持仓 ${s62.openPositions.length} 笔 ｜ 已平 ${s62.closedCount} 笔`] : []),

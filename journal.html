@@ -63,13 +63,13 @@
     <a class="back-btn" href="index.html">← 返回主工作台 (index.html)</a>
   </div>
   <div class="sub">
-    巡检第 <strong>#65</strong> 次 (2026-12-30 09:30) ｜ BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;">48238.08</strong> <span id="live-tick-status" style="color:#4ade80;font-size:12px;">(连接实时行情中...)</span> ｜
-    共记录 <strong>16</strong> 笔订单（持仓中 1 笔 / 已平仓 15 笔）｜ 每次巡检自动更新，严禁实盘自动下单
+    巡检第 <strong>#66</strong> 次 (2026-12-30 11:30) ｜ BTCUSDT 实时价：<strong id="live-btc-price" style="color:#fde047;">48222.6</strong> <span id="live-tick-status" style="color:#4ade80;font-size:12px;">(连接实时行情中...)</span> ｜
+    共记录 <strong>16</strong> 笔订单（持仓中 0 笔 / 已平仓 16 笔）｜ 每次巡检自动更新，严禁实盘自动下单
   </div>
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (16)</button>
-    <button class="fbtn" data-fver="v71" onclick="setVer('v71', this)">👑 v7.1 大佬融合 (0)</button>
+    <button class="fbtn" data-fver="v77" onclick="setVer('v77', this)">👑 v7.7 机构旗舰 (0)</button>
     <button class="fbtn" data-fver="v64" onclick="setVer('v64', this)">🎯 v6.4 精控双引擎 (0)</button>
     <button class="fbtn" data-fver="v63" onclick="setVer('v63', this)">🚀 v6.3 双引擎 (1)</button>
     <button class="fbtn" data-fver="v62" onclick="setVer('v62', this)">🏆 v6.2 机构流波 (1)</button>
@@ -87,26 +87,26 @@
   </div>
 
   <div id="cards">
-    <article id="v40-open-30m短轨-202612291959" class="jcard" data-ver="v40" data-status="open" data-seq="9" data-entryts="2026-12-29 19:59" data-dir="SHORT" data-entry="48287.1" data-initrisk="668.4000000000015" data-riskusd="93.02" data-partial="0">
+    <article id="v40-closed-30m短轨-202612291959" class="jcard" data-ver="v40" data-status="closed" data-seq="9" data-entryts="2026-12-29 19:59">
       <div class="jhead">
         <div class="jhead-l">
           <span class="seq-tag">第 9 笔</span>
           <span class="ver-tag" style="border-color:#eab308;color:#eab308;">⚡ v4.0四法融合</span>
           <span class="badge t30">30m短轨</span>
           <strong class="red" style="font-size:15px;">做空 SHORT</strong>
-          <span class="st-tag st-open">🟢 持仓中</span>
+          <span class="st-tag st-closed">⚪ 已平仓</span>
           
         </div>
         <div class="jhead-r">
-          <span class="mono">2026-12-29 19:59 → 持仓中（持仓 13小时31分钟）</span>
-          <span class="mono">价位：<strong>48287.1</strong> → <strong class="js-live-px">48238.08</strong></span>
-          <span class="pnl-pill js-live-pill red">-0.03R (-2.58U)</span>
+          <span class="mono">2026-12-29 19:59 → 2026-12-30 10:29（持仓 14小时30分钟）</span>
+          <span class="mono">价位：<strong>48287.1</strong> → <strong class="">48412.8</strong></span>
+          <span class="pnl-pill red">-0.289R (-26.91U)</span>
         </div>
       </div>
       <div class="sltp-bar">
         <div><span class="sltp-lbl">🛡️ 结构硬止损 (SL)：</span><strong class="red">48955.5</strong> <span style="color:#94a3b8;">(距入场 1.38% ｜ 预设风险 93.02U)</span></div>
         <div><span class="sltp-lbl">🎯 第一固定止盈：</span><span style="color:#94a3b8;">不设固定上限（趋势奔跑）</span></div>
-        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>30m短轨 EMA60 = <strong>48390.4</strong> <span style="color:#94a3b8;">(随K线上移中)</span></div>
+        <div><span class="sltp-lbl">📈 动态移动止盈线：</span>EMA60 = <strong>48363</strong></div>
         <div><span class="sltp-lbl">⚖️ 仓位：</span><strong>6719U</strong> (0.65x)</div>
       </div>
       <div class="jbody">
@@ -154,14 +154,15 @@
         </div>
         <div class="col-r">
           
-      <div class="box live-box">
-        <div class="box-t">🟢 当前持仓演变与下一步平仓条件</div>
+      <div class="box close-box">
+        <div class="box-t">⚪ 平仓触发原因与事后复盘归因（TRAIL_EMA60）</div>
         <div class="step-b">
-          • <strong>最新实时价：</strong><span class="js-live-px">48238.08</span> ｜ <strong>当前浮盈：</strong><span class="js-live-pnl red"><strong>-2.58U (-0.03R)</strong></span><br/>
-          • <strong>持仓时长：</strong>已持仓 <strong>13小时31分钟</strong>（27 根K线） ｜ 期间最高浮盈曾达 <strong>+0.83R</strong><br/>
-          
-          • <strong>最新动态跟踪线：</strong>本周期 EMA60 = <strong>48390.4</strong>（尚在成本区附近，继续用原结构止损兜底）<br/>
-          • <strong>平仓触发条件：</strong>收盘站回 30m短轨 EMA60 (48390.4) 或盘中触及止损 48955.5
+          • <strong>出场时间与价格：</strong>2026-12-30 10:29 @ <strong>48412.8</strong><br/>
+          • <strong>持仓时长：</strong>共持仓 <strong>14小时30分钟</strong>（29 根K线） ｜ 期间最高浮盈 <strong>+0.83R</strong><br/>
+          • <strong>最终结算：</strong><span class="red"><strong>-0.289R / -26.91U</strong></span>（已扣 0.14% 双边成本）<br/>
+          • <strong>平仓K线数据：</strong>开 48157 / 高 48429.6 / 低 48128.8 / 收 48412.8（EMA60=48363）<br/>
+          • <strong>为什么平仓：</strong>持仓满 29 根K线后，收盘价 48412.8 站回本周期跟踪线 EMA60 (48363)，触发均线跟踪离场。<br/>
+          <div class="review-note">💡 复盘归因：行情未能延续（最高浮盈仅 0.83R），但 EMA60 提前止损离场，比硬扛到原止损 48955.5 少亏了约 0.81R。</div>
         </div>
       </div>
     
