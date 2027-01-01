@@ -136,7 +136,7 @@ function calcSMA(vals, period) {
 }
 function calcIndicators(bars) {
   const n = bars.length, cl = bars.map(b => b.c), vol = bars.map(b => b.v || 0);
-  const ema12 = calcEMA(cl, 12), ema26 = calcEMA(cl, 26);
+  const ema12 = calcEMA(cl, 12), ema20 = calcEMA(cl, 20), ema26 = calcEMA(cl, 26);
   const ema24 = calcEMA(cl, 24), ema52 = calcEMA(cl, 52), ema60 = calcEMA(cl, 60);
   const dif = new Float64Array(n);
   for (let i = 0; i < n; i++) dif[i] = ema12[i] - ema26[i];
@@ -211,7 +211,7 @@ function calcIndicators(bars) {
     for (let k = i - 89; k <= i; k++) { if (bars[k].h > hi) hi = bars[k].h; if (bars[k].l < lo) lo = bars[k].l; }
     pos90[i] = hi > lo ? (cl[i] - lo) / (hi - lo) : 0.5;
   }
-  return { ema24, ema52, ema60, dif, dea, macd, atr, atr14Ema, volMa5, volMa20, atrPct, atrPctBase, park, ac1, td, sma20, sd20, squeeze, er14, nr7, tsmom, pos90 };
+  return { ema20, ema24, ema52, ema60, dif, dea, macd, atr, atr14Ema, volMa5, volMa20, atrPct, atrPctBase, park, ac1, td, sma20, sd20, squeeze, er14, nr7, tsmom, pos90 };
 }
 function alignHTF(baseBars, htfBars) {
   const idxMap = new Int32Array(baseBars.length).fill(-1);
@@ -374,7 +374,7 @@ function buildExitLogic(td, i, pos, exitPx, reason) {
 }
 
 function advanceAccount(accName, acc, tracksData, endTime, mode) {
-  const isV31 = mode === 'v31', isV40 = mode === 'v40', isV50 = mode === 'v50', isV60 = mode === 'v60', isV61 = mode === 'v61', isV62 = mode === 'v62', isV63 = mode === 'v63', isV64 = mode === 'v64', isV78 = mode === 'v78', isV77 = mode === 'v77' || isV78;
+  const isV31 = mode === 'v31', isV40 = mode === 'v40', isV50 = mode === 'v50', isV60 = mode === 'v60', isV61 = mode === 'v61', isV62 = mode === 'v62', isV63 = mode === 'v63', isV64 = mode === 'v64', isV79 = mode === 'v79', isV77 = mode === 'v77' || isV79;
   const isV62Plus = isV62 || isV63 || isV64 || isV77;
   const isV61Plus = isV61 || isV62Plus;
   const isV6Family = isV60 || isV61Plus;
@@ -474,6 +474,7 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
             actions.push({ acc: accName, type: 'PARTIAL_TP', track: trackId, dir: pos.dir, px: pos.partialPx, pnlUsd: realizedPartUsd, time: toBjtStr(b.closeTime) });
             logEvent({ acc: accName, type: 'PARTIAL_TP', track: trackId, dir: pos.dir, px: pos.partialPx, pnlUsd: realizedPartUsd, barClose: toBjtStr(b.closeTime) });
           }
+          const ema20GapHit = isV79 && (pos.maxFavR || 0) >= 1.2 && pos.barsHeld >= 3 && (pos.dir === 'LONG' ? (b.h < ind.ema20[i]) : (b.l > ind.ema20[i]));
           let stlHit = false;
           if (isV61Plus && (pos.maxFavR || 0) >= 1.2 && pos.barsHeld >= 3) {
             const rngBar = Math.max(1e-9, b.h - b.l);
@@ -485,7 +486,9 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
           const v5Tight = isV5OrV6 && (pos.maxFavR || 0) >= 2.5;
           const trailLine = v5Tight ? ind.ema24[i] : (cfg.trail === 'ema60' ? ind.ema60[i] : ind.ema52[i]);
           const trailName = v5Tight ? 'TRAIL_EMA24_LOCK' : (cfg.trail === 'ema60' ? 'TRAIL_EMA60' : 'TRAIL_EMA52');
-          if (stlHit) {
+          if (ema20GapHit) {
+            exitPx = b.c; reason = 'EMA20_GAP_EXIT';
+          } else if (stlHit) {
             exitPx = b.c; reason = 'STL_GUARD_EMA24';
           } else if (pos.dir === 'LONG') {
             if (b.c < trailLine && pos.barsHeld >= 3) { exitPx = b.c; reason = pos.partialTaken ? `PARTIAL_0.8R+${trailName}` : trailName; }
@@ -627,7 +630,7 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
             }
             const v6Mult = Number((baseV6Mult * invVolMult * volBreakMult * qExtra).toFixed(3));
             const v6Meta = isV6Family ? { dif3, h4Macd: !!h4MacdBull, bodyRatio, sweptLiq: sweptLow, kMult, paMult, smcMult, invVolMult, volBreakMult, v6Mult } : null;
-            sig = { dir: 'LONG', stop, v6Meta, reason: `${trackId}顺势BOS破高 ${swH.price}${isV31 ? ' + 防追高' : isV77 ? ` + ${isV78 ? 'v7.8' : 'v7.7'}机构旗舰(Park逆波${invVolMult}x·量能${volBreakMult}x·综合${v6Mult}x · Mon-Thu · 止损≤2.5%)` : isV64 ? ` + v6.4精控版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日 + 止损≤2.5%)` : isV63 ? ` + v6.3趋势引擎(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日)` : isV62 ? ` + v6.2机构版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日过滤)` : isV61 ? ` + v6.1进化(${v6Mult}x + 防追高≤3.5ATR + 小转大保护)` : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
+            sig = { dir: 'LONG', stop, v6Meta, reason: `${trackId}顺势BOS破高 ${swH.price}${isV31 ? ' + 防追高' : isV77 ? ` + ${isV79 ? 'v7.9' : 'v7.7'}机构旗舰(Park逆波${invVolMult}x·量能${volBreakMult}x·综合${v6Mult}x · Mon-Thu · 止损≤2.5%)` : isV64 ? ` + v6.4精控版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日 + 止损≤2.5%)` : isV63 ? ` + v6.3趋势引擎(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日)` : isV62 ? ` + v6.2机构版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日过滤)` : isV61 ? ` + v6.1进化(${v6Mult}x + 防追高≤3.5ATR + 小转大保护)` : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
           }
         } else if (bear && b.c < swL.price && p.c >= swL.price && b.c < ind.ema52[i] && ind.dif[i] < ind.dea[i]) {
           const zOk = !cfg.zeroAxisFilter || ind.dif[i] < 0 || ind.ema24[i] < ind.ema52[i];
@@ -659,7 +662,7 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
             }
             const v6Mult = Number((baseV6Mult * invVolMult * volBreakMult * qExtra).toFixed(3));
             const v6Meta = isV6Family ? { dif3, h4Macd: !!h4MacdBear, bodyRatio, sweptLiq: sweptHigh, kMult, paMult, smcMult, invVolMult, volBreakMult, v6Mult } : null;
-            sig = { dir: 'SHORT', stop, v6Meta, reason: `${trackId}顺势BOS破低 ${swL.price}${isV31 ? ' + 防追高' : isV77 ? ` + ${isV78 ? 'v7.8' : 'v7.7'}机构旗舰(Park逆波${invVolMult}x·量能${volBreakMult}x·综合${v6Mult}x · Mon-Thu · 止损≤2.5%)` : isV64 ? ` + v6.4精控版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日 + 止损≤2.5%)` : isV63 ? ` + v6.3趋势引擎(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日)` : isV62 ? ` + v6.2机构版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日过滤)` : isV61 ? ` + v6.1进化(${v6Mult}x + 防追高≤3.5ATR + 小转大保护)` : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
+            sig = { dir: 'SHORT', stop, v6Meta, reason: `${trackId}顺势BOS破低 ${swL.price}${isV31 ? ' + 防追高' : isV77 ? ` + ${isV79 ? 'v7.9' : 'v7.7'}机构旗舰(Park逆波${invVolMult}x·量能${volBreakMult}x·综合${v6Mult}x · Mon-Thu · 止损≤2.5%)` : isV64 ? ` + v6.4精控版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日 + 止损≤2.5%)` : isV63 ? ` + v6.3趋势引擎(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日)` : isV62 ? ` + v6.2机构版(${baseV6Mult}x×逆波动${invVolMult}x=${v6Mult}x + 工作日过滤)` : isV61 ? ` + v6.1进化(${v6Mult}x + 防追高≤3.5ATR + 小转大保护)` : isV60 ? ` + v6融合(${v6Mult}x: K动${kMult}·PA${paMult}·SMC${smcMult})` : isV50 ? ' + v5趋势排列+锁利' : isV40 ? ' + 四法PD/K柱' : ''}` };
           }
         }
         if (sig) {
@@ -716,8 +719,8 @@ function advanceAccount(accName, acc, tracksData, endTime, mode) {
 }
 
 function advanceChanHub4h(accName, acc, b4h, i4h, endTime, mode = 'v64') {
-  const isV78 = mode === 'v78';
-  const isV77 = mode === 'v77' || isV78;
+  const isV79 = mode === 'v79';
+  const isV77 = mode === 'v77' || isV79;
   const cbPct = isV77 ? 0.06 : 0.04;
   const trackId = '4h震荡轨';
   const cfg = { boxN: 20, maxSpreadAtr: 1.5, atrBuf: 0.5, tpR: 2.0, minWick: 0.25, maxBars: 42, minStop: 0.005, maxStop: 0.08, riskWeight: 0.8 };
@@ -818,14 +821,14 @@ function advanceChanHub4h(accName, acc, b4h, i4h, endTime, mode = 'v64') {
       let hubMult = Number((invVolMult * sfpVol * acM).toFixed(3));
       if (b.l < loN && b.c > loN && b.c >= b.o && lowerWick >= cfg.minWick && (!isV77 || b.l < bbLo)) {
         const tdPrev = i4h.td.buyCnt[i - 1];
-        const tdM = isV78 && tdPrev <= 1 ? 0.75 : 1.0;
+        const tdM = isV79 && tdPrev <= 1 ? 0.75 : 1.0;
         hubMult = Number((invVolMult * sfpVol * acM * tdM).toFixed(3));
-        sig = { dir: 'LONG', stop: b.l - atrHub * cfg.atrBuf, reason: `4h缠论中枢震荡轨(刺破20根箱底${loN.toFixed(1)}阳线收回+下影${Math.round(lowerWick * 100)}%+0.5ATR防二探+2R止盈${isV77 ? `, BB(20,2σ)外轨刺破${isV78 ? `·TD4(${tdPrev}→${tdM}x)` : ''}·AC1(${acM}x)·SFP量能${sfpVol}x·Park${invVolMult}x` : `, 逆波动${invVolMult}x`})` };
+        sig = { dir: 'LONG', stop: b.l - atrHub * cfg.atrBuf, reason: `4h缠论中枢震荡轨(刺破20根箱底${loN.toFixed(1)}阳线收回+下影${Math.round(lowerWick * 100)}%+0.5ATR防二探+2R止盈${isV77 ? `, BB(20,2σ)外轨刺破${isV79 ? `·TD4(${tdPrev}→${tdM}x)` : ''}·AC1(${acM}x)·SFP量能${sfpVol}x·Park${invVolMult}x` : `, 逆波动${invVolMult}x`})` };
       } else if (b.h > hiN && b.c < hiN && b.c <= b.o && upperWick >= cfg.minWick && (!isV77 || b.h > bbUp)) {
         const tdPrev = i4h.td.sellCnt[i - 1];
-        const tdM = isV78 && tdPrev <= 1 ? 0.75 : 1.0;
+        const tdM = isV79 && tdPrev <= 1 ? 0.75 : 1.0;
         hubMult = Number((invVolMult * sfpVol * acM * tdM).toFixed(3));
-        sig = { dir: 'SHORT', stop: b.h + atrHub * cfg.atrBuf, reason: `4h缠论中枢震荡轨(刺破20根箱顶${hiN.toFixed(1)}阴线收回+上影${Math.round(upperWick * 100)}%+0.5ATR防二探+2R止盈${isV77 ? `, BB(20,2σ)外轨刺破${isV78 ? `·TD4(${tdPrev}→${tdM}x)` : ''}·AC1(${acM}x)·SFP量能${sfpVol}x·Park${invVolMult}x` : `, 逆波动${invVolMult}x`})` };
+        sig = { dir: 'SHORT', stop: b.h + atrHub * cfg.atrBuf, reason: `4h缠论中枢震荡轨(刺破20根箱顶${hiN.toFixed(1)}阴线收回+上影${Math.round(upperWick * 100)}%+0.5ATR防二探+2R止盈${isV77 ? `, BB(20,2σ)外轨刺破${isV79 ? `·TD4(${tdPrev}→${tdM}x)` : ''}·AC1(${acM}x)·SFP量能${sfpVol}x·Park${invVolMult}x` : `, 逆波动${invVolMult}x`})` };
       }
       if (sig) {
         const entry = b.c, initRisk = Math.abs(entry - sig.stop);
@@ -1071,7 +1074,7 @@ function advanceDonchian4h(accName, acc, b4h, i4h, endTime, i1d, m4h_1d) {
 
 function backfillMissingLogic(state, tracksData) {
   const tdMap = Object.fromEntries(tracksData.map(td => [td.trackId, td]));
-  for (const [verKey, acc] of [['v40', state.v40], ['v50', state.v50], ['v60', state.v60], ['v61', state.v61], ['v62', state.v62], ['v63', state.v63], ['v64', state.v64], ['v77', state.v77], ['v78', state.v78]]) {
+  for (const [verKey, acc] of [['v40', state.v40], ['v50', state.v50], ['v60', state.v60], ['v61', state.v61], ['v62', state.v62], ['v63', state.v63], ['v64', state.v64], ['v77', state.v77], ['v79', state.v79]]) {
     if (!acc) continue;
     for (const [trackId, pos] of Object.entries(acc.positions || {})) {
       if (!pos) continue;
@@ -1092,7 +1095,7 @@ function backfillMissingLogic(state, tracksData) {
         pos.maxFavR = Number(maxFav.toFixed(2));
       }
       const lastI = td.bars.length - 1;
-      const v5Tight = (verKey === 'v50' || verKey === 'v60' || verKey === 'v61' || verKey === 'v62' || verKey === 'v63' || verKey === 'v64' || verKey === 'v77' || verKey === 'v78') && (pos.maxFavR || 0) >= 2.5;
+      const v5Tight = (verKey === 'v50' || verKey === 'v60' || verKey === 'v61' || verKey === 'v62' || verKey === 'v63' || verKey === 'v64' || verKey === 'v77' || verKey === 'v79') && (pos.maxFavR || 0) >= 2.5;
       const trailName = v5Tight ? 'EMA24(2.5R锁利)' : (td.cfg.trail === 'ema60' ? 'EMA60' : 'EMA52');
       const trailVal = Number((v5Tight ? td.ind.ema24[lastI] : (td.cfg.trail === 'ema60' ? td.ind.ema60[lastI] : td.ind.ema52[lastI])).toFixed(1));
       pos.liveTrail = {
@@ -1279,17 +1282,18 @@ async function main() {
       state.v77.lastProcessedCloseTime['4h宏观CTA'] = b4h[b4h.length - 1].closeTime;
       logEvent({ type: 'UPGRADE_V71_TO_V77_ACCOUNT', livePrice, joinedAt: toBjtStr(now), initialEquity: INITIAL_EQUITY });
     }
-    if (!state.v78) {
-      state.v78 = mkAcc();
-      state.v78.peakEquity = INITIAL_EQUITY;
-      state.v78.consecLoss = 0;
-      state.v78.positions['4h震荡轨'] = null;
-      state.v78.positions['4h宏观CTA'] = null;
-      state.v78.cooldownBars['4h震荡轨'] = 0;
-      state.v78.lastProcessedCloseTime['4h震荡轨'] = b4h[b4h.length - 1].closeTime;
-      state.v78.lastProcessedCloseTime['4h宏观CTA'] = b4h[b4h.length - 1].closeTime;
-      logEvent({ type: 'ADD_V78_ACCOUNT', livePrice, joinedAt: toBjtStr(now), initialEquity: INITIAL_EQUITY });
+    if (!state.v79) {
+      state.v79 = mkAcc();
+      state.v79.peakEquity = INITIAL_EQUITY;
+      state.v79.consecLoss = 0;
+      state.v79.positions['4h震荡轨'] = null;
+      state.v79.positions['4h宏观CTA'] = null;
+      state.v79.cooldownBars['4h震荡轨'] = 0;
+      state.v79.lastProcessedCloseTime['4h震荡轨'] = b4h[b4h.length - 1].closeTime;
+      state.v79.lastProcessedCloseTime['4h宏观CTA'] = b4h[b4h.length - 1].closeTime;
+      logEvent({ type: 'UPGRADE_V78_TO_V79_ACCOUNT', livePrice, joinedAt: toBjtStr(now), initialEquity: INITIAL_EQUITY });
     }
+    delete state.v78;
     delete state.v71;
     const targetEnd30d = state.startTime + 30 * 86400000;
     if (state.endTime < targetEnd30d) {
@@ -1297,7 +1301,7 @@ async function main() {
       state.endTimeStr = toBjtStr(targetEnd30d);
       logEvent({ type: 'EXTEND_30D_CHALLENGE', newEndTimeStr: state.endTimeStr, extendedAt: toBjtStr(now) });
     }
-    state.challengeName = '30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 / v6.3 / v6.4 / v7.7 / v7.8 九账户同步）';
+    state.challengeName = '30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 / v6.3 / v6.4 / v7.7 / v7.9 九账户同步）';
     delete state.v30;
     delete state.v31;
   }
@@ -1320,10 +1324,10 @@ async function main() {
     ...advanceChanHub4h('v7.7', state.v77, b4h, i4h, state.endTime, 'v77'),
     ...advanceDonchian4h('v7.7', state.v77, b4h, i4h, state.endTime, i1d, m4h_1d)
   ];
-  const a78 = [
-    ...advanceAccount('v7.8', state.v78, tracksData, state.endTime, 'v78'),
-    ...advanceChanHub4h('v7.8', state.v78, b4h, i4h, state.endTime, 'v78'),
-    ...advanceDonchian4h('v7.8', state.v78, b4h, i4h, state.endTime, i1d, m4h_1d)
+  const a79 = [
+    ...advanceAccount('v7.9', state.v79, tracksData, state.endTime, 'v79'),
+    ...advanceChanHub4h('v7.9', state.v79, b4h, i4h, state.endTime, 'v79'),
+    ...advanceDonchian4h('v7.9', state.v79, b4h, i4h, state.endTime, i1d, m4h_1d)
   ];
   backfillMissingLogic(state, tracksData);
 
@@ -1352,17 +1356,17 @@ async function main() {
     v63: summarizeLive(state.v63, livePrice),
     v64: summarizeLive(state.v64, livePrice),
     v77: summarizeLive(state.v77, livePrice),
-    v78: summarizeLive(state.v78, livePrice)
+    v79: summarizeLive(state.v79, livePrice)
   };
   if (state.v77 && state.summary.v77) {
     state.v77.peakEquity = Math.max(state.v77.peakEquity || INITIAL_EQUITY, state.summary.v77.totalEquity);
   }
-  if (state.v78 && state.summary.v78) {
-    state.v78.peakEquity = Math.max(state.v78.peakEquity || INITIAL_EQUITY, state.summary.v78.totalEquity);
+  if (state.v79 && state.summary.v79) {
+    state.v79.peakEquity = Math.max(state.v79.peakEquity || INITIAL_EQUITY, state.summary.v79.totalEquity);
   }
 
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
-  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, v61Eq: state.summary.v61.totalEquity, v62Eq: state.summary.v62.totalEquity, v63Eq: state.summary.v63.totalEquity, v64Eq: state.summary.v64.totalEquity, v77Eq: state.summary.v77.totalEquity, v78Eq: state.summary.v78.totalEquity, actions: a40.length + a50.length + a60.length + a61.length + a62.length + a63.length + a64.length + a77.length + a78.length });
+  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, v61Eq: state.summary.v61.totalEquity, v62Eq: state.summary.v62.totalEquity, v63Eq: state.summary.v63.totalEquity, v64Eq: state.summary.v64.totalEquity, v77Eq: state.summary.v77.totalEquity, v79Eq: state.summary.v79.totalEquity, actions: a40.length + a50.length + a60.length + a61.length + a62.length + a63.length + a64.length + a77.length + a79.length });
 
   console.log(`[30D LIVE PAPER #${state.scanCount}] ${state.lastScanStr} | BTC=${livePrice} | 1d=${state.marketSnapshot.d1Bias} | 4h=${state.marketSnapshot.h4Bias} | 1h=${state.marketSnapshot.h1Bias}`);
   console.log(`  v4.0 四法融合: 净值 ${state.summary.v40.totalEquity}U (${state.summary.v40.returnPct >= 0 ? '+' : ''}${state.summary.v40.returnPct}%) | 持仓 ${state.summary.v40.openPositions.length} | 已平 ${state.summary.v40.closedCount}`);
@@ -1373,8 +1377,8 @@ async function main() {
   console.log(`  v6.3 双引擎版: 净值 ${state.summary.v63.totalEquity}U (${state.summary.v63.returnPct >= 0 ? '+' : ''}${state.summary.v63.returnPct}%) | 持仓 ${state.summary.v63.openPositions.length} | 已平 ${state.summary.v63.closedCount}`);
   console.log(`  v6.4 精控双引擎: 净值 ${state.summary.v64.totalEquity}U (${state.summary.v64.returnPct >= 0 ? '+' : ''}${state.summary.v64.returnPct}%) | 持仓 ${state.summary.v64.openPositions.length} | 已平 ${state.summary.v64.closedCount}`);
   console.log(`  v7.7 机构量化旗舰: 净值 ${state.summary.v77.totalEquity}U (${state.summary.v77.returnPct >= 0 ? '+' : ''}${state.summary.v77.returnPct}%) | 持仓 ${state.summary.v77.openPositions.length} | 已平 ${state.summary.v77.closedCount}`);
-  console.log(`  v7.8 全天候冠军(N3): 净值 ${state.summary.v78.totalEquity}U (${state.summary.v78.returnPct >= 0 ? '+' : ''}${state.summary.v78.returnPct}%) | 持仓 ${state.summary.v78.openPositions.length} | 已平 ${state.summary.v78.closedCount}`);
-  if (a40.length || a50.length || a60.length || a61.length || a62.length || a63.length || a64.length || a77.length || a78.length) console.log('  New Actions:', JSON.stringify([...a40, ...a50, ...a60, ...a61, ...a62, ...a63, ...a64, ...a77, ...a78]));
+  console.log(`  v7.9 全天候冠军(EMA20窟窿): 净值 ${state.summary.v79.totalEquity}U (${state.summary.v79.returnPct >= 0 ? '+' : ''}${state.summary.v79.returnPct}%) | 持仓 ${state.summary.v79.openPositions.length} | 已平 ${state.summary.v79.closedCount}`);
+  if (a40.length || a50.length || a60.length || a61.length || a62.length || a63.length || a64.length || a77.length || a79.length) console.log('  New Actions:', JSON.stringify([...a40, ...a50, ...a60, ...a61, ...a62, ...a63, ...a64, ...a77, ...a79]));
 }
 
 main().catch(e => { console.error(e); process.exit(1); });
