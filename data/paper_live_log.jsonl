@@ -177,3 +177,5 @@
 {"bjt":"2027-01-01 04:09","acc":"v6.3","type":"CLOSE","track":"1h主轨","dir":"LONG","exitPx":49647.44,"totalNetR":-0.045,"pnlUsd":-5.57,"reason":"STL_GUARD_EMA24","barClose":"2026-12-31 23:59"}
 {"bjt":"2027-01-01 04:09","type":"SCAN","scanCount":72,"livePrice":49253.9,"v40Eq":9979.89,"v50Eq":9645.98,"v60Eq":9720.19,"v61Eq":9809.82,"v62Eq":9810.38,"v63Eq":9810.38,"v64Eq":9865.59,"v77Eq":9739.8,"actions":7}
 {"bjt":"2027-01-01 09:35","type":"SCAN","scanCount":73,"livePrice":49193,"v40Eq":9979.89,"v50Eq":9645.98,"v60Eq":9720.19,"v61Eq":9809.82,"v62Eq":9810.38,"v63Eq":9810.38,"v64Eq":9865.59,"v77Eq":9737.11,"actions":0}
+{"bjt":"2027-01-01 14:04","type":"ADD_V78_ACCOUNT","livePrice":49212.9,"joinedAt":"2027-01-01 14:04","initialEquity":10000}
+{"bjt":"2027-01-01 14:04","type":"SCAN","scanCount":74,"livePrice":49212.9,"v40Eq":9979.89,"v50Eq":9645.98,"v60Eq":9720.19,"v61Eq":9809.82,"v62Eq":9810.38,"v63Eq":9810.38,"v64Eq":9865.59,"v77Eq":9737.99,"v78Eq":10000,"actions":0}

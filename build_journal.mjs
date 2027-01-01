@@ -27,9 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77;
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s78 = lv.summary.v78;
 
   const versions = [
+    { key: 'v78', name: 'v7.8 全天候机构冠军 (N3·1.45%·50/50全正)', short: 'v7.8机构冠军N3', icon: '🏆', color: '#f59e0b', s: s78 },
     { key: 'v77', name: 'v7.7 全天候机构旗舰 (1.45%·50/50全正)', short: 'v7.7机构旗舰CTA', icon: '👑', color: '#facc15', s: s77 },
     { key: 'v64', name: 'v6.4 精控双引擎 (止损≤2.5%+4h震荡)', short: 'v6.4精控双引擎', icon: '🎯', color: '#38bdf8', s: s64 },
     { key: 'v63', name: 'v6.3 双引擎全天候 (趋势+4h震荡)', short: 'v6.3双引擎版', icon: '🚀', color: '#f97316', s: s63 },
@@ -298,6 +299,7 @@ export function buildJournalArtifacts(lv) {
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
+    <button class="fbtn" data-fver="v78" onclick="setVer('v78', this)">🏆 v7.8 机构冠军 (${items.filter(x => x.verKey === 'v78').length})</button>
     <button class="fbtn" data-fver="v77" onclick="setVer('v77', this)">👑 v7.7 机构旗舰 (${items.filter(x => x.verKey === 'v77').length})</button>
     <button class="fbtn" data-fver="v64" onclick="setVer('v64', this)">🎯 v6.4 精控双引擎 (${items.filter(x => x.verKey === 'v64').length})</button>
     <button class="fbtn" data-fver="v63" onclick="setVer('v63', this)">🚀 v6.3 双引擎 (${items.filter(x => x.verKey === 'v63').length})</button>
@@ -402,7 +404,8 @@ export function buildJournalArtifacts(lv) {
     `> 更新时间：${lv.lastScanStr}（第 #${lv.scanCount} 次巡检）｜ 币安 BTCUSDT 实时价：**${lv.livePrice}** ｜ 4h 背景：${lv.marketSnapshot.h4Bias} ｜ 1h 背景：${lv.marketSnapshot.h1Bias}`,
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
-    `## 八账户当前总览`,
+    `## 九账户当前总览`,
+    ...(s78 ? [`- **🏆 v7.8 全天候机构冠军 (N3·1.45%·50/50全正)**：${s78.totalEquity} U (${s78.returnPct >= 0 ? '+' : ''}${s78.returnPct}%) ｜ 持仓 ${s78.openPositions.length} 笔 ｜ 已平 ${s78.closedCount} 笔`] : []),
     ...(s77 ? [`- **👑 v7.7 全天候机构旗舰 (1.45%·50/50全正)**：${s77.totalEquity} U (${s77.returnPct >= 0 ? '+' : ''}${s77.returnPct}%) ｜ 持仓 ${s77.openPositions.length} 笔 ｜ 已平 ${s77.closedCount} 笔`] : []),
     ...(s64 ? [`- **🎯 v6.4 精控双引擎 (止损≤2.5%+4h震荡)**：${s64.totalEquity} U (${s64.returnPct >= 0 ? '+' : ''}${s64.returnPct}%) ｜ 持仓 ${s64.openPositions.length} 笔 ｜ 已平 ${s64.closedCount} 笔`] : []),
     ...(s63 ? [`- **🚀 v6.3 双引擎全天候 (趋势+4h震荡)**：${s63.totalEquity} U (${s63.returnPct >= 0 ? '+' : ''}${s63.returnPct}%) ｜ 持仓 ${s63.openPositions.length} 笔 ｜ 已平 ${s63.closedCount} 笔`] : []),
