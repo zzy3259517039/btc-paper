@@ -1,14 +1,14 @@
 {
-  "challengeName": "30 天前瞻实时模拟实战（v4.0 / v5.0 / v6.0 / v6.1 / v6.2 / v6.3 / v6.4 / v7.7 / v7.9 九账户同步）",
+  "challengeName": "30 天前瞻实时模拟实战（v4.0 ~ v8.0-BPB 十账户同步）",
   "startTime": 1797878860888,
   "startTimeStr": "2026-12-22 02:47",
   "endTime": 1800470860888,
   "endTimeStr": "2027-01-21 02:47",
   "riskProfile": "推荐进阶三轨 (2h 1.5% / 1h 1.5% / 30m 0.9%，并发极值 3.9% ≤ 5%)",
-  "scanCount": 75,
-  "lastScanTime": 1798788480493,
-  "lastScanStr": "2027-01-01 15:28",
-  "livePrice": 49309.6,
+  "scanCount": 76,
+  "lastScanTime": 1798790139990,
+  "lastScanStr": "2027-01-01 15:55",
+  "livePrice": 49430.7,
   "marketSnapshot": {
     "d1Bias": "空头 (<EMA52)",
     "d1Ema52": 54699.2,
@@ -16,8 +16,8 @@
     "h4Ema52": 48755.1,
     "h1Bias": "空头 (<EMA52)",
     "h1Ema52": 49497.4,
-    "m30Ema52": 49572.8,
-    "lastClosed30m": "2027-01-01 14:59"
+    "m30Ema52": 49562.5,
+    "lastClosed30m": "2027-01-01 15:29"
   },
   "summary": {
     "v40": {
@@ -2778,9 +2778,9 @@
     },
     "v77": {
       "realizedEquity": 9825.8,
-      "floatingUsd": -83.54,
-      "totalEquity": 9742.26,
-      "returnPct": -2.58,
+      "floatingUsd": -78.18,
+      "totalEquity": 9747.62,
+      "returnPct": -2.52,
       "closedCount": 1,
       "wins": 0,
       "losses": 1,
@@ -2815,9 +2815,9 @@
             "lockedProfit": false,
             "triggerDesc": "4h收盘跌破 40根低点 47616.2 或触及止损 48167"
           },
-          "livePrice": 49309.6,
-          "unrealizedR": -0.64,
-          "unrealizedUsd": -83.54
+          "livePrice": 49430.7,
+          "unrealizedR": -0.6,
+          "unrealizedUsd": -78.18
         }
       ],
       "trades": [
@@ -2927,6 +2927,18 @@
       "winRate": 0,
       "openPositions": [],
       "trades": []
+    },
+    "v80": {
+      "realizedEquity": 10000,
+      "floatingUsd": 0,
+      "totalEquity": 10000,
+      "returnPct": 0,
+      "closedCount": 0,
+      "wins": 0,
+      "losses": 0,
+      "winRate": 0,
+      "openPositions": [],
+      "trades": []
     }
   },
   "v40": {
@@ -2945,7 +2957,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999
+      "30m短轨": 1798788599999
     },
     "trades": [
       {
@@ -4011,7 +4023,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999
+      "30m短轨": 1798788599999
     },
     "trades": [
       {
@@ -4368,7 +4380,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999
+      "30m短轨": 1798788599999
     },
     "trades": [
       {
@@ -4766,7 +4778,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999
+      "30m短轨": 1798788599999
     },
     "trades": [
       {
@@ -5075,7 +5087,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999
+      "30m短轨": 1798788599999
     },
     "trades": [
       {
@@ -5386,7 +5398,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999,
+      "30m短轨": 1798788599999,
       "4h震荡轨": 1798775999999
     },
     "trades": [
@@ -5698,7 +5710,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999,
+      "30m短轨": 1798788599999,
       "4h震荡轨": 1798775999999
     },
     "trades": [
@@ -5851,7 +5863,7 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999,
+      "30m短轨": 1798788599999,
       "4h震荡轨": 1798775999999,
       "4h宏观CTA": 1798775999999
     },
@@ -5978,12 +5990,43 @@
     "lastProcessedCloseTime": {
       "2h波段轨": 1798783199999,
       "1h主轨": 1798786799999,
-      "30m短轨": 1798786799999,
+      "30m短轨": 1798788599999,
       "4h震荡轨": 1798775999999,
       "4h宏观CTA": 1798775999999
     },
     "trades": [],
     "peakEquity": 10000,
     "consecLoss": 0
+  },
+  "v80": {
+    "startEquity": 10000,
+    "equity": 10000,
+    "positions": {
+      "2h波段轨": null,
+      "1h主轨": null,
+      "30m短轨": null,
+      "4h震荡轨": null,
+      "4h宏观CTA": null,
+      "2h回踩BPB轨": null
+    },
+    "cooldownBars": {
+      "2h波段轨": 0,
+      "1h主轨": 0,
+      "30m短轨": 0,
+      "4h震荡轨": 0,
+      "2h回踩BPB轨": 0
+    },
+    "lastProcessedCloseTime": {
+      "2h波段轨": 1798783199999,
+      "1h主轨": 1798786799999,
+      "30m短轨": 1798788599999,
+      "4h震荡轨": 1798775999999,
+      "4h宏观CTA": 1798775999999,
+      "2h回踩BPB轨": 1798783199999
+    },
+    "trades": [],
+    "peakEquity": 10000,
+    "consecLoss": 0,
+    "bpbPend": null
   }
 }

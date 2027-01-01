@@ -23,6 +23,8 @@ const d77Path = path.join(WORK_DIR, 'data/backtest_v77_result.json');
 const d77 = fs.existsSync(d77Path) ? JSON.parse(fs.readFileSync(d77Path, 'utf8')) : null;
 const d79Path = path.join(WORK_DIR, 'data/backtest_v79_result.json');
 const d79 = fs.existsSync(d79Path) ? JSON.parse(fs.readFileSync(d79Path, 'utf8')) : null;
+const d80Path = path.join(WORK_DIR, 'data/backtest_v80_result.json');
+const d80 = fs.existsSync(d80Path) ? JSON.parse(fs.readFileSync(d80Path, 'utf8')) : null;
 const livePath = path.join(WORK_DIR, 'data/paper_live_state.json');
 const live = fs.existsSync(livePath) ? JSON.parse(fs.readFileSync(livePath, 'utf8')) : null;
 
@@ -57,10 +59,10 @@ function buildSvg(c10, c15, c20, c15s, isV77 = false) {
   </svg>`;
 }
 
-const badgeCls = t => (t || '').includes('滚仓') ? 'tpyr' : (t === '4h宏观CTA' ? 'tcta' : (t === '4h震荡轨' ? 't4h' : (t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30'))));
+const badgeCls = t => (t || '').includes('滚仓') ? 'tpyr' : (t === '2h回踩BPB轨' ? 'tbpb' : (t === '4h宏观CTA' ? 'tcta' : (t === '4h震荡轨' ? 't4h' : (t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30')))));
 
 function renderPanel(d, id, bannerHtml, maxLText) {
-  const isV77 = id === 'panel-v77' || id === 'panel-v79';
+  const isV77 = id === 'panel-v77' || id === 'panel-v79' || id === 'panel-v80';
   const liveHtml = d.livePositions.length
     ? d.livePositions.map(p => {
         const riskUsd = Math.round(150 * p.riskWeight);
@@ -102,7 +104,7 @@ function renderPanel(d, id, bannerHtml, maxLText) {
         <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">0.20% 高成本压力测试：+${d.overall.stressWeightedR}R</div>
       </div>
       <div class="card">
-        <h3>${id === 'panel-v79' ? '旗舰冠军 v7.9 (1.45% · EMA20窟窿锁利 · 净≤3.5x/总≤4.5x)' : isV77 ? '旗舰稳健档 J7 (1.45% · 净≤3.5x/总≤4.5x)' : '推荐进阶三轨 (1.5%/1.5%/0.9%)'}</h3>
+        <h3>${id === 'panel-v80' ? '六轨旗舰 v8.0-BPB (1.45% · +YTC BPB 2H · 5年61.8x/插针29.7%)' : id === 'panel-v79' ? '旗舰冠军 v7.9 (1.45% · EMA20窟窿锁利 · 净≤3.5x/总≤4.5x)' : isV77 ? '旗舰稳健档 J7 (1.45% · 净≤3.5x/总≤4.5x)' : '推荐进阶三轨 (1.5%/1.5%/0.9%)'}</h3>
         <div class="big blue">${d.curves.c15.finalEquity} U</div>
         <div style="font-size:12px;color:var(--muted);margin-top:6px;">540 天收益：+${d.curves.c15.returnPct}% ｜ 最大回撤：${d.curves.c15.maxDrawdownPct}%</div>
         <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">${isV77 ? `30m插针DD ${d.curves.c15.maxDrawdownWickPct}% ｜ 1.50%进取档 ${d.curves.c20.finalEquity} U` : `并发极值止损 3.9% ≤ 5% ｜ 进取档 ${d.curves.c20.finalEquity} U`}</div>
@@ -124,6 +126,7 @@ function renderPanel(d, id, bannerHtml, maxLText) {
           <tr><td><span class="badge t30">30m 中短轨</span></td><td>4h+1h EMA52 + 30m BOS + 零轴过滤 + 30m EMA60 跟踪 (0.6×)</td><td>${d.track30m.count}</td><td>${d.track30m.wins}/${d.track30m.losses}</td><td>${d.track30m.winRate}%</td><td class="green"><strong>+${d.track30m.weightedR}R</strong></td><td class="green">+${d.track30m.stressWeightedR}R</td><td>${d.track30m.pf}</td></tr>
           ${d.track4hHub ? `<tr><td><span class="badge t4h">4h 缠论震荡轨</span></td><td>4h 均线缠绕(≤1.5ATR) + 20根箱体扫损收回 + 0.5ATR防二探 + 2R止盈 (0.8×, 7×24)</td><td>${d.track4hHub.count}</td><td>${d.track4hHub.wins}/${d.track4hHub.losses}</td><td>${d.track4hHub.winRate}%</td><td class="green"><strong>+${d.track4hHub.weightedR}R</strong></td><td class="green">+${d.track4hHub.stressWeightedR}R</td><td>${d.track4hHub.pf}</td></tr>` : ''}
           ${d.track4hCta ? `<tr><td><span class="badge tcta">4h 宏观CTA轨</span></td><td>4h Donchian 80根突破 + 3ATR止损 + ≥2R切20根锁利 + 放量加权 + ≥1.5R滚仓 (0.8×, 7×24)</td><td>${d.track4hCta.count}</td><td>${d.track4hCta.wins}/${d.track4hCta.losses}</td><td>${d.track4hCta.winRate}%</td><td class="green"><strong>+${d.track4hCta.weightedR}R</strong></td><td class="green">+${d.track4hCta.stressWeightedR}R</td><td>${d.track4hCta.pf}</td></tr>` : ''}
+          ${d.track2hBpb ? `<tr><td><span class="badge tbpb">2h 回踩BPB轨</span></td><td>YTC 突破→回踩不破箱体→二次突破(2h空仓且净杠杆≤0.5x补位, 0.35×, 5年独立PF 1.99)</td><td>${d.track2hBpb.count}</td><td>${d.track2hBpb.wins}/${d.track2hBpb.losses}</td><td>${d.track2hBpb.winRate}%</td><td class="${d.track2hBpb.weightedR >= 0 ? 'green' : 'red'}"><strong>${d.track2hBpb.weightedR >= 0 ? '+' : ''}${d.track2hBpb.weightedR}R</strong></td><td class="${d.track2hBpb.stressWeightedR >= 0 ? 'green' : 'red'}">${d.track2hBpb.stressWeightedR >= 0 ? '+' : ''}${d.track2hBpb.stressWeightedR}R</td><td>${d.track2hBpb.pf}</td></tr>` : ''}
           ${d.trackPyramid ? `<tr><td><span class="badge tpyr">金字塔滚仓子单</span></td><td>肥宅/比特皇浮盈滚仓(+0.5x，子单独立止损在母单成本，不动母单止损)</td><td>${d.trackPyramid.count}</td><td>${d.trackPyramid.wins}/${d.trackPyramid.losses}</td><td>${d.trackPyramid.winRate}%</td><td class="green"><strong>+${d.trackPyramid.weightedR}R</strong></td><td class="green">+${d.trackPyramid.stressWeightedR}R</td><td>${d.trackPyramid.pf}</td></tr>` : ''}
           <tr><td><strong>Era 1（盲测 1）</strong></td><td>${d.eraLabels.era1}</td><td>${d.eras.era1.count}</td><td>${d.eras.era1.wins}/${d.eras.era1.losses}</td><td>${d.eras.era1.winRate}%</td><td class="green"><strong>+${d.eras.era1.weightedR}R</strong></td><td class="green">+${d.eras.era1.stressWeightedR}R</td><td>${d.eras.era1.pf}</td></tr>
           <tr><td><strong>Era 2（盲测 2）</strong></td><td>${d.eraLabels.era2}</td><td>${d.eras.era2.count}</td><td>${d.eras.era2.wins}/${d.eras.era2.losses}</td><td>${d.eras.era2.winRate}%</td><td class="green"><strong>+${d.eras.era2.weightedR}R</strong></td><td class="green">+${d.eras.era2.stressWeightedR}R</td><td>${d.eras.era2.pf}</td></tr>
@@ -153,6 +156,7 @@ const b63Text = d63 ? `<strong>🚀 v6.3 双引擎全天候版（v6.2 趋势3轨
 const b64Text = d64 ? `<strong>🎯 v6.4 精控双引擎版（v6.3 基底 + 趋势三轨止损硬帽 ≤2.5%，过滤宽止损追高单）：</strong>540 天精选 <strong>${d64.overall.count} 笔</strong>，胜率跃升至 <strong>${d64.overall.winRate}%</strong>，PF <strong>${d64.overall.pf}</strong>，进阶档再破新高 <strong>${d64.curves.c15.finalEquity} U (+${d64.curves.c15.returnPct}%)</strong>、回撤再降至 <strong>${d64.curves.c15.maxDrawdownPct}%</strong>（0.20% 压力测试破 5 万达 <strong>${d64.curves.c15Stress.finalEquity} U</strong>）；5 年严审飙至 <strong>+530.1%</strong>（30m MTM 回撤 30.8%，2022–2025 四年翻正至 +39.9%）！` : '';
 const b77Text = d77 ? `<strong>👑 v7.7 全天候机构量化旗舰版 (J7 · 1.45% 单笔风险 · 净≤3.5x/总≤4.5x · 5轨三引擎 + Parkinson极值波动 + BB-KC/ER14/TSMOM/NR7/GH90/Minervini缩量 + 4h SFP双门禁 + 连亏≥3降速)：</strong>540 天共 <strong>${d77.overall.count} 笔</strong>（含 ${d77.trackPyramid ? d77.trackPyramid.count : 0} 笔滚仓），<strong>PF ${d77.overall.pf}</strong>，旗舰 1.45% 档高达 <strong>${d77.curves.c15.finalEquity} U (+${d77.curves.c15.returnPct}%)</strong>，平仓 DD 压降至 <strong>${d77.curves.c15.maxDrawdownPct}%</strong>（0.20% 压力测试 <strong>${d77.curves.c15Stress.finalEquity} U</strong>）；5 年严审高达 <strong>+4,853%（49.53 倍）</strong>，50 组滚动 365 天历史性达成 <strong>50/50 (100% 全正，最差 +2%)</strong>，最低保证金率 26% 零强平！` : '';
 const b79Text = d79 ? `<strong>🏆 v7.9 全天候机构量化总冠军 (1.45% 单笔风险 · v7.8 全栈 + 趋势3轨「EMA20 均线窟窿」主动锁利退出 · 零杠杆膨胀)：</strong>540 天共 <strong>${d79.overall.count} 笔</strong>（胜率 ${d79.overall.winRate}% · 含 ${d79.trackPyramid ? d79.trackPyramid.count : 0} 笔滚仓），<strong>PF ${d79.overall.pf}</strong>，旗舰 1.45% 档高达 <strong>${d79.curves.c15.finalEquity} U (+${d79.curves.c15.returnPct}%)</strong>，平仓 DD <strong>${d79.curves.c15.maxDrawdownPct}%</strong>（0.20% 压力测试 <strong>${d79.curves.c15Stress.finalEquity} U</strong>）；5 年完整牛熊逼近 59 倍达 <strong>+5,786%（58.86 倍）</strong>、平仓 DD 压降至 <strong>25.7%</strong>，砍掉 25% 浮盈倒亏单，连续 5 年全面超越 v7.8 且 50 组滚动 365 天保持 <strong>50/50 (100% 全正，最差 +5%)</strong>！` : '';
+const b80Text = d80 ? `<strong>⚡ v8.0-BPB 六轨全天候旗舰版 (1.45% 单笔风险 · v7.9 五轨 + 第 6 轨 YTC BPB 2H 空窗顺势回调补位 · 5年首破61.8倍 / 30m插针DD首破30%)：</strong>540 天共 <strong>${d80.overall.count} 笔</strong>（胜率 ${d80.overall.winRate}%），<strong>PF ${d80.overall.pf}</strong>，旗舰 1.45% 档 <strong>${d80.curves.c15.finalEquity} U (+${d80.curves.c15.returnPct}%)</strong>，平仓 DD <strong>${d80.curves.c15.maxDrawdownPct}%</strong>（0.20% 压力 <strong>${d80.curves.c15Stress.finalEquity} U</strong>）；5 年完整牛熊首次突破 60 倍达 <strong>+6,080%（61.80 倍）</strong>、平仓 DD 降至 <strong>24.6%</strong>、30m 插针 DD 首次跌破 30% 至 <strong>29.7%</strong>，2022–2025 四年跃升至 <strong>+487%</strong>，50 组滚动 365 天 <strong>50/50 (100% 全正，最差 +7%)</strong>！` : '';
 
 function buildLiveChallengeHtml(lv) {
   if (!lv) return '';
@@ -171,8 +175,8 @@ function buildLiveChallengeHtml(lv) {
     all.sort((a, b) => (a.entryTimeStr || '').localeCompare(b.entryTimeStr || '') || (trackOrder(a.track) - trackOrder(b.track)));
     all.forEach((x, i) => seqMap.set(x.id, i + 1));
   };
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79;
-  buildSeqFor(s40, 'v40'); buildSeqFor(s50, 'v50'); buildSeqFor(s60, 'v60'); buildSeqFor(s61, 'v61'); buildSeqFor(s62, 'v62'); buildSeqFor(s63, 'v63'); buildSeqFor(s64, 'v64'); buildSeqFor(s77, 'v77'); buildSeqFor(s79, 'v79');
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79, s80 = lv.summary.v80;
+  buildSeqFor(s40, 'v40'); buildSeqFor(s50, 'v50'); buildSeqFor(s60, 'v60'); buildSeqFor(s61, 'v61'); buildSeqFor(s62, 'v62'); buildSeqFor(s63, 'v63'); buildSeqFor(s64, 'v64'); buildSeqFor(s77, 'v77'); buildSeqFor(s79, 'v79'); buildSeqFor(s80, 'v80');
 
   const renderPosList = (list, verKey) => list.length ? list.map(p => {
     const tp08 = Number((p.dir === 'LONG' ? p.entry + 0.8 * p.initRisk : p.entry - 0.8 * p.initRisk).toFixed(1));
@@ -204,7 +208,8 @@ function buildLiveChallengeHtml(lv) {
     ...(s63 ? s63.trades.map(t => ({ ...t, ver: 'v6.3双引擎版', verKey: 'v63' })) : []),
     ...(s64 ? s64.trades.map(t => ({ ...t, ver: 'v6.4精控双引擎', verKey: 'v64' })) : []),
     ...(s77 ? s77.trades.map(t => ({ ...t, ver: 'v7.7机构旗舰CTA', verKey: 'v77' })) : []),
-    ...(s79 ? s79.trades.map(t => ({ ...t, ver: 'v7.9机构冠军', verKey: 'v79' })) : [])
+    ...(s79 ? s79.trades.map(t => ({ ...t, ver: 'v7.9机构冠军', verKey: 'v79' })) : []),
+    ...(s80 ? s80.trades.map(t => ({ ...t, ver: 'v8.0-BPB六轨', verKey: 'v80' })) : [])
   ].sort((a, b) => (b.exitTimeStr || '').localeCompare(a.exitTimeStr || ''));
 
   const formatDur = (sStr, eStr) => {
@@ -226,7 +231,7 @@ function buildLiveChallengeHtml(lv) {
 
   return `<div class="section" style="border:1.5px solid #0284c7;background:linear-gradient(180deg,#10203a 0%,#131c31 100%);">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v4.0 ~ v7.8 九账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
+      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v4.0 ~ v8.0-BPB 十账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="journal.html" style="display:inline-block;text-decoration:none;background:#ca8a04;color:#fff;padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:700;">📖 打开逐笔做单逻辑复盘页 →</a>
         <div style="font-size:12.5px;color:#cbd5e1;">
@@ -278,6 +283,12 @@ function buildLiveChallengeHtml(lv) {
         <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s63.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v63">${s63.floatingUsd >= 0 ? '+' : ''}${s63.floatingUsd}U</span> ｜ 已平：${s63.closedCount}笔 (胜率 ${s63.winRate}%)</div>
         ${renderPosList(s63.openPositions, 'v63')}
       </div>` : ''}
+      ${s80 ? `<div class="card" style="border-color:#ec4899;box-shadow:0 0 0 1.5px rgba(236,72,153,0.45);">
+        <h3>⚡ v8.0-BPB 六轨旗舰 (+YTC BPB·5年61.8x/插针29.7%) · 实时PK (10,000U起)</h3>
+        <div id="acc-eq-v80" class="big ${s80.returnPct >= 0 ? 'green' : 'red'}">${s80.totalEquity} U <span style="font-size:14px;">(${s80.returnPct >= 0 ? '+' : ''}${s80.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s80.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v80">${s80.floatingUsd >= 0 ? '+' : ''}${s80.floatingUsd}U</span> ｜ 已平：${s80.closedCount}笔 (胜率 ${s80.winRate}%)</div>
+        ${renderPosList(s80.openPositions, 'v80')}
+      </div>` : ''}
       ${s79 ? `<div class="card" style="border-color:#f59e0b;box-shadow:0 0 0 1.5px rgba(245,158,11,0.45);">
         <h3>🏆 v7.9 全天候机构冠军 (EMA20窟窿·1.45%·50/50全正) · 实时PK (10,000U起)</h3>
         <div id="acc-eq-v79" class="big ${s79.returnPct >= 0 ? 'green' : 'red'}">${s79.totalEquity} U <span style="font-size:14px;">(${s79.returnPct >= 0 ? '+' : ''}${s79.returnPct}%)</span></div>
@@ -307,7 +318,8 @@ function buildLiveChallengeHtml(lv) {
         v63: s63 ? { realized: s63.realizedEquity, pos: s63.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
         v64: s64 ? { realized: s64.realizedEquity, pos: s64.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
         v77: s77 ? { realized: s77.realizedEquity, pos: s77.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
-        v79: s79 ? { realized: s79.realizedEquity, pos: s79.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null
+        v79: s79 ? { realized: s79.realizedEquity, pos: s79.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
+        v80: s80 ? { realized: s80.realizedEquity, pos: s80.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null
       })};
     </script>
     ${closedHtml}
@@ -319,7 +331,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>BTC 模拟交易工作台（九版本对照 + 30天前瞻实战）</title>
+<title>BTC 模拟交易工作台（十版本对照 + 30天前瞻实战）</title>
 <style>
   :root { --bg:#0b1120; --card:#131c31; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --orange:#f97316; --gold:#eab308; }
   * { box-sizing:border-box; }
@@ -342,6 +354,7 @@ const html = `<!DOCTYPE html>
   .tab.active-64 { background:#2563eb; color:#fff; }
   .tab.active-77 { background:#ca8a04; color:#fff; }
   .tab.active-79 { background:#d97706; color:#fff; }
+  .tab.active-80 { background:#db2777; color:#fff; }
   .panel { display:none; }
   .panel.show { display:block; }
   .ok { background:#0c291e; border:1px solid #15803d; color:#bbf7d0; padding:12px 16px; border-radius:10px; font-size:13px; margin-bottom:18px; }
@@ -357,7 +370,7 @@ const html = `<!DOCTYPE html>
   th { color:var(--muted); white-space:nowrap; }
   .seq-tag { display:inline-block; background:#f59e0b; color:#0b1120; padding:1px 6px; border-radius:5px; font-size:11px; font-weight:800; margin-right:4px; }
   .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }
-  .t4h { background:#7c2d12; color:#fdba74; } .tcta { background:#14532d; color:#86efac; } .tpyr { background:#831843; color:#f9a8d4; } .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
+  .t4h { background:#7c2d12; color:#fdba74; } .tcta { background:#14532d; color:#86efac; } .tbpb { background:#831843; color:#fbcfe8; } .tpyr { background:#831843; color:#f9a8d4; } .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
   @media (max-width:680px) {
     body { padding:12px; }
     h1 { font-size:18px; }
@@ -373,9 +386,10 @@ const html = `<!DOCTYPE html>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>BTC 模拟交易与回测工作台（九版本对照 + 30天前瞻实战）</h1>
+    <h1>BTC 模拟交易与回测工作台（十版本对照 + 30天前瞻实战）</h1>
     <div class="tabs">
-      ${d79 ? `<button id="btn79" class="tab active-79" onclick="switchTab('v79')">🏆 v7.9 机构冠军 (+${Math.round(d79.curves.c15.returnPct)}% / DD ${d79.curves.c15.maxDrawdownPct}%)</button>` : ''}
+      ${d80 ? `<button id="btn80" class="tab active-80" onclick="switchTab('v80')">⚡ v8.0-BPB 六轨 (+${Math.round(d80.curves.c15.returnPct)}% / 5年61.8x)</button>` : ''}
+      ${d79 ? `<button id="btn79" class="tab${d80 ? '' : ' active-79'}" onclick="switchTab('v79')">🏆 v7.9 机构冠军 (+${Math.round(d79.curves.c15.returnPct)}% / DD ${d79.curves.c15.maxDrawdownPct}%)</button>` : ''}
       ${d77 ? `<button id="btn77" class="tab${d79 ? '' : ' active-77'}" onclick="switchTab('v77')">👑 v7.7 机构旗舰 (+${Math.round(d77.curves.c15.returnPct)}% / DD ${d77.curves.c15.maxDrawdownPct}%)</button>` : ''}
       ${d64 ? `<button id="btn64" class="tab${d77 ? '' : ' active-64'}" onclick="switchTab('v64')">🎯 v6.4 精控双引擎 (PF ${d64.overall.pf} / DD ${d64.curves.c15.maxDrawdownPct}%)</button>` : ''}
       ${d63 ? `<button id="btn63" class="tab${d64 ? '' : ' active-63'}" onclick="switchTab('v63')">🚀 v6.3 双引擎全天候 (PF ${d63.overall.pf} / DD ${d63.curves.c15.maxDrawdownPct}%)</button>` : ''}
@@ -390,6 +404,7 @@ const html = `<!DOCTYPE html>
 
   ${buildLiveChallengeHtml(live)}
 
+  ${d80 ? renderPanel(d80, 'panel-v80', b80Text, String(d80.overall.maxConsecLoss)) : ''}
   ${d79 ? renderPanel(d79, 'panel-v79', b79Text, String(d79.overall.maxConsecLoss)) : ''}
   ${d77 ? renderPanel(d77, 'panel-v77', b77Text, String(d77.overall.maxConsecLoss)) : ''}
   ${d64 ? renderPanel(d64, 'panel-v64', b64Text, String(d64.overall.maxConsecLoss)) : ''}
@@ -402,6 +417,7 @@ const html = `<!DOCTYPE html>
 </div>
 <script>
   function switchTab(id) {
+    if (document.getElementById('panel-v80')) document.getElementById('panel-v80').classList.toggle('show', id === 'v80');
     if (document.getElementById('panel-v79')) document.getElementById('panel-v79').classList.toggle('show', id === 'v79');
     if (document.getElementById('panel-v77')) document.getElementById('panel-v77').classList.toggle('show', id === 'v77');
     if (document.getElementById('panel-v64')) document.getElementById('panel-v64').classList.toggle('show', id === 'v64');
@@ -411,6 +427,7 @@ const html = `<!DOCTYPE html>
     if (document.getElementById('panel-v60')) document.getElementById('panel-v60').classList.toggle('show', id === 'v60');
     if (document.getElementById('panel-v50')) document.getElementById('panel-v50').classList.toggle('show', id === 'v50');
     document.getElementById('panel-v40').classList.toggle('show', id === 'v40');
+    if (document.getElementById('btn80')) document.getElementById('btn80').className = 'tab' + (id === 'v80' ? ' active-80' : '');
     if (document.getElementById('btn79')) document.getElementById('btn79').className = 'tab' + (id === 'v79' ? ' active-79' : '');
     if (document.getElementById('btn77')) document.getElementById('btn77').className = 'tab' + (id === 'v77' ? ' active-77' : '');
     if (document.getElementById('btn64')) document.getElementById('btn64').className = 'tab' + (id === 'v64' ? ' active-64' : '');
@@ -421,7 +438,7 @@ const html = `<!DOCTYPE html>
     if (document.getElementById('btn50')) document.getElementById('btn50').className = 'tab' + (id === 'v50' ? ' active-50' : '');
     document.getElementById('btn40').className = 'tab' + (id === 'v40' ? ' active-40' : '');
   }
-  switchTab(${d79 ? "'v79'" : d77 ? "'v77'" : d64 ? "'v64'" : d63 ? "'v63'" : d62 ? "'v62'" : d61 ? "'v61'" : d60 ? "'v60'" : d50 ? "'v50'" : "'v40'"});
+  switchTab(${d80 ? "'v80'" : d79 ? "'v79'" : d77 ? "'v77'" : d64 ? "'v64'" : d63 ? "'v63'" : d62 ? "'v62'" : d61 ? "'v61'" : d60 ? "'v60'" : d50 ? "'v50'" : "'v40'"});
 
   async function fetchLiveTick() {
     let px = null, src = '';

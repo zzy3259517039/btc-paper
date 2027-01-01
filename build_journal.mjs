@@ -27,9 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79;
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79, s80 = lv.summary.v80;
 
   const versions = [
+    { key: 'v80', name: 'v8.0-BPB 六轨全天候旗舰 (+YTC BPB·5年61.8x/插针29.7%)', short: 'v8.0-BPB六轨', icon: '⚡', color: '#ec4899', s: s80 },
     { key: 'v79', name: 'v7.9 全天候机构冠军 (EMA20窟窿·1.45%·50/50全正)', short: 'v7.9机构冠军', icon: '🏆', color: '#f59e0b', s: s79 },
     { key: 'v77', name: 'v7.7 全天候机构旗舰 (1.45%·50/50全正)', short: 'v7.7机构旗舰CTA', icon: '👑', color: '#facc15', s: s77 },
     { key: 'v64', name: 'v6.4 精控双引擎 (止损≤2.5%+4h震荡)', short: 'v6.4精控双引擎', icon: '🎯', color: '#38bdf8', s: s64 },
@@ -299,6 +300,7 @@ export function buildJournalArtifacts(lv) {
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
+    <button class="fbtn" data-fver="v80" onclick="setVer('v80', this)">⚡ v8.0-BPB 六轨 (${items.filter(x => x.verKey === 'v80').length})</button>
     <button class="fbtn" data-fver="v79" onclick="setVer('v79', this)">🏆 v7.9 机构冠军 (${items.filter(x => x.verKey === 'v79').length})</button>
     <button class="fbtn" data-fver="v77" onclick="setVer('v77', this)">👑 v7.7 机构旗舰 (${items.filter(x => x.verKey === 'v77').length})</button>
     <button class="fbtn" data-fver="v64" onclick="setVer('v64', this)">🎯 v6.4 精控双引擎 (${items.filter(x => x.verKey === 'v64').length})</button>
@@ -405,6 +407,7 @@ export function buildJournalArtifacts(lv) {
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
     `## 九账户当前总览`,
+    ...(s80 ? [`- **⚡ v8.0-BPB 六轨全天候旗舰 (+YTC BPB·5年61.8x/插针29.7%)**：${s80.totalEquity} U (${s80.returnPct >= 0 ? '+' : ''}${s80.returnPct}%) ｜ 持仓 ${s80.openPositions.length} 笔 ｜ 已平 ${s80.closedCount} 笔`] : []),
     ...(s79 ? [`- **🏆 v7.9 全天候机构冠军 (EMA20窟窿·1.45%·50/50全正)**：${s79.totalEquity} U (${s79.returnPct >= 0 ? '+' : ''}${s79.returnPct}%) ｜ 持仓 ${s79.openPositions.length} 笔 ｜ 已平 ${s79.closedCount} 笔`] : []),
     ...(s77 ? [`- **👑 v7.7 全天候机构旗舰 (1.45%·50/50全正)**：${s77.totalEquity} U (${s77.returnPct >= 0 ? '+' : ''}${s77.returnPct}%) ｜ 持仓 ${s77.openPositions.length} 笔 ｜ 已平 ${s77.closedCount} 笔`] : []),
     ...(s64 ? [`- **🎯 v6.4 精控双引擎 (止损≤2.5%+4h震荡)**：${s64.totalEquity} U (${s64.returnPct >= 0 ? '+' : ''}${s64.returnPct}%) ｜ 持仓 ${s64.openPositions.length} 笔 ｜ 已平 ${s64.closedCount} 笔`] : []),
