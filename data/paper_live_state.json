@@ -5,19 +5,19 @@
   "endTime": 1800470860888,
   "endTimeStr": "2027-01-21 02:47",
   "riskProfile": "推荐进阶三轨 (2h 1.5% / 1h 1.5% / 30m 0.9%，并发极值 3.9% ≤ 5%)",
-  "scanCount": 78,
-  "lastScanTime": 1798826762354,
-  "lastScanStr": "2027-01-02 02:06",
-  "livePrice": 49187.28,
+  "scanCount": 79,
+  "lastScanTime": 1798848117482,
+  "lastScanStr": "2027-01-02 08:01",
+  "livePrice": 47296.14,
   "marketSnapshot": {
     "d1Bias": "空头 (<EMA52)",
-    "d1Ema52": 54726.2,
-    "h4Bias": "多头 (>EMA52)",
-    "h4Ema52": 48837.4,
+    "d1Ema52": 54447.9,
+    "h4Bias": "空头 (<EMA52)",
+    "h4Ema52": 48791.5,
     "h1Bias": "空头 (<EMA52)",
-    "h1Ema52": 49450.3,
-    "m30Ema52": 49432.6,
-    "lastClosed30m": "2027-01-02 01:59"
+    "h1Ema52": 49203.3,
+    "m30Ema52": 48987.7,
+    "lastClosed30m": "2027-01-02 07:59"
   },
   "summary": {
     "v40": {
@@ -2777,50 +2777,51 @@
       ]
     },
     "v77": {
-      "realizedEquity": 9825.8,
-      "floatingUsd": -88.94,
-      "totalEquity": 9736.86,
-      "returnPct": -2.63,
-      "closedCount": 1,
+      "realizedEquity": 9691.83,
+      "floatingUsd": 0,
+      "totalEquity": 9691.83,
+      "returnPct": -3.08,
+      "closedCount": 2,
       "wins": 0,
-      "losses": 1,
+      "losses": 2,
       "winRate": 0,
-      "openPositions": [
+      "openPositions": [],
+      "trades": [
         {
           "track": "4h宏观CTA",
-          "riskWeight": 0.8,
-          "v6Mult": 1.149,
           "dir": "LONG",
-          "entry": 51128.1,
-          "stop": 48167,
-          "initRisk": 2961.06777897954,
+          "entryTimeStr": "2026-12-31 11:59",
+          "exitTimeStr": "2027-01-02 07:59",
+          "entryPrice": 51128.1,
+          "stopPrice": 48167,
+          "exitPrice": 48167,
           "stopPct": 5.79,
-          "riskUsd": 130.96,
           "notionalUsd": 2261,
           "btcQty": 0.0442,
           "effLev": 0.23,
-          "entryTime": 1798689599999,
-          "entryTimeStr": "2026-12-31 11:59",
-          "barsHeld": 9,
-          "maxFavR": 0.12,
-          "partialTaken": false,
-          "partialPx": 0,
-          "partialRealizedUsd": 0,
-          "pyramided": false,
+          "riskUsd": 130.96,
+          "netR": -1.023,
+          "pnlUsd": -133.97,
+          "exitReason": "STOP_LOSS",
           "reason": "4h宏观CTA Donchian80突破(v7.7综合1.149x·Park1.16x)",
           "entryLogic": null,
-          "liveTrail": {
-            "trailLineName": "Donchian 40根通道",
+          "exitLogic": {
+            "exitBarOpen": 49089.8,
+            "exitBarHigh": 49142.8,
+            "exitBarLow": 47021.5,
+            "exitBarClose": 47381,
+            "trailLineName": "Donchian 40",
             "trailLineVal": 47676.3,
-            "lockedProfit": false,
-            "triggerDesc": "4h收盘跌破 40根低点 47676.3 或触及止损 48167"
-          },
-          "livePrice": 49187.28,
-          "unrealizedR": -0.68,
-          "unrealizedUsd": -88.94
-        }
-      ],
-      "trades": [
+            "barsHeld": 11,
+            "maxFavR": 0.12,
+            "partialTaken": false,
+            "partialPx": 0,
+            "partialTimeStr": "",
+            "partialRealizedUsd": 0,
+            "plainReason": "触及 3.0 ATR 结构止损 48167。",
+            "reviewNote": "4h 宏观海龟 CTA 引擎（80 根突破 / ≥2R 切 20 根锁利）。"
+          }
+        },
         {
           "track": "1h主轨",
           "dir": "LONG",
@@ -2955,9 +2956,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999
     },
     "trades": [
       {
@@ -4021,9 +4022,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999
     },
     "trades": [
       {
@@ -4378,9 +4379,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999
     },
     "trades": [
       {
@@ -4776,9 +4777,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999
     },
     "trades": [
       {
@@ -5085,9 +5086,9 @@
       "30m短轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999
     },
     "trades": [
       {
@@ -5396,10 +5397,10 @@
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999,
-      "4h震荡轨": 1798819199999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999,
+      "4h震荡轨": 1798847999999
     },
     "trades": [
       {
@@ -5708,10 +5709,10 @@
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999,
-      "4h震荡轨": 1798819199999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999,
+      "4h震荡轨": 1798847999999
     },
     "trades": [
       {
@@ -5817,42 +5818,13 @@
   },
   "v77": {
     "startEquity": 10000,
-    "equity": 9825.8,
+    "equity": 9691.83,
     "positions": {
       "2h波段轨": null,
       "1h主轨": null,
       "30m短轨": null,
       "4h震荡轨": null,
-      "4h宏观CTA": {
-        "track": "4h宏观CTA",
-        "riskWeight": 0.8,
-        "v6Mult": 1.149,
-        "dir": "LONG",
-        "entry": 51128.1,
-        "stop": 48167,
-        "initRisk": 2961.06777897954,
-        "stopPct": 5.79,
-        "riskUsd": 130.96,
-        "notionalUsd": 2261,
-        "btcQty": 0.0442,
-        "effLev": 0.23,
-        "entryTime": 1798689599999,
-        "entryTimeStr": "2026-12-31 11:59",
-        "barsHeld": 9,
-        "maxFavR": 0.12,
-        "partialTaken": false,
-        "partialPx": 0,
-        "partialRealizedUsd": 0,
-        "pyramided": false,
-        "reason": "4h宏观CTA Donchian80突破(v7.7综合1.149x·Park1.16x)",
-        "entryLogic": null,
-        "liveTrail": {
-          "trailLineName": "Donchian 40根通道",
-          "trailLineVal": 47676.3,
-          "lockedProfit": false,
-          "triggerDesc": "4h收盘跌破 40根低点 47676.3 或触及止损 48167"
-        }
-      }
+      "4h宏观CTA": null
     },
     "cooldownBars": {
       "2h波段轨": 0,
@@ -5861,11 +5833,11 @@
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999,
-      "4h震荡轨": 1798819199999,
-      "4h宏观CTA": 1798819199999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999,
+      "4h震荡轨": 1798847999999,
+      "4h宏观CTA": 1798847999999
     },
     "trades": [
       {
@@ -5960,14 +5932,49 @@
           "plainReason": "K线盘中最低触及 48362，跌破/突破结构止损位 48395.6，严格按原结构止损离场。",
           "reviewNote": "复盘归因：持仓期间最高浮盈仅 0.08R，结构破坏后按原止损截断亏损，属于正常系统试错成本。"
         }
+      },
+      {
+        "track": "4h宏观CTA",
+        "dir": "LONG",
+        "entryTimeStr": "2026-12-31 11:59",
+        "exitTimeStr": "2027-01-02 07:59",
+        "entryPrice": 51128.1,
+        "stopPrice": 48167,
+        "exitPrice": 48167,
+        "stopPct": 5.79,
+        "notionalUsd": 2261,
+        "btcQty": 0.0442,
+        "effLev": 0.23,
+        "riskUsd": 130.96,
+        "netR": -1.023,
+        "pnlUsd": -133.97,
+        "exitReason": "STOP_LOSS",
+        "reason": "4h宏观CTA Donchian80突破(v7.7综合1.149x·Park1.16x)",
+        "entryLogic": null,
+        "exitLogic": {
+          "exitBarOpen": 49089.8,
+          "exitBarHigh": 49142.8,
+          "exitBarLow": 47021.5,
+          "exitBarClose": 47381,
+          "trailLineName": "Donchian 40",
+          "trailLineVal": 47676.3,
+          "barsHeld": 11,
+          "maxFavR": 0.12,
+          "partialTaken": false,
+          "partialPx": 0,
+          "partialTimeStr": "",
+          "partialRealizedUsd": 0,
+          "plainReason": "触及 3.0 ATR 结构止损 48167。",
+          "reviewNote": "4h 宏观海龟 CTA 引擎（80 根突破 / ≥2R 切 20 根锁利）。"
+        }
       }
     ],
     "peakEquity": 10000,
-    "consecLoss": 1,
+    "consecLoss": 2,
     "recentCloses": [
       {
-        "time": 1798653599999,
-        "pnlUsd": -174.2
+        "time": 1798847999999,
+        "pnlUsd": -133.97
       }
     ]
   },
@@ -5988,11 +5995,11 @@
       "4h震荡轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999,
-      "4h震荡轨": 1798819199999,
-      "4h宏观CTA": 1798819199999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999,
+      "4h震荡轨": 1798847999999,
+      "4h宏观CTA": 1798847999999
     },
     "trades": [],
     "peakEquity": 10000,
@@ -6017,12 +6024,12 @@
       "2h回踩BPB轨": 0
     },
     "lastProcessedCloseTime": {
-      "2h波段轨": 1798826399999,
-      "1h主轨": 1798826399999,
-      "30m短轨": 1798826399999,
-      "4h震荡轨": 1798819199999,
-      "4h宏观CTA": 1798819199999,
-      "2h回踩BPB轨": 1798826399999
+      "2h波段轨": 1798847999999,
+      "1h主轨": 1798847999999,
+      "30m短轨": 1798847999999,
+      "4h震荡轨": 1798847999999,
+      "4h宏观CTA": 1798847999999,
+      "2h回踩BPB轨": 1798847999999
     },
     "trades": [],
     "peakEquity": 10000,
