@@ -1,4 +1,7 @@
-import fs from 'node:fs';
+import fs from 'node:fs'
+import {getParkInvVol} from './signals_v83_audit.mjs'
+import {advanceAudit} from './paper_v83_audit.mjs'
+const buffer=[]
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,7 +11,7 @@ const STATE_PATH = path.join(DATA_DIR, 'paper_live_state.json');
 const LOG_PATH = path.join(DATA_DIR, 'paper_live_log.jsonl');
 
 const BASE = 'https://fapi.binance.com';
-const FALLBACK_BASE = 'https://data-api.binance.vision';
+
 const SYMBOL = 'BTCUSDT';
 const COST_PER_SIDE = 0.0007; // 0.14% round-trip
 const INITIAL_EQUITY = 10000;
@@ -49,13 +52,13 @@ function calcV77SizeAndCaps(acc, riskWeight, mult, stopPct, dir, markPrice) {
 
 function toBjtStr(ms) { return new Date(ms + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' '); }
 function logEvent(evt) {
-  fs.appendFileSync(LOG_PATH, JSON.stringify({ bjt: toBjtStr(Date.now()), ...evt }) + '\n');
+  buffer.push({bjt:toBjtStr(Date.now()),...evt});
 }
 
 async function fetchJson(url) {
   for (let a = 0; a < 3; a++) {
     try {
-      const r = await fetch(url);
+      const r=await fetch(url,{signal:AbortSignal.timeout(15000)});
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return await r.json();
     } catch (e) {
@@ -66,7 +69,7 @@ async function fetchJson(url) {
 }
 
 async function fetchLiveData() {
-  const now = Date.now();
+  const {serverTime:now}=await fetchJson(BASE+'/fapi/v1/time');if(!Number.isSafeInteger(now))throw Error('No exchange clock')
   let ticker, k30, k1h, k4h, k1d;
   try {
     [ticker, k30, k1h, k4h, k1d] = await Promise.all([
@@ -77,14 +80,14 @@ async function fetchLiveData() {
       fetchJson(`${BASE}/fapi/v1/klines?symbol=${SYMBOL}&interval=1d&limit=150`)
     ]);
   } catch (err) {
-    console.warn(`[WARN] Primary Binance Futures API failed (${err.message}), falling back to global data-api.binance.vision...`);
-    [ticker, k30, k1h, k4h, k1d] = await Promise.all([
-      fetchJson(`${FALLBACK_BASE}/api/v3/ticker/price?symbol=${SYMBOL}`),
-      fetchJson(`${FALLBACK_BASE}/api/v3/klines?symbol=${SYMBOL}&interval=30m&limit=500`),
-      fetchJson(`${FALLBACK_BASE}/api/v3/klines?symbol=${SYMBOL}&interval=1h&limit=500`),
-      fetchJson(`${FALLBACK_BASE}/api/v3/klines?symbol=${SYMBOL}&interval=4h&limit=300`),
-      fetchJson(`${FALLBACK_BASE}/api/v3/klines?symbol=${SYMBOL}&interval=1d&limit=150`)
-    ]);
+    throw Error('BTCUSDT perpetual data unavailable; checkpoint unchanged',{cause:err})
+
+
+
+
+
+
+
   }
   const mapK = arr => arr.map(k => ({
     openTime: k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5],
@@ -106,7 +109,7 @@ async function fetchLiveData() {
   }
   if (cur && cur.count === 2) b2h.push(cur);
 
-  return { now, livePrice: +ticker.price, b30, b1h, b2h, b4h, b1d };
+  if(!(Number(ticker.price)>0)||b30.at(-1)?.closeTime+1!==Math.floor(now/1800000)*1800000)throw Error('Stale futures data');return { now, livePrice:+ticker.price,b30,b1h,b2h,b4h,b1d };
 }
 
 function calcEMA(vals, period) {
@@ -1120,8 +1123,8 @@ function advanceYtcBpb2h(accName, acc, b2h, i2h, b4h, i4h, m2h_4h, b1d, i1d, m2h
         if (pnlUsd < 0) acc.consecLoss = (acc.consecLoss || 0) + 1; else acc.consecLoss = 0;
         acc.recentCloses = (acc.recentCloses || []).filter(x => x.time >= b.closeTime - 24 * 3600000);
         acc.recentCloses.push({ time: b.closeTime, pnlUsd });
-        if (acc.recentCloses.reduce((a, x) => a + x.pnlUsd, 0) <= -eqBefore * 0.06 && b.closeTime >= (acc.circuitBreakerUntil || 0)) {
-          acc.circuitBreakerUntil = b.closeTime + 24 * 3600000;
+        if (acc.recentCloses.reduce((a, x) => a + x.pnlUsd, 0) <= -eqBefore * 0.06 && b.closeTime >= (acc.cbUntil || 0)) {
+          acc.cbUntil = b.closeTime + 24 * 3600000;
         }
         acc.trades.push({
           track: trackId, dir: pos.dir, entryTimeStr: pos.entryTimeStr, exitTimeStr: toBjtStr(b.closeTime),
@@ -1140,7 +1143,7 @@ function advanceYtcBpb2h(accName, acc, b2h, i2h, b4h, i4h, m2h_4h, b1d, i1d, m2h
       continue;
     }
     if ((acc.cooldownBars[trackId] || 0) > 0) { acc.cooldownBars[trackId]--; acc.lastProcessedCloseTime[trackId] = b.closeTime; continue; }
-    if (b.closeTime < (acc.circuitBreakerUntil || 0)) { acc.lastProcessedCloseTime[trackId] = b.closeTime; continue; }
+    if (b.closeTime < (acc.cbUntil || 0)) { acc.lastProcessedCloseTime[trackId] = b.closeTime; continue; }
     let pend = acc.bpbPend || null;
     if (pend) {
       if (b.closeTime > pend.expireTime) { pend = null; acc.bpbPend = null; }
@@ -1264,8 +1267,8 @@ function advanceAsymAtr4h(accName, acc, b4h, i4h, endTime) {
         if (pnlUsd < 0) acc.consecLoss = (acc.consecLoss || 0) + 1; else acc.consecLoss = 0;
         acc.recentCloses = (acc.recentCloses || []).filter(x => x.time >= b.closeTime - 24 * 3600000);
         acc.recentCloses.push({ time: b.closeTime, pnlUsd });
-        if (acc.recentCloses.reduce((a, x) => a + x.pnlUsd, 0) <= -eqBefore * 0.06 && b.closeTime >= (acc.circuitBreakerUntil || 0)) {
-          acc.circuitBreakerUntil = b.closeTime + 24 * 3600000;
+        if (acc.recentCloses.reduce((a, x) => a + x.pnlUsd, 0) <= -eqBefore * 0.06 && b.closeTime >= (acc.cbUntil || 0)) {
+          acc.cbUntil = b.closeTime + 24 * 3600000;
         }
         acc.trades.push({
           track: trackId, dir: pos.dir, entryTimeStr: pos.entryTimeStr, exitTimeStr: toBjtStr(b.closeTime),
@@ -1295,7 +1298,7 @@ function advanceAsymAtr4h(accName, acc, b4h, i4h, endTime) {
       acc.lastProcessedCloseTime[trackId] = b.closeTime;
       continue;
     }
-    if (b.closeTime < (acc.circuitBreakerUntil || 0)) { acc.lastProcessedCloseTime[trackId] = b.closeTime; continue; }
+    if (b.closeTime < (acc.cbUntil || 0)) { acc.lastProcessedCloseTime[trackId] = b.closeTime; continue; }
     const mid = i4h.sma200[i], up = mid + 4.0 * i4h.atr14Ema[i], dn = mid - 2.5 * i4h.atr14Ema[i];
     const prevMid = i4h.sma200[i - 1], prevUp = prevMid + 4.0 * i4h.atr14Ema[i - 1], prevDn = prevMid - 2.5 * i4h.atr14Ema[i - 1];
     const initRisk = slAtr * i4h.atr14Ema[i], stopPct = initRisk / b.c;
@@ -1373,8 +1376,8 @@ function advanceWeeklyHL4h(accName, acc, b4h, i4h, endTime) {
         if (pnlUsd < 0) acc.consecLoss = (acc.consecLoss || 0) + 1; else acc.consecLoss = 0;
         acc.recentCloses = (acc.recentCloses || []).filter(x => x.time >= b.closeTime - 24 * 3600000);
         acc.recentCloses.push({ time: b.closeTime, pnlUsd });
-        if (acc.recentCloses.reduce((a, x) => a + x.pnlUsd, 0) <= -eqBefore * 0.06 && b.closeTime >= (acc.circuitBreakerUntil || 0)) {
-          acc.circuitBreakerUntil = b.closeTime + 24 * 3600000;
+        if (acc.recentCloses.reduce((a, x) => a + x.pnlUsd, 0) <= -eqBefore * 0.06 && b.closeTime >= (acc.cbUntil || 0)) {
+          acc.cbUntil = b.closeTime + 24 * 3600000;
         }
         acc.trades.push({
           track: trackId, dir: pos.dir, entryTimeStr: pos.entryTimeStr, exitTimeStr: toBjtStr(b.closeTime),
@@ -1404,7 +1407,7 @@ function advanceWeeklyHL4h(accName, acc, b4h, i4h, endTime) {
       acc.lastProcessedCloseTime[trackId] = b.closeTime;
       continue;
     }
-    if (b.closeTime < (acc.circuitBreakerUntil || 0)) { acc.lastProcessedCloseTime[trackId] = b.closeTime; continue; }
+    if (b.closeTime < (acc.cbUntil || 0)) { acc.lastProcessedCloseTime[trackId] = b.closeTime; continue; }
     if (i >= 225 && prevWHi !== null && acc.whlTradedWeekId !== wId) {
       const initRisk = slAtr * i4h.atr14Ema[i], stopPct = initRisk / b.c;
       if (stopPct > 0.008 && stopPct < 0.14) {
@@ -1449,7 +1452,7 @@ function advanceWeeklyHL4h(accName, acc, b4h, i4h, endTime) {
 
 function backfillMissingLogic(state, tracksData) {
   const tdMap = Object.fromEntries(tracksData.map(td => [td.trackId, td]));
-  for (const [verKey, acc] of [['v40', state.v40], ['v50', state.v50], ['v60', state.v60], ['v61', state.v61], ['v62', state.v62], ['v63', state.v63], ['v64', state.v64], ['v77', state.v77], ['v79', state.v79], ['v80', state.v80], ['v82', state.v82], ['v83', state.v83]]) {
+  for (const [verKey, acc] of [['v40', state.v40], ['v50', state.v50], ['v60', state.v60], ['v61', state.v61], ['v62', state.v62], ['v63', state.v63], ['v64', state.v64], ['v77', state.v77], ['v79', state.v79], ['v80', state.v80], ['v82', state.v82]]) {
     if (!acc) continue;
     for (const [trackId, pos] of Object.entries(acc.positions || {})) {
       if (!pos) continue;
@@ -1521,7 +1524,7 @@ function summarizeLive(acc, livePrice) {
     const remainFrac = pos.partialTaken ? 0.5 : 1.0;
     const gross = pos.dir === 'LONG' ? (livePrice - pos.entry) : (pos.entry - livePrice);
     const estNetR = (gross - (pos.entry + livePrice) * COST_PER_SIDE) / pos.initRisk;
-    const uUsd = Number((pos.riskUsd * remainFrac * estNetR).toFixed(2));
+    const uUsd = Number((pos.riskUsd * remainFrac * estNetR + (pos.openFee || 0)).toFixed(2));
     floatUsd += uUsd;
     openList.push({ ...pos, livePrice, unrealizedR: Number(estNetR.toFixed(2)), unrealizedUsd: uUsd });
   }
@@ -1614,8 +1617,8 @@ async function main() {
       scanCount: 0, v30: mkAcc(), v31: mkAcc(), v40: mkAcc()
     };
     logEvent({ type: 'INIT_CHALLENGE', livePrice, startTimeStr: state.startTimeStr, endTimeStr: state.endTimeStr, initialEquity: INITIAL_EQUITY });
-  } else {
-    state = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+  } {
+    if(!state)state=JSON.parse(fs.readFileSync(STATE_PATH,'utf8'));
     if (!state.v40) {
       state.v40 = mkAcc();
       logEvent({ type: 'ADD_V40_ACCOUNT', livePrice, joinedAt: toBjtStr(now), initialEquity: INITIAL_EQUITY });
@@ -1736,7 +1739,7 @@ async function main() {
       state.endTimeStr = toBjtStr(targetEnd30d);
       logEvent({ type: 'EXTEND_30D_CHALLENGE', newEndTimeStr: state.endTimeStr, extendedAt: toBjtStr(now) });
     }
-    state.challengeName = '30 天前瞻实时模拟实战（v4.0 ~ v8.3-D1CloseBias 十二账户同步）';
+    state.challengeName = '30 天前瞻实时模拟实战（v4.0 ~ v8.3-Audit 十三账户同步）';
     delete state.v30;
     delete state.v31;
   }
@@ -1786,6 +1789,14 @@ async function main() {
     ...advanceAsymAtr4h('v8.3-D1CloseBias', state.v83, b4h, i4h, state.endTime),
     ...advanceWeeklyHL4h('v8.3-D1CloseBias', state.v83, b4h, i4h, state.endTime)
   ];
+  const a83Audit = advanceAudit(state, {'30m':b30,'1h':b1h,'4h':b4h,'1d':b1d}, logEvent, 'v83Audit');
+
+
+
+
+
+
+
   backfillMissingLogic(state, tracksData);
 
   // Snapshot latest market context for dashboard
@@ -1816,7 +1827,8 @@ async function main() {
     v79: summarizeLive(state.v79, livePrice),
     v80: summarizeLive(state.v80, livePrice),
     v82: summarizeLive(state.v82, livePrice),
-    v83: summarizeLive(state.v83, livePrice)
+    v83: summarizeLive(state.v83, livePrice),
+    v83Audit: summarizeLive(state.v83Audit, livePrice)
   };
   if (state.v77 && state.summary.v77) {
     state.v77.peakEquity = Math.max(state.v77.peakEquity || INITIAL_EQUITY, state.summary.v77.totalEquity);
@@ -1833,10 +1845,13 @@ async function main() {
   if (state.v83 && state.summary.v83) {
     state.v83.peakEquity = Math.max(state.v83.peakEquity || INITIAL_EQUITY, state.summary.v83.totalEquity);
   }
+  // v83Audit peak is updated by closed bars only.
 
-  fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
-  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, v61Eq: state.summary.v61.totalEquity, v62Eq: state.summary.v62.totalEquity, v63Eq: state.summary.v63.totalEquity, v64Eq: state.summary.v64.totalEquity, v77Eq: state.summary.v77.totalEquity, v79Eq: state.summary.v79.totalEquity, v80Eq: state.summary.v80.totalEquity, v82Eq: state.summary.v82.totalEquity, v83Eq: state.summary.v83.totalEquity, actions: a40.length + a50.length + a60.length + a61.length + a62.length + a63.length + a64.length + a77.length + a79.length + a80.length + a82.length + a83.length });
 
+
+
+  logEvent({ type: 'SCAN', scanCount: state.scanCount, livePrice, v40Eq: state.summary.v40.totalEquity, v50Eq: state.summary.v50.totalEquity, v60Eq: state.summary.v60.totalEquity, v61Eq: state.summary.v61.totalEquity, v62Eq: state.summary.v62.totalEquity, v63Eq: state.summary.v63.totalEquity, v64Eq: state.summary.v64.totalEquity, v77Eq: state.summary.v77.totalEquity, v79Eq: state.summary.v79.totalEquity, v80Eq: state.summary.v80.totalEquity, v82Eq: state.summary.v82.totalEquity, v83Eq: state.summary.v83.totalEquity, v83AuditEq: state.summary.v83Audit.totalEquity, actions: a40.length + a50.length + a60.length + a61.length + a62.length + a63.length + a64.length + a77.length + a79.length + a80.length + a82.length + a83.length + a83Audit.length });
+  commit(state);
   console.log(`[30D LIVE PAPER #${state.scanCount}] ${state.lastScanStr} | BTC=${livePrice} | 1d=${state.marketSnapshot.d1Bias} | 4h=${state.marketSnapshot.h4Bias} | 1h=${state.marketSnapshot.h1Bias}`);
   console.log(`  v4.0 四法融合: 净值 ${state.summary.v40.totalEquity}U (${state.summary.v40.returnPct >= 0 ? '+' : ''}${state.summary.v40.returnPct}%) | 持仓 ${state.summary.v40.openPositions.length} | 已平 ${state.summary.v40.closedCount}`);
   console.log(`  v5.0 趋势锁利: 净值 ${state.summary.v50.totalEquity}U (${state.summary.v50.returnPct >= 0 ? '+' : ''}${state.summary.v50.returnPct}%) | 持仓 ${state.summary.v50.openPositions.length} | 已平 ${state.summary.v50.closedCount}`);
@@ -1850,7 +1865,36 @@ async function main() {
   console.log(`  v8.0-BPB 六轨旗舰(+YTC BPB): 净值 ${state.summary.v80.totalEquity}U (${state.summary.v80.returnPct >= 0 ? '+' : ''}${state.summary.v80.returnPct}%) | 持仓 ${state.summary.v80.openPositions.length} | 已平 ${state.summary.v80.closedCount}`);
   console.log(`  v8.2-WeeklyHL 八轨总擂主(+AsymATR+WeeklyHL): 净值 ${state.summary.v82.totalEquity}U (${state.summary.v82.returnPct >= 0 ? '+' : ''}${state.summary.v82.returnPct}%) | 持仓 ${state.summary.v82.openPositions.length} | 已平 ${state.summary.v82.closedCount}`);
   console.log(`  v8.3-D1CloseBias 八轨新擂主(+1D收盘偏向刹车): 净值 ${state.summary.v83.totalEquity}U (${state.summary.v83.returnPct >= 0 ? '+' : ''}${state.summary.v83.returnPct}%) | 持仓 ${state.summary.v83.openPositions.length} | 已平 ${state.summary.v83.closedCount}`);
-  if (a40.length || a50.length || a60.length || a61.length || a62.length || a63.length || a64.length || a77.length || a79.length || a80.length || a82.length || a83.length) console.log('  New Actions:', JSON.stringify([...a40, ...a50, ...a60, ...a61, ...a62, ...a63, ...a64, ...a77, ...a79, ...a80, ...a82, ...a83]));
+  console.log(`  v8.3-Audit 第13版修正严审版(次棒开盘/实市值杠杆): 净值 ${state.summary.v83Audit.totalEquity}U (${state.summary.v83Audit.returnPct >= 0 ? '+' : ''}${state.summary.v83Audit.returnPct}%) | 持仓 ${state.summary.v83Audit.openPositions.length} | 已平 ${state.summary.v83Audit.closedCount}`);
+  if (a40.length || a50.length || a60.length || a61.length || a62.length || a63.length || a64.length || a77.length || a79.length || a80.length || a82.length || a83.length || a83Audit.length) console.log('  New Actions:', JSON.stringify([...a40, ...a50, ...a60, ...a61, ...a62, ...a63, ...a64, ...a77, ...a79, ...a80, ...a82, ...a83, ...a83Audit]));
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+function atomic(file,data){
+ const tmp=file+'.'+process.pid+'.tmp'
+ fs.writeFileSync(tmp,data,{flush:true})
+ fs.renameSync(tmp,file)
+}
+function flushLog(batch){
+ if(!batch?.length)return
+ const prior=fs.existsSync(LOG_PATH)?fs.readFileSync(LOG_PATH,'utf8'):''
+ const ids=new Set(prior.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line).eventId))
+ const extra=batch.filter(e=>!ids.has(e.eventId)).map(e=>JSON.stringify(e)+'\n').join('')
+ if(extra)atomic(LOG_PATH,prior+(prior&&!prior.endsWith('\n')?'\n':'')+extra)
+}
+function commit(state){
+ const outbox=buffer.map((e,i)=>({...e,eventId:state.startTime+'-'+state.scanCount+'-'+i}))
+ state.auditOutbox=outbox
+ atomic(STATE_PATH,JSON.stringify(state))
+ flushLog(outbox)
+}
+async function locked(){
+ const lock=STATE_PATH+'.lock'
+ fs.mkdirSync(DATA_DIR,{recursive:true})
+ const fd=fs.openSync(lock,'wx')
+ try{
+  fs.writeFileSync(fd,String(process.pid))
+  if(fs.existsSync(STATE_PATH))flushLog(JSON.parse(fs.readFileSync(STATE_PATH,'utf8')).auditOutbox)
+  await main()
+ }finally{fs.closeSync(fd);fs.unlinkSync(lock)}
+}
+locked().catch(e=>{console.error(e);process.exitCode=1})

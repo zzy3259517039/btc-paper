@@ -164,7 +164,14 @@ const b77Text = d77 ? `<strong>👑 v7.7 全天候机构量化旗舰版 (J7 · 1
 const b79Text = d79 ? `<strong>🏆 v7.9 全天候机构量化总冠军 (1.45% 单笔风险 · v7.8 全栈 + 趋势3轨「EMA20 均线窟窿」主动锁利退出 · 零杠杆膨胀)：</strong>540 天共 <strong>${d79.overall.count} 笔</strong>（胜率 ${d79.overall.winRate}% · 含 ${d79.trackPyramid ? d79.trackPyramid.count : 0} 笔滚仓），<strong>PF ${d79.overall.pf}</strong>，旗舰 1.45% 档高达 <strong>${d79.curves.c15.finalEquity} U (+${d79.curves.c15.returnPct}%)</strong>，平仓 DD <strong>${d79.curves.c15.maxDrawdownPct}%</strong>（0.20% 压力测试 <strong>${d79.curves.c15Stress.finalEquity} U</strong>）；5 年完整牛熊逼近 59 倍达 <strong>+5,786%（58.86 倍）</strong>、平仓 DD 压降至 <strong>25.7%</strong>，砍掉 25% 浮盈倒亏单，连续 5 年全面超越 v7.8 且 50 组滚动 365 天保持 <strong>50/50 (100% 全正，最差 +5%)</strong>！` : '';
 const b80Text = d80 ? `<strong>⚡ v8.0-BPB 六轨全天候旗舰版 (1.45% 单笔风险 · v7.9 五轨 + 第 6 轨 YTC BPB 2H 空窗顺势回调补位 · 5年首破61.8倍 / 30m插针DD首破30%)：</strong>540 天共 <strong>${d80.overall.count} 笔</strong>（胜率 ${d80.overall.winRate}%），<strong>PF ${d80.overall.pf}</strong>，旗舰 1.45% 档 <strong>${d80.curves.c15.finalEquity} U (+${d80.curves.c15.returnPct}%)</strong>，平仓 DD <strong>${d80.curves.c15.maxDrawdownPct}%</strong>（0.20% 压力 <strong>${d80.curves.c15Stress.finalEquity} U</strong>）；5 年完整牛熊首次突破 60 倍达 <strong>+6,080%（61.80 倍）</strong>、平仓 DD 降至 <strong>24.6%</strong>、30m 插针 DD 首次跌破 30% 至 <strong>29.7%</strong>，2022–2025 四年跃升至 <strong>+487%</strong>，50 组滚动 365 天 <strong>50/50 (100% 全正，最差 +7%)</strong>！` : '';
 const b82Text = d82 ? `<strong>🌟 v8.2-WeeklyHL 八轨全天候总擂主 (1.45% 单笔风险 · v8.0 六轨 + 第7轨 4H非对称ATR + 第8轨 4H周高低突破 · 严苛次棒BE · 连续26轮守擂不败)：</strong>540 天共 <strong>${d82.overall.count} 笔</strong>（胜率 ${d82.overall.winRate}%），<strong>PF ${d82.overall.pf}</strong>，旗舰 1.45% 档飙至 <strong>${d82.curves.c15.finalEquity} U (+${d82.curves.c15.returnPct}% / 16.70x)</strong>，平仓 DD 压降至 <strong>${d82.curves.c15.maxDrawdownPct}%</strong>、30m 插针 DD <strong>${d82.curves.c15.maxDrawdownWickPct}%</strong>（0.20% 压力 <strong>${d82.curves.c15Stress.finalEquity} U</strong>）；5 年完整牛熊狂飙至 <strong>+7,201%（73.01 倍）</strong>、平仓 DD <strong>21.1%</strong>、30m 插针 DD 压至 <strong>26.8%</strong>，5 年全正（2022:+26% | 2023:+121% | 2024:+70% | 2025:+31% | 2026:+1,051%），50 组滚动 365 天 <strong>50/50 (100% 全正，最差 +4%)</strong>！` : '';
-const b83Text = d83 ? `<strong>🔱 v8.3-D1CloseBias 八轨不败总擂主 (1.45% 单笔风险 · v8.2 八轨 + 1D 收盘破前日高低偏向 0.75x 纯减法刹车 · 零杠杆膨胀 · 11/11 宽高原 + 连续4轮百万字严审守擂)：</strong>540 天共 <strong>${d83.overall.count} 笔</strong>（胜率 ${d83.overall.winRate}%），<strong>PF ${d83.overall.pf}</strong>，旗舰 1.45% 档飙至 <strong>${d83.curves.c15.finalEquity} U (+${d83.curves.c15.returnPct}% / 17.15x)</strong>，平仓 DD 压降至 <strong>${d83.curves.c15.maxDrawdownPct}%</strong>、30m 插针 DD <strong>${d83.curves.c15.maxDrawdownWickPct}%</strong>（0.20% 压力 <strong>${d83.curves.c15Stress.finalEquity} U</strong>）；5 年完整牛熊狂飙至 <strong>+7,574%（76.74 倍）</strong>、平仓 DD <strong>20.9%</strong>、30m 插针 DD 压至 <strong>26.5%</strong>，5 年全正（2022:+26% | 2023:+123% | 2024:+70% | 2025:+34% | 2026:+1,064%），50 组滚动 365 天 <strong>50/50 (100% 全正，最差 +5%)</strong>！` : '';
+const auditPath=path.join(WORK_DIR,'data/backtest_v83_audit.json')
+const audit=fs.existsSync(auditPath)?JSON.parse(fs.readFileSync(auditPath,'utf8')):null
+const b83Text = d83 ? `<strong>🔱 v8.3-D1CloseBias 八轨总擂主 (1.45% · v8.2 八轨 + 趋势3轨 1D 收盘破前日高低偏向 0.75x 纯刹车 · 11/11 宽高原)：</strong>540 天共 <strong>${d83.overall.count} 笔</strong>（胜率 ${d83.overall.winRate}%），<strong>PF ${d83.overall.pf}</strong>，1.45% 档 <strong>${d83.curves.c15.finalEquity} U (+${d83.curves.c15.returnPct}% / 17.15x)</strong>，5 年 <strong>+7,574%（76.74x）</strong>；与第 13 版严审修正版 <strong>v8.3-Audit</strong> 同台前瞻对照！` : '';
+const compare={audit:'修正版 1.45%',stress:'成本压力 1.45%',risk06:'实验 0.60%',stress06:'成本压力 0.60%',protect1:'实验 1R 后保本',lockHalf:'实验 1.5R 后锁 0.5R'}
+const review=audit?.['5y']?.groups
+const replay=review?'<details><summary>五年复盘 · 浮盈达到 1R 后发生了什么？</summary><p>仅统计已平仓交易，按30分钟收盘扣费观察，不推断盘中最高浮盈。R 为每笔初始止损距离对应的金额。</p><table><tr><th>轨道</th><th>已平仓</th><th>曾达 1R</th><th>最终净亏损</th></tr>'+Object.entries(review).map(([k,g])=>'<tr><td>'+k+'</td><td>'+g.closed+'</td><td>'+g.reached1R+'</td><td>'+g.lostAfter1R+'</td></tr>').join('')+'</table><p>复盘顺序：主级别与最大有效次级别 → 动能预警 → 预标摆动位、收盘破位及跟进 → 第一障碍与退出。现有自动轨道没有实现完整的手工背离模型，B类单独研究。</p></details>':''
+const auditView=audit?'<section id="panel-v83Audit" class="panel section"><h2>🛡️ 第 13 版 · v8.3-Audit 八轨严审修正版（次棒开盘成交 · 同棒先止损 · 实市值杠杆）</h2><p>BTCUSDT 永续 · 模拟研究 · 每笔基础风险 1.45% · 540D <strong>+1,129.4% (12.29x)</strong> / DD <strong>21.1%</strong> ｜ 5Y <strong>+3,867.1% (39.67x)</strong> / DD <strong>23.96%</strong></p><table><tr><th>样本</th><th>对照方案</th><th>净值 U</th><th>收益</th><th>浮动回撤</th><th>最差365天</th><th>平仓</th></tr>'+audit.rows.filter(x=>compare[x.name]&&(x.period==='5y'||['audit','stress'].includes(x.name))).map(x=>'<tr><td>'+x.period+'</td><td>'+compare[x.name]+'</td><td>'+x.nav+'</td><td>'+x.ret+'%</td><td>'+x.dd+'%</td><td>'+x.worst365+'%</td><td>'+x.n+'</td></tr>').join('')+'</table><p>标准单边 7bp，未计资金费。压力单边 10bp，每8小时双向假设支出 1bp。收盘超限在次棒开盘优先减滚仓子单。已作为独立第 13 账户接入实时前瞻实战。</p>'+replay+'</section>':''
+
 
 function buildLiveChallengeHtml(lv) {
   if (!lv) return '';
@@ -183,8 +190,8 @@ function buildLiveChallengeHtml(lv) {
     all.sort((a, b) => (a.entryTimeStr || '').localeCompare(b.entryTimeStr || '') || (trackOrder(a.track) - trackOrder(b.track)));
     all.forEach((x, i) => seqMap.set(x.id, i + 1));
   };
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79, s80 = lv.summary.v80, s82 = lv.summary.v82, s83 = lv.summary.v83;
-  buildSeqFor(s40, 'v40'); buildSeqFor(s50, 'v50'); buildSeqFor(s60, 'v60'); buildSeqFor(s61, 'v61'); buildSeqFor(s62, 'v62'); buildSeqFor(s63, 'v63'); buildSeqFor(s64, 'v64'); buildSeqFor(s77, 'v77'); buildSeqFor(s79, 'v79'); buildSeqFor(s80, 'v80'); buildSeqFor(s82, 'v82'); buildSeqFor(s83, 'v83');
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79, s80 = lv.summary.v80, s82 = lv.summary.v82, s83 = lv.summary.v83, s83Audit = lv.summary.v83Audit;
+  buildSeqFor(s40, 'v40'); buildSeqFor(s50, 'v50'); buildSeqFor(s60, 'v60'); buildSeqFor(s61, 'v61'); buildSeqFor(s62, 'v62'); buildSeqFor(s63, 'v63'); buildSeqFor(s64, 'v64'); buildSeqFor(s77, 'v77'); buildSeqFor(s79, 'v79'); buildSeqFor(s80, 'v80'); buildSeqFor(s82, 'v82'); buildSeqFor(s83, 'v83'); buildSeqFor(s83Audit, 'v83Audit');
 
   const renderPosList = (list, verKey) => list.length ? list.map(p => {
     const tp08 = Number((p.dir === 'LONG' ? p.entry + 0.8 * p.initRisk : p.entry - 0.8 * p.initRisk).toFixed(1));
@@ -219,7 +226,8 @@ function buildLiveChallengeHtml(lv) {
     ...(s79 ? s79.trades.map(t => ({ ...t, ver: 'v7.9机构冠军', verKey: 'v79' })) : []),
     ...(s80 ? s80.trades.map(t => ({ ...t, ver: 'v8.0-BPB六轨', verKey: 'v80' })) : []),
     ...(s82 ? s82.trades.map(t => ({ ...t, ver: 'v8.2-WeeklyHL八轨', verKey: 'v82' })) : []),
-    ...(s83 ? s83.trades.map(t => ({ ...t, ver: 'v8.3-D1CloseBias八轨', verKey: 'v83' })) : [])
+    ...(s83 ? s83.trades.map(t => ({ ...t, ver: 'v8.3-D1CloseBias八轨', verKey: 'v83' })) : []),
+    ...(s83Audit ? s83Audit.trades.map(t => ({ ...t, ver: 'v8.3-Audit修正版', verKey: 'v83Audit' })) : [])
   ].sort((a, b) => (b.exitTimeStr || '').localeCompare(a.exitTimeStr || ''));
 
   const formatDur = (sStr, eStr) => {
@@ -241,7 +249,7 @@ function buildLiveChallengeHtml(lv) {
 
   return `<div class="section" style="border:1.5px solid #0284c7;background:linear-gradient(180deg,#10203a 0%,#131c31 100%);">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v4.0 ~ v8.3-D1CloseBias 十二账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
+      <h2 style="margin:0;border-left-color:#f97316;">🔥 30 天实时前瞻模拟实战战报（v4.0 ~ v8.3-Audit 十三账户各 10,000U 同步运行中 · 严禁实盘下单）</h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <a href="journal.html" style="display:inline-block;text-decoration:none;background:#ca8a04;color:#fff;padding:6px 13px;border-radius:8px;font-size:12.5px;font-weight:700;">📖 打开逐笔做单逻辑复盘页 →</a>
         <div style="font-size:12.5px;color:#cbd5e1;">
@@ -293,8 +301,14 @@ function buildLiveChallengeHtml(lv) {
         <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s63.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v63">${s63.floatingUsd >= 0 ? '+' : ''}${s63.floatingUsd}U</span> ｜ 已平：${s63.closedCount}笔 (胜率 ${s63.winRate}%)</div>
         ${renderPosList(s63.openPositions, 'v63')}
       </div>` : ''}
+      ${s83Audit ? `<div class="card" style="border-color:#a855f7;box-shadow:0 0 0 2px rgba(168,85,247,0.75);">
+        <h3>🛡️ 第13版 v8.3-Audit 严审修正版 (次棒开盘·540D 12.3x / 5Y 39.7x) · 实时PK (10,000U起)</h3>
+        <div id="acc-eq-v83Audit" class="big ${s83Audit.returnPct >= 0 ? 'green' : 'red'}">${s83Audit.totalEquity} U <span style="font-size:14px;">(${s83Audit.returnPct >= 0 ? '+' : ''}${s83Audit.returnPct}%)</span></div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s83Audit.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v83Audit">${s83Audit.floatingUsd >= 0 ? '+' : ''}${s83Audit.floatingUsd}U</span> ｜ 已平：${s83Audit.closedCount}笔 (胜率 ${s83Audit.winRate}%)</div>
+        ${renderPosList(s83Audit.openPositions, 'v83Audit')}
+      </div>` : ''}
       ${s83 ? `<div class="card" style="border-color:#10b981;box-shadow:0 0 0 2px rgba(16,185,129,0.65);">
-        <h3>🔱 v8.3-D1CloseBias 八轨总擂主 (540天17.15x / 5年76.74x · 插针26.5%) · 实时PK (10,000U起)</h3>
+        <h3>🔱 第12版 v8.3-D1CloseBias 八轨总擂主 (540D 17.15x / 5Y 76.74x) · 实时PK (10,000U起)</h3>
         <div id="acc-eq-v83" class="big ${s83.returnPct >= 0 ? 'green' : 'red'}">${s83.totalEquity} U <span style="font-size:14px;">(${s83.returnPct >= 0 ? '+' : ''}${s83.returnPct}%)</span></div>
         <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s83.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v83">${s83.floatingUsd >= 0 ? '+' : ''}${s83.floatingUsd}U</span> ｜ 已平：${s83.closedCount}笔 (胜率 ${s83.winRate}%)</div>
         ${renderPosList(s83.openPositions, 'v83')}
@@ -343,7 +357,8 @@ function buildLiveChallengeHtml(lv) {
         v79: s79 ? { realized: s79.realizedEquity, pos: s79.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
         v80: s80 ? { realized: s80.realizedEquity, pos: s80.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
         v82: s82 ? { realized: s82.realizedEquity, pos: s82.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
-        v83: s83 ? { realized: s83.realizedEquity, pos: s83.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null
+        v83: s83 ? { realized: s83.realizedEquity, pos: s83.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null,
+        v83Audit: s83Audit ? { realized: s83Audit.realizedEquity, pos: s83Audit.openPositions.map(p => ({ track: p.track, dir: p.dir, entry: p.entry, initRisk: p.initRisk, riskUsd: p.riskUsd, partial: !!p.partialTaken })) } : null
       })};
     </script>
     ${closedHtml}
@@ -355,7 +370,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>BTC 模拟交易工作台（十二版本对照 + 30天前瞻实战）</title>
+<title>BTC 模拟交易工作台（十三版本对照 + 30天前瞻实战）</title>
 <style>
   :root { --bg:#0b1120; --card:#131c31; --border:#23304d; --text:#e2e8f0; --muted:#94a3b8; --green:#22c55e; --red:#ef4444; --blue:#38bdf8; --orange:#f97316; --gold:#eab308; }
   * { box-sizing:border-box; }
@@ -412,9 +427,10 @@ const html = `<!DOCTYPE html>
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>BTC 模拟交易与回测工作台（十二版本对照 + 30天前瞻实战）</h1>
+    <h1>BTC 模拟交易与回测工作台（十三版本对照 + 30天前瞻实战）</h1>
     <div class="tabs">
-      ${d83 ? `<button id="btn83" class="tab active-83" onclick="switchTab('v83')">🔱 v8.3-D1CloseBias 八轨 (+${Math.round(d83.curves.c15.returnPct)}% / 5年76.7x)</button>` : ''}
+      ${audit ? `<button id="btn83Audit" class="tab active-83" onclick="switchTab('v83Audit')">🛡️ v8.3-Audit 修正版 (+1129% / 5年39.7x)</button>` : ''}
+      ${d83 ? `<button id="btn83" class="tab${audit ? '' : ' active-83'}" onclick="switchTab('v83')">🔱 v8.3-D1CloseBias 八轨 (+${Math.round(d83.curves.c15.returnPct)}% / 5年76.7x)</button>` : ''}
       ${d82 ? `<button id="btn82" class="tab${d83 ? '' : ' active-82'}" onclick="switchTab('v82')">🌟 v8.2-WeeklyHL 八轨 (+${Math.round(d82.curves.c15.returnPct)}% / 5年73.0x)</button>` : ''}
       ${d80 ? `<button id="btn80" class="tab${d82 ? '' : ' active-80'}" onclick="switchTab('v80')">⚡ v8.0-BPB 六轨 (+${Math.round(d80.curves.c15.returnPct)}% / 5年61.8x)</button>` : ''}
       ${d79 ? `<button id="btn79" class="tab${d80 ? '' : ' active-79'}" onclick="switchTab('v79')">🏆 v7.9 机构冠军 (+${Math.round(d79.curves.c15.returnPct)}% / DD ${d79.curves.c15.maxDrawdownPct}%)</button>` : ''}
@@ -432,6 +448,7 @@ const html = `<!DOCTYPE html>
 
   ${buildLiveChallengeHtml(live)}
 
+  ${auditView}
   ${d83 ? renderPanel(d83, 'panel-v83', b83Text, String(d83.overall.maxConsecLoss)) : ''}
   ${d82 ? renderPanel(d82, 'panel-v82', b82Text, String(d82.overall.maxConsecLoss)) : ''}
   ${d80 ? renderPanel(d80, 'panel-v80', b80Text, String(d80.overall.maxConsecLoss)) : ''}
@@ -447,6 +464,7 @@ const html = `<!DOCTYPE html>
 </div>
 <script>
   function switchTab(id) {
+    if (document.getElementById('panel-v83Audit')) document.getElementById('panel-v83Audit').classList.toggle('show', id === 'v83Audit');
     if (document.getElementById('panel-v83')) document.getElementById('panel-v83').classList.toggle('show', id === 'v83');
     if (document.getElementById('panel-v82')) document.getElementById('panel-v82').classList.toggle('show', id === 'v82');
     if (document.getElementById('panel-v80')) document.getElementById('panel-v80').classList.toggle('show', id === 'v80');
@@ -459,6 +477,7 @@ const html = `<!DOCTYPE html>
     if (document.getElementById('panel-v60')) document.getElementById('panel-v60').classList.toggle('show', id === 'v60');
     if (document.getElementById('panel-v50')) document.getElementById('panel-v50').classList.toggle('show', id === 'v50');
     document.getElementById('panel-v40').classList.toggle('show', id === 'v40');
+    if (document.getElementById('btn83Audit')) document.getElementById('btn83Audit').className = 'tab' + (id === 'v83Audit' ? ' active-83' : '');
     if (document.getElementById('btn83')) document.getElementById('btn83').className = 'tab' + (id === 'v83' ? ' active-83' : '');
     if (document.getElementById('btn82')) document.getElementById('btn82').className = 'tab' + (id === 'v82' ? ' active-82' : '');
     if (document.getElementById('btn80')) document.getElementById('btn80').className = 'tab' + (id === 'v80' ? ' active-80' : '');
@@ -472,7 +491,7 @@ const html = `<!DOCTYPE html>
     if (document.getElementById('btn50')) document.getElementById('btn50').className = 'tab' + (id === 'v50' ? ' active-50' : '');
     document.getElementById('btn40').className = 'tab' + (id === 'v40' ? ' active-40' : '');
   }
-  switchTab(${d83 ? "'v83'" : d82 ? "'v82'" : d80 ? "'v80'" : d79 ? "'v79'" : d77 ? "'v77'" : d64 ? "'v64'" : d63 ? "'v63'" : d62 ? "'v62'" : d61 ? "'v61'" : d60 ? "'v60'" : d50 ? "'v50'" : "'v40'"});
+  switchTab(${audit ? "'v83Audit'" : d83 ? "'v83'" : d82 ? "'v82'" : d80 ? "'v80'" : d79 ? "'v79'" : d77 ? "'v77'" : d64 ? "'v64'" : d63 ? "'v63'" : d62 ? "'v62'" : d61 ? "'v61'" : d60 ? "'v60'" : d50 ? "'v50'" : "'v40'"});
 
   async function fetchLiveTick() {
     let px = null, src = '';
@@ -527,5 +546,5 @@ const html = `<!DOCTYPE html>
 </html>`;
 
 fs.writeFileSync(path.join(WORK_DIR, 'index.html'), html);
-buildJournalArtifacts(live);
-console.log('Updated index.html, journal.html, and LIVE_TRADE_JOURNAL.md');
+if(!process.argv.includes('--dashboard-only')) buildJournalArtifacts(live);
+console.log(process.argv.includes('--dashboard-only')?'Updated index.html':'Updated index.html, journal.html, and LIVE_TRADE_JOURNAL.md');
