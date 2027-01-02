@@ -35,6 +35,21 @@ function close(a,p,px,t,reason,cost,emit){
  if(t>=a.cbUntil&&a.recentCloses.reduce((s,x)=>s+x.pnlUsd,0)<=-.06*before)a.cbUntil=t+86400000
  emit({type:'CLOSE',track:p.track,time:bjt(t),tradeId:p.tradeId,pnlUsd,reason})
 }
+// Exact reduce-only trim: cut only the quantity needed to return under the caps.
+function trimPart(a,p,qty,px,t,cost,emit){
+ const frac=qty/p.btcQty
+ if(frac>=.95)return close(a,p,px,t,'EXPOSURE_LIMIT',cost,emit)
+ const fee=qty*px*cost,gross=side(p)*(px-p.entry)*qty
+ const openFee=p.openFee*frac,funding=p.funding*frac,riskUsd=p.riskUsd*frac
+ const pnlUsd=gross-fee-openFee-funding,before=a.equity
+ a.equity+=gross-fee;a.stats.fees+=fee;a.stats.partialTrims=(a.stats.partialTrims??0)+1
+ a.trades.push({...p,btcQty:qty,notionalUsd:qty*p.entry,openFee,funding,riskUsd,partial:true,exitPrice:px,exitTime:t,exitTimeStr:bjt(t),exitReason:'EXPOSURE_TRIM',pnlUsd,netR:pnlUsd/riskUsd,entryPrice:p.entry,stopPrice:p.initStop})
+ p.btcQty-=qty;p.notionalUsd*=1-frac;p.openFee-=openFee;p.funding-=funding;p.riskUsd-=riskUsd
+ a.recentCloses=a.recentCloses.filter(x=>x.time>=t-86400000)
+ a.recentCloses.push({time:t,pnlUsd})
+ if(t>=a.cbUntil&&a.recentCloses.reduce((s,x)=>s+x.pnlUsd,0)<=-.06*before)a.cbUntil=t+86400000
+ emit({type:'TRIM',track:p.track,time:bjt(t),tradeId:p.tradeId,qty,pnlUsd,reason:'EXPOSURE_TRIM'})
+}
 function enter(a,q,b,cost,opt,emit){
  const {id,s,parentTradeId}=q,key=names[id],t=b.openTime,price=b.o
  const parent=a.positions[key],track=parentTradeId?child(key):key
@@ -110,8 +125,13 @@ export function run(raw,a=fresh(),opt={}){
     const candidates=active(a).filter(p=>side(p)*net>=0&&!a.positions[child(p.track)])
     candidates.sort((p,q)=>Number(!!q.parentTradeId)-Number(!!p.parentTradeId)||p.btcQty-q.btcQty)
     if(!candidates.length)throw Error('Unable to reduce leverage')
-    close(a,candidates[0],b.o,b.openTime,'EXPOSURE_LIMIT',cost,emit)
+    if(opt.partialTrim){
+     const excess=Math.max(0,gross-4.5*eq,Math.abs(net)-3.5*eq)*1.0001
+     trimPart(a,candidates[0],Math.min(candidates[0].btcQty,excess/b.o),b.o,b.openTime,cost,emit)
+    }else close(a,candidates[0],b.o,b.openTime,'EXPOSURE_LIMIT',cost,emit)
    }
+   const chk=book(a,b.o,cost)
+   if(opt.partialTrim&&(chk.gross>4.5001*chk.eq||Math.abs(chk.net)>3.5001*chk.eq))throw Error('Post-trim cap violated')
   }
   for(const q of a.queue.filter(x=>!x.exit))if(!enter(a,q,b,cost,opt,emit))stats.rejected++
   a.queue=[]

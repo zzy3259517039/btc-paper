@@ -30,7 +30,7 @@ export function buildJournalArtifacts(lv) {
   const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79, s80 = lv.summary.v80, s82 = lv.summary.v82, s83 = lv.summary.v83, s83Audit = lv.summary.v83Audit;
 
   const versions = [
-    { key: 'v83Audit', name: 'v8.3-Audit 严审进取版 (1.85%+legacySize·540D 16.0x / 5Y 67.0x)', short: 'v8.3-Audit进取版', icon: '🛡️', color: '#a855f7', s: s83Audit },
+    { key: 'v83Audit', name: 'v8.3-Audit 严审进取版 (1.85%+legacySize+精确部分减仓·540D 17.7x / 5Y 84.3x)', short: 'v8.3-Audit进取版', icon: '🛡️', color: '#a855f7', s: s83Audit },
     { key: 'v83', name: 'v8.3-D1CloseBias 八轨总擂主 (540天17.15x / 5年76.74x · 插针26.5%)', short: 'v8.3-D1CloseBias八轨', icon: '🔱', color: '#10b981', s: s83 },
     { key: 'v82', name: 'v8.2-WeeklyHL 八轨旗舰 (540天16.7x / 5年73.0x · 插针26.8%)', short: 'v8.2-WeeklyHL八轨', icon: '🌟', color: '#22d3ee', s: s82 },
     { key: 'v80', name: 'v8.0-BPB 六轨全天候旗舰 (+YTC BPB·5年61.8x/插针29.7%)', short: 'v8.0-BPB六轨', icon: '⚡', color: '#ec4899', s: s80 },
@@ -413,7 +413,7 @@ export function buildJournalArtifacts(lv) {
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
     `## 十三账户当前总览`,
-    ...(s83Audit ? [`- **🛡️ v8.3-Audit 严审进取版 (第13版·1.85%+legacySize)**：${s83Audit.totalEquity} U (${s83Audit.returnPct >= 0 ? '+' : ''}${s83Audit.returnPct}%) ｜ 持仓 ${s83Audit.openPositions.length} 笔 ｜ 已平 ${s83Audit.closedCount} 笔`] : []),
+    ...(s83Audit ? [`- **🛡️ v8.3-Audit 严审进取版 (第13版·1.85%+legacySize+精确部分减仓)**：${s83Audit.totalEquity} U (${s83Audit.returnPct >= 0 ? '+' : ''}${s83Audit.returnPct}%) ｜ 持仓 ${s83Audit.openPositions.length} 笔 ｜ 已平 ${s83Audit.closedCount} 笔`] : []),
     ...(s83 ? [`- **🔱 v8.3-D1CloseBias 八轨总擂主 (540天17.15x / 5年76.74x · 插针26.5%)**：${s83.totalEquity} U (${s83.returnPct >= 0 ? '+' : ''}${s83.returnPct}%) ｜ 持仓 ${s83.openPositions.length} 笔 ｜ 已平 ${s83.closedCount} 笔`] : []),
     ...(s82 ? [`- **🌟 v8.2-WeeklyHL 八轨旗舰 (540天16.7x / 5年73.0x · 插针26.8%)**：${s82.totalEquity} U (${s82.returnPct >= 0 ? '+' : ''}${s82.returnPct}%) ｜ 持仓 ${s82.openPositions.length} 笔 ｜ 已平 ${s82.closedCount} 笔`] : []),
     ...(s80 ? [`- **⚡ v8.0-BPB 六轨全天候旗舰 (+YTC BPB·5年61.8x/插针29.7%)**：${s80.totalEquity} U (${s80.returnPct >= 0 ? '+' : ''}${s80.returnPct}%) ｜ 持仓 ${s80.openPositions.length} 笔 ｜ 已平 ${s80.closedCount} 笔`] : []),

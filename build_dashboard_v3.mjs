@@ -167,10 +167,10 @@ const b82Text = d82 ? `<strong>🌟 v8.2-WeeklyHL 八轨全天候总擂主 (1.45
 const auditPath=path.join(WORK_DIR,'data/backtest_v83_audit.json')
 const audit=fs.existsSync(auditPath)?JSON.parse(fs.readFileSync(auditPath,'utf8')):null
 const b83Text = d83 ? `<strong>🔱 v8.3-D1CloseBias 八轨总擂主 (1.45% · v8.2 八轨 + 趋势3轨 1D 收盘破前日高低偏向 0.75x 纯刹车 · 11/11 宽高原)：</strong>540 天共 <strong>${d83.overall.count} 笔</strong>（胜率 ${d83.overall.winRate}%），<strong>PF ${d83.overall.pf}</strong>，1.45% 档 <strong>${d83.curves.c15.finalEquity} U (+${d83.curves.c15.returnPct}% / 17.15x)</strong>，5 年 <strong>+7,574%（76.74x）</strong>；与第 13 版严审修正版 <strong>v8.3-Audit</strong> 同台前瞻对照！` : '';
-const compare={audit185:'🔥 现役第13版 1.85%+legacySize',stress185:'成本压力 1.85%+legacySize',legacySize:'标准风险 1.45%+legacySize',audit:'默认基准 1.45%',stress:'成本压力 1.45%',risk06:'保守对照 0.60%',stress06:'成本压力 0.60%'}
+const compare={audit185:'🔥 现役第13版 1.85%+legacySize+精确部分减仓',stress185:'成本压力 1.85%+精确部分减仓',fullTrim185:'旧版 1.85%+整单强平',fullTrimStress185:'成本压力 旧版整单强平',legacySize:'标准风险 1.45%+legacySize',audit:'默认基准 1.45%',stress:'成本压力 1.45%',risk06:'保守对照 0.60%',stress06:'成本压力 0.60%'}
 const review=audit?.['5y']?.groups
 const replay=review?'<details><summary>五年复盘 · 浮盈达到 1R 后发生了什么？</summary><p>仅统计已平仓交易，按30分钟收盘扣费观察，不推断盘中最高浮盈。R 为每笔初始止损距离对应的金额。</p><table><tr><th>轨道</th><th>已平仓</th><th>曾达 1R</th><th>最终净亏损</th></tr>'+Object.entries(review).map(([k,g])=>'<tr><td>'+k+'</td><td>'+g.closed+'</td><td>'+g.reached1R+'</td><td>'+g.lostAfter1R+'</td></tr>').join('')+'</table><p>复盘顺序：主级别与最大有效次级别 → 动能预警 → 预标摆动位、收盘破位及跟进 → 第一障碍与退出。现有自动轨道没有实现完整的手工背离模型，B类单独研究。</p></details>':''
-const auditView=audit?'<section id="panel-v83Audit" class="panel section"><h2>🛡️ 第 13 版 · v8.3-Audit 严审进取版（1.85% + legacySize · 次棒开盘 · 同棒先止损 · 实市值杠杆≤4.5x）</h2><p>BTCUSDT 永续 · 模拟研究 · 现役配置 <strong>1.85% + legacySize 滚仓</strong> · 540D <strong>+1,505% (16.05x)</strong> / DD <strong>23.3%</strong> ｜ 5Y <strong>+6,601% (67.01x)</strong> / DD <strong>27.7%</strong>（高压含资金费 540D +1,047% / 5Y +2,801%）</p><table><tr><th>样本</th><th>对照方案</th><th>净值 U</th><th>收益</th><th>浮动回撤</th><th>最差365天</th><th>平仓</th></tr>'+audit.rows.filter(x=>compare[x.name]&&(x.period==='5y'||['audit185','stress185','audit','stress'].includes(x.name))).map(x=>'<tr><td>'+x.period+'</td><td>'+compare[x.name]+'</td><td>'+x.nav+'</td><td>'+x.ret+'%</td><td>'+x.dd+'%</td><td>'+x.worst365+'%</td><td>'+x.n+'</td></tr>').join('')+'</table><p>标准单边 7bp，未计资金费。压力单边 10bp，每8小时双向假设支出 1bp。收盘超限在次棒开盘优先减滚仓子单。已作为独立第 13 账户接入实时前瞻实战。</p>'+replay+'</section>':''
+const auditView=audit?'<section id="panel-v83Audit" class="panel section"><h2>🛡️ 第 13 版 · v8.3-Audit 严审进取版（1.85% + legacySize + 精确部分减仓 · 次棒开盘 · 同棒先止损 · 实市值杠杆≤4.5x）</h2><p>BTCUSDT 永续 · 模拟研究 · 现役配置 <strong>1.85% + legacySize 滚仓 + 精确部分减仓（不开保本）</strong> · 540D <strong>+1,672% (17.72x)</strong> / DD <strong>24.86%</strong> ｜ 5Y <strong>+8,329% (84.29x)</strong> / DD <strong>27.54%</strong>（高压含资金费 540D +1,228% / 5Y +3,656%）</p><table><tr><th>样本</th><th>对照方案</th><th>净值 U</th><th>收益</th><th>浮动回撤</th><th>最差365天</th><th>平仓</th></tr>'+audit.rows.filter(x=>compare[x.name]&&(x.period==='5y'||['audit185','stress185','audit','stress'].includes(x.name))).map(x=>'<tr><td>'+x.period+'</td><td>'+compare[x.name]+'</td><td>'+x.nav+'</td><td>'+x.ret+'%</td><td>'+x.dd+'%</td><td>'+x.worst365+'%</td><td>'+x.n+'</td></tr>').join('')+'</table><p>标准单边 7bp，未计资金费。压力单边 10bp，每8小时双向假设支出 1bp。收盘超限在次棒开盘优先减滚仓子单。已作为独立第 13 账户接入实时前瞻实战。</p>'+replay+'</section>':''
 
 
 function buildLiveChallengeHtml(lv) {
@@ -302,7 +302,7 @@ function buildLiveChallengeHtml(lv) {
         ${renderPosList(s63.openPositions, 'v63')}
       </div>` : ''}
       ${s83Audit ? `<div class="card" style="border-color:#a855f7;box-shadow:0 0 0 2px rgba(168,85,247,0.75);">
-        <h3>🛡️ 第13版 v8.3-Audit 严审进取版 (1.85%+legacySize · 540D 16.0x / 5Y 67.0x) · 实时PK (10,000U起)</h3>
+        <h3>🛡️ 第13版 v8.3-Audit 严审进取版 (1.85%+legacySize+精确部分减仓 · 540D 17.7x / 5Y 84.3x) · 实时PK (10,000U起)</h3>
         <div id="acc-eq-v83Audit" class="big ${s83Audit.returnPct >= 0 ? 'green' : 'red'}">${s83Audit.totalEquity} U <span style="font-size:14px;">(${s83Audit.returnPct >= 0 ? '+' : ''}${s83Audit.returnPct}%)</span></div>
         <div style="font-size:12px;color:#94a3b8;margin-top:4px;">已实现：${s83Audit.realizedEquity}U ｜ 浮盈：<span id="acc-fl-v83Audit">${s83Audit.floatingUsd >= 0 ? '+' : ''}${s83Audit.floatingUsd}U</span> ｜ 已平：${s83Audit.closedCount}笔 (胜率 ${s83Audit.winRate}%)</div>
         ${renderPosList(s83Audit.openPositions, 'v83Audit')}
@@ -429,7 +429,7 @@ const html = `<!DOCTYPE html>
   <div class="top">
     <h1>BTC 模拟交易与回测工作台（十三版本对照 + 30天前瞻实战）</h1>
     <div class="tabs">
-      ${audit ? `<button id="btn83Audit" class="tab active-83" onclick="switchTab('v83Audit')">🛡️ v8.3-Audit 进取版 (+1505% / 5年67.0x)</button>` : ''}
+      ${audit ? `<button id="btn83Audit" class="tab active-83" onclick="switchTab('v83Audit')">🛡️ v8.3-Audit 进取版 (+1672% / 5年84.3x)</button>` : ''}
       ${d83 ? `<button id="btn83" class="tab${audit ? '' : ' active-83'}" onclick="switchTab('v83')">🔱 v8.3-D1CloseBias 八轨 (+${Math.round(d83.curves.c15.returnPct)}% / 5年76.7x)</button>` : ''}
       ${d82 ? `<button id="btn82" class="tab${d83 ? '' : ' active-82'}" onclick="switchTab('v82')">🌟 v8.2-WeeklyHL 八轨 (+${Math.round(d82.curves.c15.returnPct)}% / 5年73.0x)</button>` : ''}
       ${d80 ? `<button id="btn80" class="tab${d82 ? '' : ' active-80'}" onclick="switchTab('v80')">⚡ v8.0-BPB 六轨 (+${Math.round(d80.curves.c15.returnPct)}% / 5年61.8x)</button>` : ''}

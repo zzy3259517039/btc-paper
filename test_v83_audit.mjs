@@ -70,7 +70,7 @@ for(const t of [start,mid,end,end]){
  cmd(args)
 }
 const result=JSON.parse(fs.readFileSync(file))
-assert.deepEqual(result.v83Audit,run({klines:a.v83Seed},fresh(start),{risk:.0185,legacySize:true}))
+assert.deepEqual(result.v83Audit,run({klines:a.v83Seed},fresh(start),{risk:.0185,legacySize:true,partialTrim:true}))
 const ids=fs.readFileSync(log,'utf8').trim().split('\n').map(x=>JSON.parse(x).eventId)
 assert.equal(new Set(ids).size,ids.length)
 const before=fs.readFileSync(file)
