@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WORK_DIR = path.dirname(fileURLToPath(import.meta.url));
-const badgeCls = t => (t || '').includes('滚仓') ? 'tpyr' : (t === '4h宏观CTA' ? 'tcta' : (t === '4h震荡轨' ? 't4h' : (t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30'))));
+const badgeCls = t => (t || '').includes('滚仓') ? 'tpyr' : (t === '4h周高低突破轨' ? 'twhl' : (t === '4h非对称ATR轨' ? 'tatr' : (t === '2h回踩BPB轨' ? 'tbpb' : (t === '4h宏观CTA' ? 'tcta' : (t === '4h震荡轨' ? 't4h' : (t === '2h波段轨' ? 't2h' : (t === '1h主轨' ? 't1h' : 't30')))))));
 
 function slugId(verKey, status, track, entryTimeStr) {
   return `${verKey}-${status}-${track}-${(entryTimeStr || '').replace(/[^0-9]/g, '')}`;
@@ -27,9 +27,10 @@ function formatDuration(startStr, endStr) {
 
 export function buildJournalArtifacts(lv) {
   if (!lv || !lv.summary) return;
-  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79, s80 = lv.summary.v80;
+  const s40 = lv.summary.v40, s50 = lv.summary.v50, s60 = lv.summary.v60, s61 = lv.summary.v61, s62 = lv.summary.v62, s63 = lv.summary.v63, s64 = lv.summary.v64, s77 = lv.summary.v77, s79 = lv.summary.v79, s80 = lv.summary.v80, s82 = lv.summary.v82;
 
   const versions = [
+    { key: 'v82', name: 'v8.2-WeeklyHL 八轨总擂主 (540天16.7x / 5年73.0x · 插针26.8%)', short: 'v8.2-WeeklyHL八轨', icon: '🌟', color: '#22d3ee', s: s82 },
     { key: 'v80', name: 'v8.0-BPB 六轨全天候旗舰 (+YTC BPB·5年61.8x/插针29.7%)', short: 'v8.0-BPB六轨', icon: '⚡', color: '#ec4899', s: s80 },
     { key: 'v79', name: 'v7.9 全天候机构冠军 (EMA20窟窿·1.45%·50/50全正)', short: 'v7.9机构冠军', icon: '🏆', color: '#f59e0b', s: s79 },
     { key: 'v77', name: 'v7.7 全天候机构旗舰 (1.45%·50/50全正)', short: 'v7.7机构旗舰CTA', icon: '👑', color: '#facc15', s: s77 },
@@ -276,7 +277,7 @@ export function buildJournalArtifacts(lv) {
   .review-note { margin-top:8px; padding:8px 10px; background:#172554; border-left:3px solid #eab308; border-radius:6px; color:#fef08a; font-size:12.5px; }
   .green { color:var(--green); } .red { color:var(--red); }
   .badge { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:600; }
-  .t4h { background:#7c2d12; color:#fdba74; } .tcta { background:#14532d; color:#86efac; } .tpyr { background:#831843; color:#f9a8d4; } .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
+  .t4h { background:#7c2d12; color:#fdba74; } .tcta { background:#14532d; color:#86efac; } .tbpb { background:#831843; color:#fbcfe8; } .tatr { background:#1e3a8a; color:#93c5fd; } .twhl { background:#134e4a; color:#5eead4; } .tpyr { background:#831843; color:#f9a8d4; } .t2h { background:#713f12; color:#fde047; } .t1h { background:#0c4a6e; color:#7dd3fc; } .t30 { background:#4c1d95; color:#ddd6fe; }
   @media (max-width:680px) {
     body { padding:12px; }
     h1 { font-size:18px; }
@@ -300,6 +301,7 @@ export function buildJournalArtifacts(lv) {
 
   <div class="filters">
     <button class="fbtn active" data-fver="all" onclick="setVer('all', this)">全部版本 (${items.length})</button>
+    <button class="fbtn" data-fver="v82" onclick="setVer('v82', this)">🌟 v8.2-WeeklyHL 八轨 (${items.filter(x => x.verKey === 'v82').length})</button>
     <button class="fbtn" data-fver="v80" onclick="setVer('v80', this)">⚡ v8.0-BPB 六轨 (${items.filter(x => x.verKey === 'v80').length})</button>
     <button class="fbtn" data-fver="v79" onclick="setVer('v79', this)">🏆 v7.9 机构冠军 (${items.filter(x => x.verKey === 'v79').length})</button>
     <button class="fbtn" data-fver="v77" onclick="setVer('v77', this)">👑 v7.7 机构旗舰 (${items.filter(x => x.verKey === 'v77').length})</button>
@@ -406,7 +408,8 @@ export function buildJournalArtifacts(lv) {
     `> 更新时间：${lv.lastScanStr}（第 #${lv.scanCount} 次巡检）｜ 币安 BTCUSDT 实时价：**${lv.livePrice}** ｜ 4h 背景：${lv.marketSnapshot.h4Bias} ｜ 1h 背景：${lv.marketSnapshot.h1Bias}`,
     `> 本文件由 \`build_dashboard_v3.mjs\` 每次巡检自动同步生成，仅记录模拟实战逻辑，严禁实盘自动下单。`,
     ``,
-    `## 九账户当前总览`,
+    `## 十一账户当前总览`,
+    ...(s82 ? [`- **🌟 v8.2-WeeklyHL 八轨总擂主 (540天16.7x / 5年73.0x · 插针26.8%)**：${s82.totalEquity} U (${s82.returnPct >= 0 ? '+' : ''}${s82.returnPct}%) ｜ 持仓 ${s82.openPositions.length} 笔 ｜ 已平 ${s82.closedCount} 笔`] : []),
     ...(s80 ? [`- **⚡ v8.0-BPB 六轨全天候旗舰 (+YTC BPB·5年61.8x/插针29.7%)**：${s80.totalEquity} U (${s80.returnPct >= 0 ? '+' : ''}${s80.returnPct}%) ｜ 持仓 ${s80.openPositions.length} 笔 ｜ 已平 ${s80.closedCount} 笔`] : []),
     ...(s79 ? [`- **🏆 v7.9 全天候机构冠军 (EMA20窟窿·1.45%·50/50全正)**：${s79.totalEquity} U (${s79.returnPct >= 0 ? '+' : ''}${s79.returnPct}%) ｜ 持仓 ${s79.openPositions.length} 笔 ｜ 已平 ${s79.closedCount} 笔`] : []),
     ...(s77 ? [`- **👑 v7.7 全天候机构旗舰 (1.45%·50/50全正)**：${s77.totalEquity} U (${s77.returnPct >= 0 ? '+' : ''}${s77.returnPct}%) ｜ 持仓 ${s77.openPositions.length} 笔 ｜ 已平 ${s77.closedCount} 笔`] : []),
