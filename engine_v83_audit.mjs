@@ -8,7 +8,7 @@ const pct=v=>+(v*100).toFixed(2)
 for(const period of ['540d','5y']){
  const buf=read('data/klines_'+period+'.json'),raw=JSON.parse(buf)
  report.sha256[period]=createHash('sha256').update(buf).digest('hex')
- for(const [name,options] of Object.entries({audit:{},protect1:{protectAt:1},lockHalf:{protectAt:1.5,lockR:.5},protectStress:{protectAt:1,cost:.001,funding:.0001},lockStress:{protectAt:1.5,lockR:.5,cost:.001,funding:.0001},legacySize:{legacySize:true},noPyr:{noPyr:true},bpbBE:{bpbBE:true},noTrim:{trim:false},stress:{cost:.001,funding:.0001},risk07:{risk:.007},stress07:{risk:.007,cost:.001,funding:.0001},risk06:{risk:.006},stress06:{risk:.006,cost:.001,funding:.0001},risk11:{risk:.011},risk09:{risk:.009},stress11:{risk:.011,cost:.001,funding:.0001},stress09:{risk:.009,cost:.001,funding:.0001}})){
+ for(const [name,options] of Object.entries({audit185:{risk:.0185,legacySize:true},stress185:{risk:.0185,legacySize:true,cost:.001,funding:.0001},audit:{},protect1:{protectAt:1},lockHalf:{protectAt:1.5,lockR:.5},protectStress:{protectAt:1,cost:.001,funding:.0001},lockStress:{protectAt:1.5,lockR:.5,cost:.001,funding:.0001},legacySize:{legacySize:true},noPyr:{noPyr:true},bpbBE:{bpbBE:true},noTrim:{trim:false},stress:{cost:.001,funding:.0001},risk07:{risk:.007},stress07:{risk:.007,cost:.001,funding:.0001},risk06:{risk:.006},stress06:{risk:.006,cost:.001,funding:.0001},risk11:{risk:.011},risk09:{risk:.009},stress11:{risk:.011,cost:.001,funding:.0001},stress09:{risk:.009,cost:.001,funding:.0001}})){
   const years={},daily=[],curve=[]
   let last=10000
   function onBar(t,eq){

@@ -1789,7 +1789,7 @@ async function main() {
     ...advanceAsymAtr4h('v8.3-D1CloseBias', state.v83, b4h, i4h, state.endTime),
     ...advanceWeeklyHL4h('v8.3-D1CloseBias', state.v83, b4h, i4h, state.endTime)
   ];
-  const a83Audit = advanceAudit(state, {'30m':b30,'1h':b1h,'4h':b4h,'1d':b1d}, logEvent, 'v83Audit');
+  const a83Audit = advanceAudit(state, {'30m':b30,'1h':b1h,'4h':b4h,'1d':b1d}, logEvent, 'v83Audit', { risk: 0.0185, legacySize: true });
 
 
 
@@ -1865,7 +1865,7 @@ async function main() {
   console.log(`  v8.0-BPB 六轨旗舰(+YTC BPB): 净值 ${state.summary.v80.totalEquity}U (${state.summary.v80.returnPct >= 0 ? '+' : ''}${state.summary.v80.returnPct}%) | 持仓 ${state.summary.v80.openPositions.length} | 已平 ${state.summary.v80.closedCount}`);
   console.log(`  v8.2-WeeklyHL 八轨总擂主(+AsymATR+WeeklyHL): 净值 ${state.summary.v82.totalEquity}U (${state.summary.v82.returnPct >= 0 ? '+' : ''}${state.summary.v82.returnPct}%) | 持仓 ${state.summary.v82.openPositions.length} | 已平 ${state.summary.v82.closedCount}`);
   console.log(`  v8.3-D1CloseBias 八轨新擂主(+1D收盘偏向刹车): 净值 ${state.summary.v83.totalEquity}U (${state.summary.v83.returnPct >= 0 ? '+' : ''}${state.summary.v83.returnPct}%) | 持仓 ${state.summary.v83.openPositions.length} | 已平 ${state.summary.v83.closedCount}`);
-  console.log(`  v8.3-Audit 第13版修正严审版(次棒开盘/实市值杠杆): 净值 ${state.summary.v83Audit.totalEquity}U (${state.summary.v83Audit.returnPct >= 0 ? '+' : ''}${state.summary.v83Audit.returnPct}%) | 持仓 ${state.summary.v83Audit.openPositions.length} | 已平 ${state.summary.v83Audit.closedCount}`);
+  console.log(`  v8.3-Audit 第13版进取严审版(1.85%+legacySize): 净值 ${state.summary.v83Audit.totalEquity}U (${state.summary.v83Audit.returnPct >= 0 ? '+' : ''}${state.summary.v83Audit.returnPct}%) | 持仓 ${state.summary.v83Audit.openPositions.length} | 已平 ${state.summary.v83Audit.closedCount}`);
   if (a40.length || a50.length || a60.length || a61.length || a62.length || a63.length || a64.length || a77.length || a79.length || a80.length || a82.length || a83.length || a83Audit.length) console.log('  New Actions:', JSON.stringify([...a40, ...a50, ...a60, ...a61, ...a62, ...a63, ...a64, ...a77, ...a79, ...a80, ...a82, ...a83, ...a83Audit]));
 }
 

@@ -1,7 +1,7 @@
 import {fresh,run,validate} from './portfolio_v83_audit.mjs'
 
 // Keep a fixed warmup origin so restarts do not reseed EMA, TD and swing state.
-export function advanceAudit(state,klines,emit=()=>{},accKey='v83'){
+export function advanceAudit(state,klines,emit=()=>{},accKey='v83',runOpt={}){
  const seedKey=accKey==='v83'?'v83Seed':accKey+'Seed'
  const actions=[]
  if(!state[accKey]?.version){
@@ -37,7 +37,7 @@ export function advanceAudit(state,klines,emit=()=>{},accKey='v83'){
   }
   state[seedKey][tf]=old.concat(bars.filter(b=>b.openTime>(old.at(-1)?.openTime??-1)))
  }
- run({klines:state[seedKey]},a,{end:state.endTime,emit:e=>{
+ run({klines:state[seedKey]},a,{...runOpt,end:state.endTime,emit:e=>{
   const action={...e,acc:'v8.3-Audit',barClose:e.time}
   actions.push(action);emit(action)
  }})
